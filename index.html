@@ -529,6 +529,76 @@
         .sheet-box .eyebrow, .sheet-box h2 { padding: 0 30px; text-wrap: balance; }
         @media (max-height: 700px) { .hero-cards { display: none; } }
         @media (max-width: 380px) { .room-pill span { display: none; } .room-pill { padding: 7px 12px; } }
+
+        /* 1.1 • Commandes accessibles au pouce, y compris sur écran à encoche. */
+        #topbar { grid-template-columns: minmax(0,1fr) auto auto; padding-inline: 8px; gap: 5px }
+        #topbar button, .sheet-x, .btn-give, .seg button, .v-link { min-height: 44px; min-width: 44px }
+        .tb-right { gap: 3px }
+        .room-pill { padding: 6px 10px; color: white }
+        #btn-players { justify-self: start; color: var(--green); border: 1px solid var(--line); font-size: 13px; padding: 0 10px }
+        #btn-quit.armed { padding: 0 5px }
+        .screen { padding-top: max(68px, calc(env(safe-area-inset-top) + 56px)) }
+        .fullscreen-modal { justify-content: flex-start; padding: max(20px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)) }
+        .fullscreen-modal > * { flex-shrink: 0 }
+        .fullscreen-modal > :first-child { margin-top: auto }
+        .fullscreen-modal > :last-child { margin-bottom: auto }
+        .net-pill { z-index: 2100; display: none; padding: 4px 5px 4px 14px }
+        .net-pill.on { display: flex; align-items: center; gap: 10px; pointer-events: auto }
+        #retry { border-radius: 24px; padding: 0 12px; height: 44px; font-weight: 800; background: #fff; color: #431529 }
+        .v-link { border: 0; color: #d3baff; background: transparent; font-weight: 700; font-size: 14px; padding-inline: 16px }
+        .release { text-align: left; line-height: 1.5; padding: 14px 0; border-top: 1px solid var(--line); color: #dad7eb }
+        .release b { color: var(--green); display: block; margin-bottom: 5px }
+        .v-title { font: 800 24px var(--font-d); margin: 0 28px 20px; text-align: center }
+        .roster { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); text-align: left }
+        .roster > div, .who b { min-width: 0; flex: 1; overflow-wrap: anywhere }
+        .roster small { display: block; color: #c6c2da; margin-top: 3px }
+        .crown-btn { background: #33273d; color: #ffd887; font-weight: 700; border: 1px solid #69505a; border-radius: 14px; min-height: 46px; padding: 0 12px }
+        .signal { display: inline-block; vertical-align: middle; width: 10px; height: 10px; border-radius: 50%; background: var(--green); margin-right: 5px }
+        .signal.away { background: var(--amber) }
+        .signal.off { background: #aaa4be; box-shadow: inset 0 0 0 2px #aaa4be; background-color: transparent }
+        .limit-note { font-size: 13px; color: #cbc6df; line-height: 1.5; margin: 10px 0 }
+        .hint { color: #b6b0cc }
+        .set-row { flex-wrap: wrap }
+        .set-row .seg { margin-left: auto }
+        .game-wrap { flex: 1 0 auto; min-height: min-content }
+        .game-wrap > * { flex-shrink: 0 }
+        button:disabled { cursor: default }
+        .act:disabled, #btn-start-game:disabled { opacity: .55 }
+        .crown-btn { flex-shrink: 0 }
+        .sheet-box { max-width: min(440px,100%); overflow-wrap: anywhere }
+        #btn-host-force { white-space: normal }
+        @media (max-width: 360px) {
+            .tb-right { gap: 1px }
+            #btn-players { padding: 0 4px }
+            #topbar { gap: 2px; padding-inline: 5px }
+            .room-pill b { font-size: 11px }
+            .bet-grid { gap: 6px }
+            .roster { gap: 6px }
+            .set-row .seg { width: 100% }
+            .set-row button { flex: 1 }
+        }
+        #mobile-controls { position: sticky; bottom: 0; z-index: 4; flex-shrink: 0; padding-block: 6px; background: linear-gradient(transparent,#090717 14%); border-radius: 20px }
+        .act-stand { background-color: #262236 }
+        #btn-host-force { display: none; width: 100%; min-height: 48px; margin: 12px 0; font-size: 13px }
+        @media (max-width: 410px) {
+            .room-pill span { display: none }
+            .room-pill { padding-inline: 7px }
+            .room-pill b { letter-spacing: .1em }
+            .panel { padding-inline: 14px }
+            .screen { padding-inline: 11px }
+            .seg button { padding-inline: 6px }
+            .distrib-row { gap: 6px }
+            .btn-give { padding-inline: 10px }
+        }
+        @media (max-height: 760px) {
+            .game-wrap { gap: 5px }
+            .hand { --cw: 58px }
+            .hand.sm { --cw: 46px }
+            .score { font-size: 43px }
+            .act { padding: 14px 4px; font-size: 13px }
+            .controls { gap: 6px }
+            .big-num { font-size: 90px }
+        }
 </style>
 </head>
 <body>
@@ -537,12 +607,12 @@
 </div>
 <div id="ev-ambient" class="ev-ambient" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div id="net-pill" class="net-pill" role="status">📡 Connexion perdue… on réessaie</div>
+<div id="net-pill" class="net-pill" role="status"><span id="net-status">Reconnexion…</span><button id="retry">Réessayer</button></div>
 <div id="sr-live" class="sr" aria-live="polite"></div>
 
 <header id="topbar">
-    <button id="btn-host-force" class="tb-btn">👑 Kick AFK</button>
-    <div id="room-pill" class="room-pill" title="Copier le lien d'invitation"><span>TABLE</span><b id="topbar-code"></b></div>
+    <button id="btn-players" class="tb-btn" aria-label="Joueurs et hôte">👥</button>
+    <button id="room-pill" class="room-pill" title="Copier le lien d'invitation"><span>TABLE</span><b id="topbar-code"></b></button>
     <div class="tb-right">
         <button id="btn-sound" class="tb-ico" aria-label="Activer ou couper le son">🔊</button>
         <button id="btn-ardoise" class="tb-ico" aria-label="Ouvrir l'ardoise">🧾</button>
@@ -567,10 +637,11 @@
             <button id="nav-show-create" class="btn btn-main">Créer la table 🔥</button>
             <button id="nav-show-join" class="btn btn-ghost">Rejoindre la squad 🎯</button>
             <button id="nav-show-rules" class="btn btn-link">Voir les événements 🎲</button>
-            <p class="hint">Les gorgées peuvent se jouer avec n'importe quelle boisson. Bois avec modération : personne n'est obligé de finir son verre.</p>
+            <p class="hint">Avec ou sans alcool, tu peux toujours passer. Les pénalités sont limitées à 3 par personne et par manche.</p>
+            <button id="version" class="v-link">V1.1 · Nouveautés ↗</button>
             <div class="marquee" aria-hidden="true"><div class="marquee-track">
-                <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ CUL SEC ✦ </span>
-                <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ CUL SEC ✦ </span>
+                <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
+                <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
             </div></div>
         </div>
     </section>
@@ -635,7 +706,7 @@
         <div class="wrap"><div class="panel">
             <div id="bet-event"></div>
             <h2>Faites vos <span class="grad">jeux</span> 🎲</h2>
-            <p class="lead" style="margin-bottom:0;">Combien de gorgées tu paries ? <span id="bet-max-note"></span></p>
+            <p class="lead" style="margin-bottom:0;">Combien de gorgées tu paries ? <span id="bet-max-note"></span></p><p class="limit-note">Maximum reçu par manche · 3, bonus compris. Tu peux toujours passer.</p>
             <div class="bet-preview"><b id="bet-preview-num">–</b><span>🥃</span></div>
             <div class="bet-grid" id="bet-grid"></div>
             <div class="bet-slot">
@@ -698,6 +769,24 @@
 
 <!-- ======== MODALES ======== -->
 
+<div id="release-modal" class="fullscreen-modal sheet" role="dialog" aria-modal="true" aria-labelledby="release-title">
+    <div class="sheet-box">
+        <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
+        <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div class="release"><b>V1.1 · Stability</b>Ouvre 👥 pour voir les connexions ou passer la couronne. Si l’hôte s’absente, la table prend le relais après 15 secondes d’absence détectée. Le chrono est partagé et les doubles appuis sont filtrés. Chaque manche est plafonnée à 3 gorgées par personne, tous effets compris.</div>
+        <div class="release"><b>V1.0 · First Night</b>Tables privées par code, blackjack en direct, sept événements et ardoise de la soirée.</div>
+    </div>
+</div>
+<div id="players-modal" class="fullscreen-modal sheet" role="dialog" aria-modal="true" aria-labelledby="players-title">
+    <div class="sheet-box">
+        <button class="sheet-x" data-close="players-modal" aria-label="Fermer">✕</button>
+        <h2 class="v-title" id="players-title">La table</h2>
+        <div id="roster"></div>
+        <p id="host-note" class="limit-note"></p>
+        <button id="btn-host-force" class="tb-btn"></button>
+        <button class="btn btn-ghost" data-close="players-modal">Retour au jeu</button>
+    </div>
+</div>
 <!-- Distribution -->
 <div id="mobile-distrib-modal" class="fullscreen-modal">
     <h2 id="distrib-modal-title" class="m-title grad">BINGO 🎉</h2>
@@ -705,18 +794,21 @@
     <p id="distrib-modal-text" class="m-sub"></p>
     <div id="distrib-verdict" class="verdict"></div>
     <div id="distrib-buttons-container"></div>
+    <p class="limit-note">3 maximum par personne, tous effets compris.</p>
+    <button id="skip-mine" class="v-link">Passer ma distribution</button>
+    <button id="manage-distrib" class="crown-btn">👥 Voir la table</button>
 </div>
 
 <!-- Sanction -->
 <div id="mobile-drink-modal" class="fullscreen-modal" data-mode="hurt">
     <div id="drink-modal-icon">🥃</div>
-    <h2 id="drink-modal-title" class="m-title">CUL SEC !</h2>
+    <h2 id="drink-modal-title" class="m-title">TON BILAN</h2>
     <div id="drink-big" class="big-num"></div>
     <p id="drink-modal-text" class="m-sub"></p>
     <div id="drink-verdict" class="verdict"></div>
     <div id="drink-recap" class="recap"></div>
     <div class="m-actions">
-        <button id="btn-close-drink" class="btn btn-main">J'ai soif 😋</button>
+        <button id="btn-close-drink" class="btn btn-main">Continuer</button>
         <button id="btn-drink-ardoise" class="btn btn-ghost">L'ardoise 🧾</button>
         <button id="btn-drink-next" class="btn btn-main" style="display:none;">On remet ça 🔄</button>
     </div>
@@ -751,13 +843,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
     // ============================================================
-    //  COUCHE DONNÉES — un seul endroit qui parle à Firebase.
-    //  BACKEND = 'rtdb'      → Realtime Database (rapide, ne renvoie que ce qui change)
-    //  BACKEND = 'firestore' → ancien mode, avec détection automatique du long-polling
-    //  (changer cette ligne suffit pour revenir en arrière)
+    //  Realtime Database • chaque décision est validée sur la version courante de la table.
     // ============================================================
-    const BACKEND = 'rtdb';
-
     const firebaseConfig = {
         apiKey: "AIzaSyCEMdQpb7X9t_9wxMtZiX_GQJZgjSbcuKM",
         authDomain: "blackjackdaniel-1d8e1.firebaseapp.com",
@@ -766,124 +853,50 @@
     };
     const app = initializeApp(firebaseConfig);
 
-    // Opérations spéciales dans les mises à jour
-    const union = (...v) => ({ __op: 'union', v });
-    const inc = n => ({ __op: 'inc', n });
-    const isOp = (x, k) => x && typeof x === 'object' && x.__op === k;
-
-    let dbGet, dbSet, dbUpdate, dbListen, dbTx, dbOnNet;
-
-    if (BACKEND === 'firestore') {
-        // ---------------- Firestore + détection auto du long-polling ----------------
-        const fs = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        const fdb = fs.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
-        const R = code => fs.doc(fdb, "rooms", code || currentRoomCode);
-        const conv = u => { const o = {}; for (const k in u) o[k] = isOp(u[k], 'union') ? fs.arrayUnion(...u[k].v) : isOp(u[k], 'inc') ? fs.increment(u[k].n) : u[k]; return o; };
-        dbGet = async code => { const s = await fs.getDoc(R(code)); return s.exists() ? s.data() : null; };
-        dbSet = d => fs.setDoc(R(), d);
-        dbUpdate = u => fs.updateDoc(R(), conv(u));
-        dbListen = (cb, err) => fs.onSnapshot(R(), s => cb(s.exists() ? s.data() : null), err);
-        dbTx = fn => fs.runTransaction(fdb, async t => {
-            const d = (await t.get(R())).data();
-            return fn({ get: async () => d, update: u => t.update(R(), conv(u)) });
-        });
-        dbOnNet = () => () => {};
-    } else {
-        // ---------------- Realtime Database ----------------
-        const rt = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js");
-        const rdb = rt.getDatabase(app);
-        const roomRef = code => rt.ref(rdb, 'rooms/' + (code || currentRoomCode));
-        const deckRef = code => rt.ref(rdb, 'decks/' + (code || currentRoomCode));   // le paquet vit à part : il ne pèse pas dans chaque mise à jour
-        let deckCache = null;
-
-        const OBJ_KEYS = ['bets', 'poolToGive', 'poolInitial', 'receivedSips', 'bonusSips', 'doubled', 'playerHands', 'playerStates', 'totals', 'settings'];
-        const ARR_KEYS = ['players', 'queue'];
-        const asArr = v => Array.isArray(v) ? v.filter(x => x !== undefined && x !== null) : (v && typeof v === 'object' ? Object.keys(v).sort((a, b) => a - b).map(k => v[k]) : []);
-        // Firebase RTD supprime les tableaux/objets vides : on les remet pour que le jeu les retrouve
-        function normalize(raw) {
-            if (!raw) return null;
-            const d = { ...raw };
-            ARR_KEYS.forEach(k => { d[k] = asArr(d[k]); });
-            OBJ_KEYS.forEach(k => { d[k] = (d[k] && typeof d[k] === 'object') ? { ...d[k] } : {}; });
-            if (d.dealerHand) d.dealerHand = asArr(d.dealerHand);
-            for (const p in d.playerHands) d.playerHands[p] = asArr(d.playerHands[p]);
-            return d;
-        }
-        const canon = v => {
-            if (Array.isArray(v)) v = Object.fromEntries(v.map((x, i) => [i, x]));
-            if (v && typeof v === 'object') {
-                const o = {};
-                Object.keys(v).sort().forEach(k => { const c = canon(v[k]); if (c !== undefined) o[k] = c; });
-                return Object.keys(o).length ? o : undefined;
-            }
-            return v === null ? undefined : v;
-        };
-        const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
-
-        // Applique une mise à jour « a.b.c » sur une copie locale (même logique que le serveur)
-        function applyUpdates(obj, ups) {
-            for (const key in ups) {
-                const parts = key.split('.'); let o = obj;
-                for (let i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
-                const last = parts[parts.length - 1], v = ups[key];
-                if (isOp(v, 'inc')) o[last] = (typeof o[last] === 'number' ? o[last] : 0) + v.n;
-                else if (isOp(v, 'union')) { const a = asArr(o[last]); v.v.forEach(x => { if (!a.includes(x)) a.push(x); }); o[last] = a; }
-                else o[last] = v;
-            }
-            return obj;
-        }
-        const toMulti = u => { const o = {}; for (const k in u) o[k.replace(/\./g, '/')] = isOp(u[k], 'inc') ? rt.increment(u[k].n) : u[k]; return o; };
-
-        async function write(ups) {
-            ups = { ...ups };
-            if ('deck' in ups) { await rt.set(deckRef(), ups.deck); delete ups.deck; }  // le paquet d'abord, puis l'état qui s'en sert
-            const unions = {};
-            for (const k of Object.keys(ups)) if (isOp(ups[k], 'union')) { unions[k] = ups[k]; delete ups[k]; }
-            if (Object.keys(ups).length) await rt.update(roomRef(), toMulti(ups));
-            for (const k in unions) {
-                await rt.runTransaction(rt.ref(rdb, 'rooms/' + currentRoomCode + '/' + k.replace(/\./g, '/')), cur => {
-                    const a = asArr(cur); unions[k].v.forEach(x => { if (!a.includes(x)) a.push(x); }); return a;
-                });
-            }
-        }
-
-        dbGet = async code => { const s = await rt.get(roomRef(code)); return normalize(s.val()); };
-        dbSet = async d => { await rt.set(roomRef(), d); };
-        dbUpdate = write;
-        dbListen = (cb, err) => {
-            let room, ready = false;
-            const emit = () => { if (!ready) return; const d = normalize(room); if (d && deckCache) d.deck = asArr(deckCache); cb(d); };
-            const u1 = rt.onValue(roomRef(), s => { room = s.val(); ready = true; emit(); }, err);
-            const u2 = rt.onValue(deckRef(), s => { deckCache = s.val(); emit(); }, err);
-            return () => { u1(); u2(); deckCache = null; };
-        };
-        dbOnNet = cb => rt.onValue(rt.ref(rdb, '.info/connected'), s => cb(!!s.val()));
-        // Transaction « Firestore-like » : lecture, calcul, puis écriture seulement si rien n'a bougé entre-temps
-        dbTx = async fn => {
-            for (let attempt = 0; attempt < 12; attempt++) {
-                const snap = await rt.get(roomRef()), raw0 = snap.val();
-                const d0 = normalize(raw0);
-                if (d0) {
-                    if (!deckCache) { const ds = await rt.get(deckRef()); if (ds.val()) d0.deck = asArr(ds.val()); }
-                    else d0.deck = asArr(deckCache);
-                }
-                const ups = {};
-                const result = await fn({ get: async () => d0, update: u => Object.assign(ups, u) });
-                if (!Object.keys(ups).length) return result;
-                const mine = { ...ups };
-                if (mine.deck) { await rt.set(deckRef(), mine.deck); }   // le paquet arrive AVANT l'état qui s'en sert
-                delete mine.deck;
-                const out = await rt.runTransaction(roomRef(), cur => {
-                    if (cur === null) return cur;                 // 1er appel possible avec un cache vide : le serveur renverra la vraie valeur
-                    if (!same(cur, raw0)) return undefined;       // quelqu'un a écrit entre-temps : on abandonne et on recommence
-                    return applyUpdates(JSON.parse(JSON.stringify(cur)), mine);
-                });
-                if (out.committed) return result;
-                await new Promise(r => setTimeout(r, 40 * (attempt + 1)));   // conflit : on relit et on recommence
-            }
-            throw new Error('transaction: trop de conflits');
-        };
+    import * as rt from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    const rdb = rt.getDatabase(app);
+    const roomRef = code => rt.ref(rdb, 'rooms/' + (code || currentRoomCode));
+    const asArr = x => Object.values(x || {}).filter(v => v != null);
+    const maps = ['bets','poolToGive','poolInitial','receivedSips','bonusSips','doubled','playerHands','playerStates','totals','settings','given'];
+    const suits = ['♠','♥','♣','♦'], values = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+    // Un caractère par carte. Le sabot et sa position changent ensemble, même en cas de conflit.
+    const pack = cards => cards.map(c => String.fromCharCode(65 + suits.indexOf(c.suit)*13 + values.indexOf(c.value))).join('');
+    const unpack = shoe => [...shoe].map(c => {
+        const i = c.charCodeAt(0) - 65;
+        return { suit: suits[Math.floor(i/13)], value: values[i%13] };
+    });
+    function normalize(raw) {
+        if (!raw) return null;
+        const d = { ...raw, players: asArr(raw.players), queue: asArr(raw.queue), roundNo: raw.roundNo || 0 };
+        for (const k of maps) d[k] = { ...raw[k] };
+        for (const p in d.playerHands) d.playerHands[p] = asArr(d.playerHands[p]);
+        d.dealerHand = asArr(raw.dealerHand);
+        return d;
     }
+    const dbGet = async code => normalize((await rt.get(roomRef(code))).val());
+    let offset = 0, connected = false, watching = false;
+    const now = () => Date.now() + offset;
+    const stamp = () => rt.serverTimestamp();
+    // Un retour vide refuse la décision. Firebase réexécute le calcul en cas de concurrence.
+    async function change(decide, ref = roomRef()) {
+        const result = await rt.runTransaction(ref, raw => {
+            if (!raw) return null; // cache froid : Firebase renverra la valeur distante
+            const patch = decide(normalize(raw));
+            if (!patch) return;
+            return { ...raw, ...patch };
+        }, { applyLocally: false });
+        return result.committed && result.snapshot.exists();
+    }
+    async function submit(decide) {
+        if (!connected) { setNet(false); return false; }
+        try { return await change(decide); }
+        catch (e) { console.warn(e); toast('Action non confirmée. Réessaie.'); return false; }
+    }
+    function setting(key, value) {
+        return submit(d => d.host === myPseudo && d.status === 'waiting' &&
+            { settings: { ...d.settings, [key]: value } });
+    }
+
     // ============================================================
     //  État local
     // ============================================================
@@ -897,6 +910,7 @@
     let prevStatus = null;
     const SESSION_KEY = 'blackout21-session';
     const MUTE_KEY = 'blackout21-mute';
+    const CAP = 3, GRACE = 15000;
     const TURN_MS = 25000;                       // durée d'un tour avant "Rester" automatique
     const $ = id => document.getElementById(id);
     const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -908,7 +922,7 @@
     // ============================================================
     // Échappe tout pseudo avant de l'injecter dans du HTML (anti-XSS)
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    // Pseudo normalisé : majuscules, sans caractères interdits dans les chemins de champs Firestore
+    // Le pseudo sert de clé dans les cartes de joueurs de Realtime Database.
     const norm = s => s.trim().toUpperCase().replace(/[.~*\/\[\]`#$]/g, '');
     const saveSession = () => { try { localStorage.setItem(SESSION_KEY, JSON.stringify({ room: currentRoomCode, pseudo: myPseudo })); } catch (e) {} };
     const clearSession = () => { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} };
@@ -928,7 +942,12 @@
     // Indicateur de connexion
     function setNet(ok) { $('net-pill').classList.toggle('on', !ok); }
     addEventListener('offline', () => setNet(false));
-    addEventListener('online', () => setNet(true));
+    addEventListener('online', () => { if (!watching || connected) setNet(true); });
+    $('retry').onclick = () => {
+        if (navigator.onLine === false) return toast('Vérifie ta connexion puis réessaie.');
+        location.reload();
+    };
+    $('version').onclick = () => openModal('release-modal');
 
     // Mélange Fisher-Yates non biaisé
     function shuffle(a) {
@@ -947,12 +966,6 @@
         }
         while (score > 21 && aces > 0) { score -= 10; aces -= 1; }
         return score;
-    }
-
-    // Écriture protégée : si le réseau lâche, on prévient au lieu de figer la table
-    async function upd(updates) {
-        try { await dbUpdate(updates); return true; }
-        catch (e) { console.warn(e); busy = false; toast('Connexion instable. Réessaie.'); return false; }
     }
 
     // ============================================================
@@ -1100,11 +1113,12 @@
 
     const IN_ROOM = ['screen-mobile-lobby', 'screen-betting', 'screen-mobile-game', 'screen-spectate'];
     const showScreen = (screenId) => {
+        if ($(screenId).classList.contains('active')) return;
         document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
         const s = $(screenId); s.classList.add('active'); s.scrollTop = 0;
         $('error-msg').innerText = "";
         const inRoom = IN_ROOM.includes(screenId);
-        ['btn-quit', 'btn-sound', 'btn-ardoise'].forEach(id => $(id).style.display = inRoom ? 'block' : 'none');
+        ['btn-quit', 'btn-sound', 'btn-ardoise', 'btn-players'].forEach(id => $(id).style.display = inRoom ? 'block' : 'none');
     };
 
     const setTheme = kind => { if (kind && EVENTS[kind]) document.body.dataset.ev = kind; else delete document.body.dataset.ev; };
@@ -1119,7 +1133,7 @@
             emoji: '🔫', name: 'Roulette russe', color: '#ff3b5c',
             short: d => `${d.eventTarget || 'Un joueur'} encaisse les gorgées des gagnants`,
             rule: 'Un joueur est tiré au sort. Tout ce que les gagnants devraient distribuer, c\'est lui qui le boit. Les perdants boivent normalement.',
-            example: 'Si deux joueurs gagnent 3 et 4 gorgées, la cible boit 7 gorgées de plus.'
+            example: 'Si deux joueurs gagnent 3 et 4 gorgées, la cible reçoit 3 au maximum.'
         },
         happy_hour: {
             emoji: '🍻', name: 'Happy hour', color: '#ffb020',
@@ -1154,8 +1168,8 @@
         miroir: {
             emoji: '🪞', name: 'Miroir', color: '#b48cff',
             short: () => 'Ton voisin boit la moitié de tes gorgées',
-            rule: 'Chaque gorgée que tu bois est renvoyée pour moitié (arrondi au-dessus) au joueur suivant dans la liste de la table. Le dernier renvoie au premier.',
-            example: 'Tu bois 5 gorgées : ton voisin en boit 3 en plus.'
+            rule: 'Chaque gorgée que tu bois est renvoyée pour moitié (arrondi au-dessus) au joueur suivant dans la liste de la table. Le dernier renvoie au premier. Le plafond de 3 reste valable.',
+            example: 'Une perte de 3 ajoute 2 au voisin, dans la limite de son plafond.'
         }
     };
     const EVENT_IDS = Object.keys(EVENTS);
@@ -1191,7 +1205,7 @@
         const k = d.activeEvent, r = d.eventResult, E = EVENTS[k];
         if (!E || !r) return null;
         let t = '';
-        if (k === 'roulette') t = r.rouletteSum > 0 ? `${r.target} encaisse ${sips(r.rouletteSum)} des gagnants.` : `Aucun gagnant cette manche : ${r.target} s'en sort.`;
+        if (k === 'roulette') t = r.rouletteSum > 0 ? `${r.target} encaisse ${sips(r.rouletteSum)} des gagnants.` : `Aucun supplément pour ${r.target} cette manche.`;
         else if (k === 'happy_hour') t = 'Toutes les mises ont compté double sur cette manche.';
         else if (k === 'duel') t = (r.winners && r.winners.length)
             ? `${r.winners.join(' & ')} ${r.winners.length > 1 ? 'remportent' : 'remporte'} le duel avec ${r.bestScore} et distribue${r.winners.length > 1 ? 'nt' : ''} ${sips(r.duelGive)}${r.winners.length > 1 ? ' chacun' : ''}.`
@@ -1329,7 +1343,7 @@
     }
 
     // ============================================================
-    //  RÈGLES : un seul juge, utilisé par le serveur (transaction) ET par l'UI
+    //  RÈGLES : même calcul dans la transaction et dans l'interface
     // ============================================================
     function judge(d, p, dHand) {
         const hand = d.playerHands && d.playerHands[p];
@@ -1343,7 +1357,7 @@
         let kind, take = 0, give = 0, tieLoss = false;
         if ((d.playerStates && d.playerStates[p] === 'bust') || ps > 21) { kind = 'bust'; take = bet; }
         else if (pBJ && dBJ) { kind = 'push'; }
-        else if (pBJ) { kind = 'bj'; give = Math.ceil(bet * 1.5); }
+        else if (pBJ) { kind = 'bj'; give = Math.ceil(bet * 1.5) * (ds > 21 && ev === 'bank_bust' ? 2 : 1); }
         else if (dBJ) { kind = 'lose'; take = bet * 2; }             // un 21 en 3 cartes perd contre un blackjack
         else if (ds > 21) { kind = 'win'; give = bet * (ev === 'bank_bust' ? 2 : 1); }
         else if (ps > ds) { kind = 'win'; give = bet; }
@@ -1357,111 +1371,225 @@
     // ============================================================
     //  Création / connexion à la table
     // ============================================================
-    async function createRoom() {
-        myPseudo = norm($('input-pseudo-create').value);
-        if (!myPseudo) return;
-        isHost = true;
-        currentRoomCode = "";
-        // Code sans I ni O, et jamais d'écrasement d'une table existante
-        for (let t = 0; t < 6; t++) {
-            currentRoomCode = Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ".charAt(Math.floor(Math.random() * 24))).join('');
-            try { if (!(await dbGet(currentRoomCode))) break; }
-            catch (e) { toast('Pas de connexion. Réessaie.'); return; }
-        }
-        $('action-create-room').innerText = "CRÉATION... ⏳";
+    let entering = false, leaving = false, presenceRef, generation = 0;
+    async function enter(create) {
+        if (navigator.onLine === false) { setNet(false); return; }
+        if (entering || watching) return;
+        const name = norm($(create ? 'input-pseudo-create' : 'input-pseudo-join').value);
+        const code = $('input-room').value.trim().toUpperCase();
+        if (!name || name.length > 12) return toast('Choisis un pseudo de 1 à 12 caractères.');
+        if (!create && !/^[A-Z]{4}$/.test(code)) return toast('Le code contient 4 lettres.');
+        const button = $(create ? 'action-create-room' : 'action-join-room'), label = button.textContent;
+        entering = true; button.disabled = true; button.textContent = 'Connexion…';
+        const slow = setTimeout(() => setNet(false), 10000);
         try {
-            await dbSet({ status: "waiting", players: [myPseudo], queue: [], host: myPseudo, bets: {}, roundNo: 0, settings: { ...DEFAULT_SETTINGS }, totals: {} });
-        } catch (e) { $('action-create-room').innerText = "C'EST PARTI 🚀"; toast('Impossible de créer la table. Réessaie.'); return; }
-        $('action-create-room').innerText = "C'EST PARTI 🚀";
-        listenToRoom();
-    }
-
-    async function joinRoom() {
-        myPseudo = norm($('input-pseudo-join').value);
-        currentRoomCode = $('input-room').value.trim().toUpperCase();
-        if (!myPseudo || currentRoomCode.length !== 4) return;
-        const resetBtn = () => { $('action-join-room').innerText = "S'INFILTRER 🤫"; };
-        try {
-            $('action-join-room').innerText = "RECHERCHE... ⏳";
-            const data = await dbGet(currentRoomCode);
-            if (!data) { resetBtn(); $('error-msg').innerText = "CODE INVALIDE BRO."; return; }
-            if (data.players.includes(myPseudo) || (data.queue || []).includes(myPseudo)) { resetBtn(); $('error-msg').innerText = 'BLASE DÉJÀ PRIS.'; return; }
-            if (data.host === myPseudo) isHost = true;
-            // En cours de manche : on entre dans la file, on jouera à la manche suivante
-            const midRound = ['betting', 'playing', 'distributing'].includes(data.status);
-            await dbUpdate(midRound ? { queue: union(myPseudo) } : { players: union(myPseudo) });
-            resetBtn();
-            listenToRoom();
-        } catch (error) {
-            resetBtn(); $('error-msg').innerText = "ERREUR RÉSEAU.";
-        }
-    }
-
-    function listenToRoom() {
-        saveSession(); keepAwake();
-        setRoomCode(currentRoomCode);
-        showScreen('screen-mobile-lobby');
-        dbListen(data => {
-            setNet(true);
-            if (data) {
-                localRoomData = data;
-                handleStateChange(localRoomData);
+            if (create) {
+                for (let i = 0; i < 8; i++) {
+                    const key = Array.from({length:4}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+                    const res = await rt.runTransaction(roomRef(key), cur => cur ? undefined : {
+                        status: 'waiting', players: [name], host: name, roundNo: 0, settings: { ...DEFAULT_SETTINGS }
+                    }, {applyLocally:false});
+                    if (res.committed) { currentRoomCode = key; break; }
+                }
+                if (!currentRoomCode) return toast('Aucun code disponible. Réessaie.');
+            } else {
+                if (!await dbGet(code)) return toast('Table introuvable.');
+                const ok = await change(d => {
+                    if (members(d).includes(name) || !d.players.length) return;
+                    const key = ['waiting','finished'].includes(d.status) ? 'players' : 'queue';
+                    return { [key]: [...d[key],name] };
+                }, roomRef(code));
+                if (!ok) return toast('Pseudo déjà pris ou table fermée.');
+                currentRoomCode = code;
             }
-        }, () => setNet(false));
-        dbOnNet(ok => setNet(ok));
+            myPseudo = name;
+            listenToRoom();
+        } catch (e) { console.warn(e); toast('Connexion impossible. Réessaie.'); }
+        finally { clearTimeout(slow); entering = false; button.disabled = false; button.textContent = label; }
+    }
+    const createRoom = () => enter(true), joinRoom = () => enter(false);
+    const members = d => [...d.players, ...d.queue];
+    const presence = (d,p) => {
+        const links = Object.values(d.links?.[p] || {});
+        return links.includes('on') ? 'on' : links.length ? 'away' : 'off';
+    };
+    const states = {on:'En ligne', away:'En pause', off:'Hors ligne'};
+    const signal = (d,p) => {
+        const state = presence(d,p);
+        return `<i class="signal ${state}" role="img" aria-label="${states[state]}"></i>`;
+    };
+    function netError(e) {
+        console.warn(e);
+        $('net-status').textContent = 'Table indisponible';
+        setNet(false);
+    }
+    async function publishPresence() {
+        if (!connected || !presenceRef || leaving) return;
+        try { await rt.set(presenceRef, document.hidden ? 'away' : 'on'); }
+        catch (e) { netError(e); }
+    }
+    async function onNetwork(ok) {
+        const ticket = ++generation;
+        connected = ok;
+        presenceRef = null;
+        $('net-status').textContent = 'Reconnexion…';
+        setNet(ok);
+        if (!ok || leaving) return;
+        try {
+            // Une clé par connexion évite que la fermeture d'un onglet efface les autres.
+            const link = rt.push(rt.child(roomRef(), 'links/' + myPseudo));
+            await rt.onDisconnect(link).remove();
+            if (ticket !== generation || leaving || !connected) return;
+            presenceRef = link;
+            await publishPresence();
+            refresh();
+        } catch (e) { netError(e); }
+    }
+    function refresh() {
+        clearTurnTimer();
+        if (localRoomData && connected && !leaving) handleStateChange(localRoomData);
+    }
+    document.addEventListener('visibilitychange', () => {
+        publishPresence();
+        if (!document.hidden) refresh();
+    });
+    addEventListener('pageshow', e => { if (e.persisted) { publishPresence(); refresh(); } });
+    function listenToRoom() {
+        watching = true;
+        saveSession(); keepAwake(); setRoomCode(currentRoomCode);
+        showScreen('screen-mobile-lobby');
+        rt.onValue(rt.ref(rdb,'.info/serverTimeOffset'), s => { offset = s.val() || 0; refresh(); });
+        rt.onValue(roomRef(), snap => {
+            if (leaving) return;
+            const data = normalize(snap.val());
+            if (!data || !members(data).includes(myPseudo)) {
+                leaving = true; clearSession(); toast('Tu as quitté la table.');
+                setTimeout(() => location.reload(), 1000); return;
+            }
+            if (localRoomData) notices(localRoomData,data);
+            members(data).forEach(p => { if (presence(data,p)==='on') seenOnline.add(p); });
+            localRoomData = data; handleStateChange(data);
+        }, netError);
+        rt.onValue(rt.ref(rdb,'.info/connected'), s => onNetwork(!!s.val()), netError);
+    }
+    const seenOnline = new Set();
+    function notices(old,d) {
+        const before = members(old), after = members(d), messages = [];
+        for (const p of before) if (!after.includes(p)) { seenOnline.delete(p); messages.push(p + ' a quitté la table'); }
+        for (const p of after) {
+            if (p === myPseudo) continue;
+            if (!before.includes(p)) messages.push(p + ' rejoint la table');
+            else if (presence(old,p) !== 'on' && presence(d,p) === 'on' && seenOnline.has(p))
+                messages.push(p + ' est de retour');
+        }
+        if (old.host !== d.host) messages.push(d.host === myPseudo ? '👑 Tu es l’hôte' : '👑 ' + d.host + ' reprend la table');
+        if (messages.length) toast(messages.join(' · '));
+    }
+    let missingHost = '', missingSince = 0, election, electing = false;
+    const candidate = d => d.players.find(p => presence(d,p) === 'on');
+    function elect(d) {
+        clearTimeout(election);
+        if (presence(d,d.host) === 'on' && d.players.includes(d.host)) { missingHost = ''; return; }
+        if (missingHost !== d.host) { missingHost = d.host; missingSince = now(); }
+        if (!connected || electing || document.hidden || candidate(d) !== myPseudo) return;
+        const host = d.host;
+        election = setTimeout(async () => {
+            if (!connected || document.hidden || leaving) return;
+            electing = true;
+            const ok = await submit(cur => cur.host === host && candidate(cur) === myPseudo &&
+                presence(cur,host) !== 'on' && { host: myPseudo });
+            electing = false;
+            if (!ok && localRoomData) {
+                missingSince = now() - GRACE + 2500;
+                elect(localRoomData);
+            }
+        }, Math.max(0, GRACE - (now() - missingSince)));
     }
 
-    // ============================================================
-    //  Départ / sécurités de l'hôte
-    // ============================================================
-    async function leaveRoom() {
-        if (!currentRoomCode || !myPseudo || !localRoomData) return;
-        const d = localRoomData;
-        if ((d.queue || []).includes(myPseudo)) { try { await dbUpdate({ queue: d.queue.filter(p => p !== myPseudo) }); } catch (e) {} return; }
-        const updatedPlayers = d.players.filter(p => p !== myPseudo);
-        const updates = { players: updatedPlayers };
-        const idx = d.players.indexOf(myPseudo);
-        if (d.status === 'playing' && idx >= 0 && idx < d.currentTurnIndex) updates.currentTurnIndex = d.currentTurnIndex - 1;
-        // Si c'est l'hôte qui part, il lègue la couronne au prochain
-        if (isHost && updatedPlayers.length > 0) updates.host = updatedPlayers[0];
-        try { await dbUpdate(updates); } catch (e) {}
-    }
-
-    let hostArmed = false, hostArmT = 0;
-    function hostBarInfo(d) {
-        if (d.status === 'betting') {
-            const n = d.players.filter(p => !(d.bets && d.bets[p])).length;
-            return n ? { label: `Kick ×${n}` } : null;
+    // Départs et gestion de la couronne
+    function removePlayers(d, removed) {
+        const players = d.players.filter(p => !removed.includes(p));
+        const queue = d.queue.filter(p => !removed.includes(p));
+        const links = { ...d.links };
+        removed.forEach(p => delete links[p]);
+        if (!players.length && queue.length) players.push(...queue.splice(0));
+        if (!players.length) return {players: [], queue: [], links: null, status:'closed',host:null,shoe:null};
+        const host = players.includes(d.host) ? d.host : players.find(p => presence(d,p)==='on') || players[0];
+        const patch = {players, queue, host, links};
+        if ((players.length < 2 && ['betting','playing'].includes(d.status)) ||
+            !players.some(p => d.players.includes(p))) {
+            return {...patch, players:[...players,...queue], queue:null, status:'waiting', activeEvent:null, eventTarget:null, shoe:null, bets:null};
         }
         if (d.status === 'playing') {
-            const t = d.players[d.currentTurnIndex];
-            return t && t !== myPseudo ? { label: `Kick ${[...t].slice(0, 7).join('')}` } : null;
+            const prev = d.players[d.currentTurnIndex];
+            patch.currentTurnIndex = d.players.slice(0,d.currentTurnIndex).filter(p => players.includes(p)).length;
+            if (removed.includes(prev)) patch.turnStart = stamp();
+        }
+        if (removed.includes(d.eventTarget) && ['playing','betting'].includes(d.status)) {
+            patch.activeEvent = null; patch.eventTarget = null;
         }
         if (d.status === 'distributing') {
-            return Object.values(d.poolToGive || {}).some(v => v > 0) ? { label: 'Passer' } : null;
+            patch.poolToGive = { ...d.poolToGive };
+            for (const p of removed) delete patch.poolToGive[p];
+            trimPools(players, patch.poolToGive, d.receivedSips);
         }
-        return null;
+        return patch;
+    }
+    async function leaveRoom() {
+        if (!watching || leaving) return false;
+        leaving = true;
+        const ok = await submit(d => removePlayers(d,[myPseudo]));
+        if (!ok) { leaving = false; refresh(); }
+        return ok;
+    }
+    let hostArmed = false, hostArmT = 0, transfer = '';
+    function hostBarInfo(d) {
+        if (d.status === 'betting') {
+            const n = d.players.filter(p => p !== myPseudo && !d.bets[p]).length;
+            if (n) return {label: 'Retirer les joueurs sans mise (' + n + ')'};
+        } else if (d.status === 'playing' && d.players[d.currentTurnIndex] && d.players[d.currentTurnIndex] !== myPseudo)
+            return { label:'Retirer ' + d.players[d.currentTurnIndex] };
+        else if (d.status === 'distributing' && Object.values(d.poolToGive).some(v => v>0))
+            return {label:'Terminer les distributions'};
     }
     function updateHostBar(d) {
-        const info = isHost ? hostBarInfo(d) : null, b = $('btn-host-force');
+        $('btn-players').textContent = (isHost ? '👑 ' : '👥 ') + d.players.length;
+        $('btn-drink-next').style.display = isHost ? 'block' : 'none';
+        const info = isHost && hostBarInfo(d), b = $('btn-host-force');
         b.style.display = info ? 'block' : 'none';
-        if (info) b.textContent = hostArmed ? 'Confirmer ?' : '👑 ' + info.label;
-        else hostArmed = false;
+        if (!info || hostArmed !== info.label) hostArmed = false;
+        if (info) b.textContent = hostArmed ? 'Confirmer · ' + info.label : info.label;
+        $('roster').innerHTML = members(d).map(p => {
+            const can = isHost && p !== myPseudo && d.players.includes(p) && presence(d,p) === 'on';
+            return `<div class="roster">${avatar(p)}<div><b>${esc(p)} ${p === d.host ? '👑':''}</b>
+                <small>${signal(d,p)}${states[presence(d,p)]}${d.queue.includes(p) ? ' · En attente':''}</small></div>
+                ${can ? `<button class="crown-btn" data-crown="${esc(p)}">${transfer === p ? 'Confirmer ?':'Passer 👑'}</button>` : ''}</div>`;
+        }).join('');
+        $('host-note').textContent = presence(d,d.host) !== 'on' ? 'Hôte absent · relais après 15 s si un joueur est disponible.' :
+            isHost ? 'Tu peux confier la couronne à un joueur en ligne.' : d.host + ' gère la table.';
     }
+    $('btn-players').onclick = $('manage-distrib').onclick = () => {
+        transfer = ''; hostArmed = false; updateHostBar(localRoomData); openModal('players-modal');
+    };
+    $('roster').onclick = async e => {
+        const p = e.target.closest('[data-crown]')?.dataset.crown;
+        if (!p) return;
+        if (transfer !== p) { transfer = p; updateHostBar(localRoomData); return; }
+        transfer = '';
+        if (await submit(d => d.host === myPseudo && d.players.includes(p) && presence(d,p)==='on' && {host:p}))
+            closeModal('players-modal');
+    };
     async function hostForce() {
-        const data = localRoomData;
-        if (!isHost || !data) return;
-        if (data.status === 'betting') {
-            const updated = data.players.filter(p => data.bets && data.bets[p]);
-            if (updated.length < data.players.length) await upd({ players: updated });
-        } else if (data.status === 'playing') {
-            const target = data.players[data.currentTurnIndex];
-            if (target && target !== myPseudo) await upd({ players: data.players.filter(p => p !== target) });
-        } else if (data.status === 'distributing') {
-            const updates = {};
-            for (const p in data.poolToGive) { if (data.poolToGive[p] > 0) updates[`poolToGive.${p}`] = 0; }
-            await upd(updates);
-        }
+        const {status, roundNo, players, currentTurnIndex} = localRoomData;
+        const targets = status === 'betting' ? players.filter(p => p !== myPseudo && !localRoomData.bets[p]) : [players[currentTurnIndex]];
+        await submit(d => {
+            if (d.host !== myPseudo || status !== d.status || roundNo !== d.roundNo) return;
+            if (status === 'distributing') return {poolToGive:null};
+            if (status === 'betting') return removePlayers(d,targets.filter(p => !d.bets[p]));
+            if (status === 'playing' && targets[0] && targets[0] !== myPseudo && targets[0] === d.players[d.currentTurnIndex])
+                return removePlayers(d,targets);
+        });
+        closeModal('players-modal');
     }
 
     // ============================================================
@@ -1507,8 +1635,12 @@
         if (mySelectedBet === 0 || betConfirmed) return;
         betConfirmed = true;
         lockBetUI(mySelectedBet); sfx.lock();
-        const ok = await upd({ [`bets.${myPseudo}`]: mySelectedBet });
-        if (!ok) { betConfirmed = false; resetBetUI(getSettings(localRoomData).maxBet); }
+        const rn = localRoomData.roundNo, amount = mySelectedBet;
+        const ok = await submit(d => d.status === 'betting' && d.roundNo === rn && d.players.includes(myPseudo) &&
+            !d.bets[myPseudo] && amount <= getSettings(d).maxBet && { bets:{ ...d.bets, [myPseudo]:amount } });
+        if (!ok && localRoomData.roundNo === rn && !localRoomData.bets[myPseudo]) {
+            betConfirmed = false; resetBetUI(getSettings(localRoomData).maxBet);
+        }
     }
 
     // ============================================================
@@ -1516,196 +1648,232 @@
     // ============================================================
     let starting = false;
     async function startGame() {
-        const d = localRoomData;
-        if (!isHost || starting || !d) return;
+        if (!isHost || starting || !localRoomData) return;
+        const rn = localRoomData.roundNo;
+        if (members(localRoomData).length < 2) return toast('Il faut au moins deux joueurs.');
         starting = true;
         try {
-            const players = [...d.players, ...(d.queue || []).filter(q => !d.players.includes(q))];
-            const set = getSettings(d);
-            let activeEvent = null, eventTarget = null;
-            if (Math.random() < INTENSITY[set.intensity].p) {
-                activeEvent = EVENT_IDS[Math.floor(Math.random() * EVENT_IDS.length)];
-                if (activeEvent === 'roulette') eventTarget = players[Math.floor(Math.random() * players.length)];
-            }
-            await upd({
-                status: "betting", players, queue: [], bets: {}, poolToGive: {}, poolInitial: {}, receivedSips: {}, bonusSips: {},
-                activeEvent, eventTarget, eventResult: null, duelWinner: null, roundNo: (d.roundNo || 0) + 1
+            await submit(d => {
+                if (d.host !== myPseudo || !['waiting','finished'].includes(d.status) || d.roundNo !== rn) return;
+                const players = members(d);
+                if (players.length < 2) return;
+                let activeEvent = null, eventTarget = null;
+                if (Math.random() < INTENSITY[getSettings(d).intensity].p) {
+                    activeEvent = EVENT_IDS[Math.floor(Math.random() * EVENT_IDS.length)];
+                    if (activeEvent === 'roulette') eventTarget = players[Math.floor(Math.random() * players.length)];
+                }
+                return {
+                    status:'betting', players, queue:null, bets:null, poolToGive:null, poolInitial:null,
+                    receivedSips:null, bonusSips:null, given:null, activeEvent, eventTarget, eventResult:null,
+                    roundNo:rn+1, turnStart:null, shoe:null, playerHands:null, playerStates:null, dealerHand:null
+                };
             });
         } finally { starting = false; }
     }
 
-    let dealtRound = -1, dealerRound = -1, finishRound_ = -1;
-
-    async function dealCards(rn) {
-        if (dealtRound === rn) return;
-        dealtRound = rn;
+    // Les gardes portent sur la manche et l'hôte au moment de la validation, y compris après un relais.
+    const pending = new Set();
+    async function advance(phase,rn,decide) {
+        const key = phase + rn;
+        if (!connected || pending.has(key) || leaving) return;
+        pending.add(key);
         try {
-            const ok = await dbTx(async tx => {
-                const d = await tx.get();
-                if (!d || d.status !== 'betting' || (d.roundNo || 0) !== rn) return false;
-                if (!d.players.length || !d.players.every(p => d.bets && d.bets[p])) return false;
-                let deck = [];
-                for (let k = 0; k < 6; k++) for (const su of ['♠', '♥', '♣', '♦']) for (const v of ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']) deck.push({ suit: su, value: v });
-                deck = shuffle(deck);
-                let pos = 0; const playerHands = {}, playerStates = {};
-                d.players.forEach(p => { playerHands[p] = [deck[pos++], deck[pos++]]; playerStates[p] = "playing"; });
-                tx.update({
-                    status: "playing", deck, deckPos: pos + 2, playerHands, playerStates,
-                    dealerHand: [deck[pos], deck[pos + 1]], currentTurnIndex: 0,
-                    dealerPlayed: false, dealerPlaying: false, doubled: {}
-                });
-                return true;
+            const ok = await submit(d => {
+                if (d.host !== myPseudo || d.status !== phase || d.roundNo !== rn) return;
+                return decide(d);
             });
-            if (!ok) dealtRound = -1;
-        } catch (e) { console.warn(e); dealtRound = -1; }
+            if (!ok) setTimeout(() => {
+                if (localRoomData?.status === phase && localRoomData.roundNo === rn && isHost) refresh();
+            }, 2500);
+        } finally { pending.delete(key); }
     }
 
-    async function playDealerTurn(rn) {
-        if (dealerRound === rn) return;
-        dealerRound = rn;
-        try {
-            const ok = await dbTx(async tx => {
-                const d = await tx.get();
-                if (!d || d.status !== 'playing' || (d.roundNo || 0) !== rn || d.dealerPlayed || d.currentTurnIndex < d.players.length) return false;
-                let pos = d.deckPos || 0; const dHand = [...d.dealerHand];
-                while (calculateScore(dHand) < 17) dHand.push(d.deck[pos++]);
-                const players = d.players, ev = d.activeEvent;
-                const dScore = calculateScore(dHand), dBJ = dHand.length === 2 && dScore === 21, dBust = dScore > 21;
-                const pool = {}, recv = {}, bonus = {}, takes = {};
-                players.forEach(p => { pool[p] = 0; recv[p] = 0; bonus[p] = 0; });
-                const res = { kind: ev || null, target: d.eventTarget || null, winners: [], bestScore: null, duelGive: 0, dealerBust: dBust, dealerBJ: dBJ, ties: 0, mirror: 0, rouletteSum: 0 };
-                let best = -1, winners = [];
-                const rouletteOn = ev === 'roulette' && players.includes(d.eventTarget);
-                players.forEach(p => {
-                    const j = judge(d, p, dHand);
-                    if (!j) return;
-                    takes[p] = j.take;
-                    if (j.tieLoss) res.ties++;
-                    if (ev === 'bank_bust' && dBJ) { recv[p] += 3; bonus[p] += 3; }
-                    if (rouletteOn) {
-                        if (j.give > 0) { recv[d.eventTarget] += j.give; bonus[d.eventTarget] += j.give; res.rouletteSum += j.give; }
-                        recv[p] += j.take;
-                    } else if (ev === 'duel') {
-                        recv[p] += j.take;
-                        if (j.kind !== 'bust') { if (j.ps > best) { best = j.ps; winners = [p]; } else if (j.ps === best) winners.push(p); }
-                    } else { pool[p] += j.give; recv[p] += j.take; }
+    function dealCards(rn) {
+        return advance('betting',rn,d => {
+            if (d.players.length < 2 || !d.players.every(p => d.bets[p])) return;
+            let deck = [];
+            for (let k = 0; k < 6; k++) for (const su of ['♠', '♥', '♣', '♦']) for (const v of ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']) deck.push({ suit: su, value: v });
+            deck = shuffle(deck);
+            let pos = 0; const playerHands = {}, playerStates = {};
+            d.players.forEach(p => { playerHands[p] = [deck[pos++], deck[pos++]]; playerStates[p] = "playing"; });
+            return {
+                status: "playing", shoe: pack(deck), turnStart: stamp(), deckPos: pos + 2, playerHands, playerStates,
+                dealerHand: [deck[pos], deck[pos + 1]], currentTurnIndex: 0,
+                dealerPlayed: false, dealerPlaying: false, doubled: {}
+            };
+        });
+    }
+
+    function playDealerTurn(rn) {
+        return advance('playing',rn,d => {
+            if (d.dealerPlayed || d.currentTurnIndex < d.players.length || !d.shoe) return;
+            d.deck = unpack(d.shoe);
+            let pos = d.deckPos || 0; const dHand = [...d.dealerHand];
+            while (calculateScore(dHand) < 17 && pos < d.deck.length) dHand.push(d.deck[pos++]);
+            const players = d.players, ev = d.activeEvent;
+            const dScore = calculateScore(dHand), dBJ = dHand.length === 2 && dScore === 21, dBust = dScore > 21;
+            const pool = {}, recv = {}, bonus = {}, takes = {};
+            players.forEach(p => { pool[p] = 0; recv[p] = 0; bonus[p] = 0; });
+            const res = { kind: ev || null, target: d.eventTarget || null, winners: [], bestScore: null, duelGive: 0, dealerBust: dBust, dealerBJ: dBJ, ties: 0, mirror: 0, rouletteSum: 0 };
+            let best = -1, winners = [];
+            const rouletteOn = ev === 'roulette' && players.includes(d.eventTarget);
+            players.forEach(p => {
+                const j = judge(d, p, dHand);
+                if (!j) return;
+                takes[p] = j.take;
+                if (j.tieLoss) res.ties++;
+                if (ev === 'bank_bust' && dBJ) { recv[p] += 3; bonus[p] += 3; }
+                if (rouletteOn) {
+                    if (j.give > 0) { recv[d.eventTarget] += j.give; bonus[d.eventTarget] += j.give; res.rouletteSum += j.give; }
+                    recv[p] += j.take;
+                } else if (ev === 'duel') {
+                    recv[p] += j.take;
+                    if (j.kind !== 'bust') { if (j.ps > best) { best = j.ps; winners = [p]; } else if (j.ps === best) winners.push(p); }
+                } else { pool[p] += j.give; recv[p] += j.take; }
+            });
+            if (ev === 'duel' && winners.length) { const n = Math.max(1, best - 15); winners.forEach(w => pool[w] += n); res.winners = winners; res.bestScore = best; res.duelGive = n; }
+            if (ev === 'tournee') players.forEach(p => { recv[p] += 1; bonus[p] += 1; });
+            if (ev === 'miroir' && players.length > 1) {
+                players.forEach((p, i) => {
+                    const nx = players[(i + 1) % players.length], m = Math.ceil(Math.min(CAP,takes[p] || 0) / 2);
+                    if (m > 0) { recv[nx] += m; bonus[nx] += m; res.mirror += m; }
                 });
-                if (ev === 'duel' && winners.length) { const n = Math.max(1, best - 15); winners.forEach(w => pool[w] += n); res.winners = winners; res.bestScore = best; res.duelGive = n; }
-                if (ev === 'tournee') players.forEach(p => { recv[p] += 1; bonus[p] += 1; });
-                if (ev === 'miroir' && players.length > 1) {
-                    players.forEach((p, i) => {
-                        const nx = players[(i + 1) % players.length], m = Math.ceil((takes[p] || 0) / 2);
-                        if (m > 0) { recv[nx] += m; bonus[nx] += m; res.mirror += m; }
-                    });
+            }
+            for (const p of players) {
+                recv[p] = Math.min(CAP, recv[p]);
+                bonus[p] = Math.max(0, recv[p] - takes[p]);
+            }
+            if (rouletteOn) res.rouletteSum = bonus[d.eventTarget];
+            if (ev === 'miroir') res.mirror = Object.values(bonus).reduce((a,b) => a+b,0);
+            trimPools(players,pool,recv);
+            return {
+                turnStart:null, dealerHand: dHand, deckPos: pos, dealerPlayed: true, dealerPlaying: false,
+                poolToGive: pool, poolInitial: { ...pool }, receivedSips: recv, bonusSips: bonus, eventResult: res, status: "distributing"
+            };
+        });
+    }
+
+    // Les montants devenus impossibles à donner sont annulés, jamais comptés comme donnés.
+    function trimPools(players,pool,recv) {
+        for (const p of players) {
+            const left = players.reduce((n,q) => n + (p === q ? 0 : Math.max(0,CAP-(recv[q]||0))), 0);
+            pool[p] = Math.min(left,pool[p]||0);
+        }
+    }
+    function finishRound(rn) {
+        return advance('distributing',rn,d => {
+            if (Object.values(d.poolToGive).some(v => v>0)) return;
+            const totals = { ...(d.totals || {}) };
+            d.players.forEach(p => {
+                const t = { drank: 0, given: 0, busts: 0, wins: 0, bj: 0, rounds: 0, ...(totals[p] || {}) };
+                const j = judge(d, p, d.dealerHand);
+                t.rounds += 1;
+                t.drank += (d.receivedSips && d.receivedSips[p]) || 0;
+                t.given += d.given[p] || 0;
+                if (j) { if (j.kind === 'bust') t.busts += 1; if (j.kind === 'win' || j.kind === 'bj') t.wins += 1; if (j.kind === 'bj') t.bj += 1; }
+                totals[p] = t;
+            });
+            return {status:'finished', totals, shoe:null};
+        });
+    }
+
+    // Un tour reste identifiable après un départ, une reprise ou un appui concurrent.
+    const turnId = d => JSON.stringify([d.roundNo,d.players[d.currentTurnIndex],d.deckPos,d.turnStart]);
+    async function play(action, key = turnId(localRoomData)) {
+        const auto = action === 'auto';
+        if (!connected || (!auto && busy) || leaving) return;
+        if (!auto) {
+            busy = true;
+            $('mobile-controls').querySelectorAll('button').forEach(b => b.disabled = true);
+        }
+        try {
+            const ok = await submit(d => {
+                const p = d.players[d.currentTurnIndex], hand = d.playerHands[p];
+                if (d.status !== 'playing' || turnId(d) !== key || !hand || !d.shoe ||
+                    d.playerStates[p] !== 'playing' || !d.turnStart) return;
+                const natural = calculateScore(hand) === 21, expired = now() >= d.turnStart + TURN_MS;
+                if (auto ? (p !== myPseudo && d.host !== myPseudo) || (!natural && !expired) :
+                    p !== myPseudo || expired || natural) return;
+                const patch = { turnStart:stamp() };
+                let done = true, state = 'stand';
+                if (action === 'hit' || action === 'double') {
+                    if (action === 'double' && hand.length !== 2) return;
+                    const deck = unpack(d.shoe);
+                    if (!deck[d.deckPos]) return;
+                    const next = [...hand,deck[d.deckPos]], score = calculateScore(next);
+                    patch.playerHands = {...d.playerHands,[p]:next};
+                    patch.deckPos = d.deckPos+1;
+                    if (action === 'double') patch.doubled = {...d.doubled,[p]:true};
+                    if (score>21) state = 'bust';
+                    done = action === 'double' || score>=21;
                 }
-                tx.update({
-                    dealerHand: dHand, deckPos: pos, dealerPlayed: true, dealerPlaying: false,
-                    poolToGive: pool, poolInitial: { ...pool }, receivedSips: recv, bonusSips: bonus, eventResult: res, status: "distributing"
-                });
-                return true;
+                if (done) {
+                    patch.playerStates = {...d.playerStates,[p]:state};
+                    patch.currentTurnIndex = d.currentTurnIndex+1;
+                }
+                return patch;
             });
-            if (!ok) dealerRound = -1;
-        } catch (e) { console.warn(e); dealerRound = -1; }
+            if (auto && ok) toast('Tour terminé · rester automatique');
+            if (!ok && auto && connected && turnTimer.key === key)
+                turnTimer.tids.push(setTimeout(() => { if (turnTimer.key === key) play('auto',key); },1500));
+        } finally {
+            if (!auto) setTimeout(() => {
+                busy = false;
+                $('mobile-controls').querySelectorAll('button').forEach(b => b.disabled = false);
+            }, 350);
+        }
     }
+    const hit = () => play('hit'), stand = () => play('stand'), double = () => play('double');
 
-    // Fin de manche : on passe à "finished" et on cumule l'ardoise (une seule fois par manche)
-    async function finishRound(rn) {
-        if (finishRound_ === rn) return;
-        finishRound_ = rn;
+    let giving = false;
+    async function giveSipTo(target, amount) {
+        if (giving || !localRoomData) return;
+        const rn = localRoomData.roundNo;
+        giving = true;
         try {
-            await dbTx(async tx => {
-                const d = await tx.get();
-                if (!d || d.status !== 'distributing' || (d.roundNo || 0) !== rn) return;
-                if (Object.values(d.poolToGive || {}).some(v => v > 0)) return;
-                const totals = { ...(d.totals || {}) };
-                d.players.forEach(p => {
-                    const t = { drank: 0, given: 0, busts: 0, wins: 0, bj: 0, rounds: 0, ...(totals[p] || {}) };
-                    const j = judge(d, p, d.dealerHand);
-                    t.rounds += 1;
-                    t.drank += (d.receivedSips && d.receivedSips[p]) || 0;
-                    t.given += (d.poolInitial && d.poolInitial[p]) || 0;
-                    if (j) { if (j.kind === 'bust') t.busts += 1; if (j.kind === 'win' || j.kind === 'bj') t.wins += 1; if (j.kind === 'bj') t.bj += 1; }
-                    totals[p] = t;
-                });
-                tx.update({ status: 'finished', totals });
+            const ok = await submit(d => {
+                if (d.status !== 'distributing' || d.roundNo !== rn || !d.players.includes(myPseudo)) return;
+                const pool = {...d.poolToGive}, recv = {...d.receivedSips}, given = {...d.given};
+                if (!pool[myPseudo]) return;
+                if (target === null) pool[myPseudo] = 0;
+                else {
+                    if (target === myPseudo || !d.players.includes(target)) return;
+                    const n = Math.min(amount,pool[myPseudo],CAP-(recv[target]||0));
+                    if (!Number.isInteger(n) || n<=0) return;
+                    pool[myPseudo] -= n;
+                    recv[target] = (recv[target]||0)+n;
+                    given[myPseudo] = (given[myPseudo]||0)+n;
+                }
+                trimPools(d.players,pool,recv);
+                return {poolToGive:pool,receivedSips:recv,given};
             });
-        } catch (e) { console.warn(e); finishRound_ = -1; }
+            if (ok) { sfx.chip(); buzz(15); }
+        } finally { setTimeout(() => giving = false,300); }
     }
+    $('skip-mine').onclick = () => giveSipTo(null,0);
 
-    // ============================================================
-    //  Actions du joueur
-    // ============================================================
-    function turnLocked(d) {
-        const target = d.players[d.currentTurnIndex];
-        return target !== myPseudo || busy || d.status !== 'playing' ? null : target;
-    }
-    async function hit() {
-        const data = localRoomData, target = turnLocked(data); if (!target) return;
-        busy = true; setTimeout(() => { busy = false; }, 2500);
-        $('mobile-controls').style.display = 'none';
-        const pos = data.deckPos || 0, hand = [...data.playerHands[target], data.deck[pos]];
-        const updates = { deckPos: pos + 1, [`playerHands.${target}`]: hand };
-        const sc = calculateScore(hand);
-        if (sc > 21) { updates[`playerStates.${target}`] = "bust"; updates.currentTurnIndex = data.currentTurnIndex + 1; }
-        else if (sc === 21) { updates[`playerStates.${target}`] = "stand"; updates.currentTurnIndex = data.currentTurnIndex + 1; }   // 21 : on reste automatiquement
-        await upd(updates);
-    }
-    async function stand() {
-        const data = localRoomData, target = turnLocked(data); if (!target) return;
-        busy = true; setTimeout(() => { busy = false; }, 2500);
-        $('mobile-controls').style.display = 'none';
-        await upd({ [`playerStates.${target}`]: "stand", currentTurnIndex: data.currentTurnIndex + 1 });
-    }
-    async function double() {
-        const data = localRoomData, target = turnLocked(data); if (!target) return;
-        const cur = data.playerHands[target]; if (cur.length !== 2) return;
-        busy = true; setTimeout(() => { busy = false; }, 2500);
-        $('mobile-controls').style.display = 'none';
-        const pos = data.deckPos || 0, hand = [...cur, data.deck[pos]];
-        await upd({ deckPos: pos + 1, [`playerHands.${target}`]: hand, [`playerStates.${target}`]: calculateScore(hand) > 21 ? "bust" : "stand", [`doubled.${target}`]: true, currentTurnIndex: data.currentTurnIndex + 1 });
-    }
-    // "Rester" forcé (chrono écoulé ou 21) : écriture absolue, sans risque si deux clients la déclenchent
-    async function standFor(p, idx) {
-        const d = localRoomData;
-        if (!d || d.status !== 'playing' || d.currentTurnIndex !== idx || d.players[idx] !== p || (d.playerStates && d.playerStates[p] !== 'playing')) return;
-        await upd({ [`playerStates.${p}`]: "stand", currentTurnIndex: idx + 1 });
-    }
-
-    // Don de gorgées : incréments atomiques (deux joueurs peuvent donner à la même cible en même temps)
-    async function giveSipTo(targetPlayer, amount) {
-        const data = localRoomData, left = (data.poolToGive && data.poolToGive[myPseudo]) || 0;
-        if (left < amount || amount < 1) return;
-        sfx.chip(); buzz(15);
-        await upd({ [`poolToGive.${myPseudo}`]: inc(-amount), [`receivedSips.${targetPlayer}`]: inc(amount) });
-    }
-
-    // ============================================================
-    //  Chrono de tour : "Rester" automatique pour ne jamais bloquer la table
-    // ============================================================
-    const turnTimer = { key: '', start: 0, tids: [] };
-    let autoKey = '', urgentT = 0;
+    let urgentT = 0;
+    const turnTimer = { key:'', start:0, tids:[] };
     function clearTurnTimer() { turnTimer.tids.forEach(clearTimeout); turnTimer.tids = []; turnTimer.key = ''; }
     function syncTurnTimer(data) {
         const p = data.players[data.currentTurnIndex];
-        if (data.status !== 'playing' || !p) { clearTurnTimer(); return null; }
-        const key = `${data.roundNo || 0}:${data.currentTurnIndex}:${(data.playerHands && data.playerHands[p] || []).length}`;
-        if (turnTimer.key === key) return { fresh: false, key, p };
-        clearTurnTimer(); turnTimer.key = key; turnTimer.start = Date.now();
-        const idx = data.currentTurnIndex;
-        const auto = () => {
-            if (turnTimer.key !== key) return;
-            const d = localRoomData;
-            if (!d || d.status !== 'playing' || d.currentTurnIndex !== idx || d.players[idx] !== p || d.playerStates[p] !== 'playing') return;
-            toast(p === myPseudo ? 'Trop lent ! Tu restes automatiquement.' : `${p} dort : il reste automatiquement.`);
-            standFor(p, idx);
-        };
-        if (p === myPseudo) {
-            turnTimer.tids.push(setTimeout(auto, TURN_MS));
-            [5, 4, 3, 2, 1].forEach(s => turnTimer.tids.push(setTimeout(() => { if (turnTimer.key === key) { sfx.tick(); buzz(30); } }, TURN_MS - s * 1000)));
-        } else if (isHost) {
-            turnTimer.tids.push(setTimeout(auto, TURN_MS + 2500));      // filet de sécurité si le joueur a perdu la connexion
+        if (data.status !== 'playing' || !p || !data.turnStart) { clearTurnTimer(); return null; }
+        const key = turnId(data);
+        if (key === turnTimer.key && turnTimer.host === isHost) return {fresh:false,key,p};
+        clearTurnTimer();
+        Object.assign(turnTimer,{key,host:isHost,start:data.turnStart});
+        const natural = calculateScore(data.playerHands[p]) === 21;
+        const left = data.turnStart + (natural ? 1100 : TURN_MS) - now();
+        if (p === myPseudo || isHost) {
+            turnTimer.tids.push(setTimeout(() => {
+                if (turnTimer.key === key) play('auto',key);
+            },Math.max(0,left)+(p === myPseudo ? 0 : 350)));
         }
-        return { fresh: true, key, p };
+        if (p === myPseudo && !natural) {
+            for (let s=5;s>0;s--) if (left > s*1000)
+                turnTimer.tids.push(setTimeout(() => {sfx.tick(); buzz(30);},left-s*1000));
+        }
+        return {fresh:true,key,p};
     }
 
     // ============================================================
@@ -1792,9 +1960,9 @@
             else if (isTarget) badge = '🎯 encaisse tout';
             else if (isLeader) badge = '⚔️ en tête';
             const cls = ['seat', turn && 'on-turn', stt === 'bust' && 'bust', p === me && 'me', isTarget && 'target', isLeader && 'leader'].filter(Boolean).join(' ');
-            const elapsed = turn ? Date.now() - turnTimer.start : 0;
+            const elapsed = turn ? Math.max(0,now() - turnTimer.start) : 0;
             const tbar = turn ? `<div class="tbar on run" style="--dur:${TURN_MS}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
-            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${esc(p)}</b><span class="sc">${icon} ${sc}</span><small>${(data.bets && data.bets[p]) ?? ''} 🥃${got > 0 ? ` <i>· boit ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
+            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small>${(data.bets && data.bets[p]) ?? ''} 🥃${got > 0 ? ` <i>· boit ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
         }).join('');
         if (turnInfo && turnInfo.fresh) strip.querySelector('.seat.on-turn')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 
@@ -1859,17 +2027,14 @@
             if (isMyTurn && stt !== 'bust') {
                 if ((turnInfo && turnInfo.fresh) || !tb.classList.contains('on')) {
                     tb.classList.remove('run', 'urgent'); void tb.offsetWidth;
+                    const elapsed = Math.max(0,now()-turnTimer.start);
+                    tb.querySelector('i').style.animationDelay = '-' + elapsed + 'ms';
                     tb.style.setProperty('--dur', TURN_MS + 'ms'); tb.classList.add('on', 'run');
-                    clearTimeout(urgentT); urgentT = setTimeout(() => tb.classList.add('urgent'), TURN_MS - 6000);
+                    clearTimeout(urgentT); urgentT = setTimeout(() => tb.classList.add('urgent'), TURN_MS - elapsed - 6000);
                 }
             } else { tb.classList.remove('on', 'run', 'urgent'); clearTimeout(urgentT); }
 
-            // 21 : on reste automatiquement
-            if (isMyTurn && sc === 21 && turnInfo && autoKey !== turnInfo.key) {
-                autoKey = turnInfo.key; const idx = data.currentTurnIndex;
-                toast('21 ! Tu restes automatiquement.');
-                setTimeout(() => { if (turnTimer.key === autoKey) standFor(me, idx); }, 1100);
-            }
+            if (isMyTurn && sc === 21 && turnInfo?.fresh) toast('21 ! Tu restes automatiquement.');
 
             // Ligne d'explication de l'événement pour moi
             let line = '';
@@ -1885,7 +2050,7 @@
             panel.classList.toggle('target', evk === 'roulette' && data.eventTarget === me);
             panel.classList.toggle('leader', leaders.includes(me));
 
-            $('mobile-controls').style.display = (isMyTurn && stt !== 'bust') ? "grid" : "none";
+            $('mobile-controls').style.display = (isMyTurn && stt === "playing" && sc < 21 && data.turnStart && data.shoe) ? "grid" : "none";
             $('btn-action-double').style.display = myHand.length === 2 ? "block" : "none";
         }
 
@@ -1910,6 +2075,7 @@
                 distribModal.style.display = "flex";
                 renderVerdict($('distrib-verdict'), data);
                 const isDuelWinner = data.activeEvent === 'duel' && data.eventResult && (data.eventResult.winners || []).includes(me);
+                $('skip-mine').hidden = !myAmountToGive;
                 if (myAmountToGive > 0) {
                     $('distrib-modal-title').textContent = isDuelWinner ? 'VAINQUEUR DU DUEL ⚔️' : 'BINGO 🎉';
                     $('distrib-big').textContent = myAmountToGive;
@@ -1917,14 +2083,14 @@
                     if (distribOpened !== rn) { distribOpened = rn; burst(150); buzz([80, 40, 80, 40, 200]); sfx.win(); }
 
                     const btnContainer = $('distrib-buttons-container'); btnContainer.innerHTML = "";
-                    data.players.filter(p => p !== me).forEach((p, i) => {
+                    data.players.filter(p => p !== me && (data.receivedSips[p]||0) < CAP).forEach((p, i) => {
                         const got = (data.receivedSips && data.receivedSips[p]) || 0;
                         const row = document.createElement('div');
                         row.className = 'distrib-row'; row.style.animationDelay = `${i * 60}ms`;
-                        row.innerHTML = `${avatar(p, 38)}<span class="distrib-name">${esc(p)}${got ? `<span class="got">boit déjà ${got}</span>` : ''}</span>
+                        row.innerHTML = `${avatar(p, 38)}<span class="distrib-name">${esc(p)}${got ? `<span class="got">reçu · ${got}/3</span>` : ''}</span>
                             <div>
                                 <button class="btn-give" data-target="${esc(p)}" data-amount="1">+1</button>
-                                <button class="btn-give btn-give-all" data-target="${esc(p)}" data-amount="all">TOUT</button>
+                                <button class="btn-give btn-give-all" data-target="${esc(p)}" data-amount="all">+${Math.min(myAmountToGive,CAP-got)} MAX</button>
                             </div>`;
                         btnContainer.appendChild(row);
                     });
@@ -1954,9 +2120,9 @@
         if (received > 0) {
             drinkModal.dataset.mode = 'hurt';
             $('drink-modal-icon').textContent = myKind === 'bust' ? '💀' : '🥃';
-            $('drink-modal-title').textContent = "CUL SEC !";
+            $('drink-modal-title').textContent = "TON BILAN";
             $('drink-big').textContent = received;
-            $('drink-modal-text').textContent = received > 1 ? 'GORGÉES DANS LE GOSIER' : 'GORGÉE DANS LE GOSIER';
+            $('drink-modal-text').textContent = received > 1 ? 'GORGÉES · TU PEUX PASSER' : 'GORGÉE · TU PEUX PASSER';
             buzz([200, 80, 200]); sfx.glug();
         } else {
             drinkModal.dataset.mode = 'safe';
@@ -1990,7 +2156,7 @@
     }
     function ardoiseData(d) {
         const totals = d.totals || {};
-        const names = [...new Set([...(d.players || []), ...(d.queue || [])])];
+        const names = [...new Set([...Object.keys(totals), ...(d.players || [])])];
         const rows = names.map(p => ({ p, drank: 0, given: 0, busts: 0, wins: 0, bj: 0, rounds: 0, ...(totals[p] || {}) }))
             .sort((a, b) => b.drank - a.drank || a.p.localeCompare(b.p));
         const rounds = Math.max(0, ...rows.map(r => r.rounds || 0));
@@ -2003,7 +2169,7 @@
             if ((a = pick('wins'))) titles.push({ ico: '🍀', t: 'Le chanceux', p: a.p, v: `${a.wins} manche${a.wins > 1 ? 's' : ''} gagnée${a.wins > 1 ? 's' : ''}` });
             if ((a = pick('given'))) titles.push({ ico: '🎁', t: 'Le généreux', p: a.p, v: `${sips(a.given)} distribuées` });
             if ((a = pick('bj'))) titles.push({ ico: '🃏', t: 'Roi du blackjack', p: a.p, v: `${a.bj} blackjack${a.bj > 1 ? 's' : ''}` });
-            if (rounds >= 3) { const sage = [...rows].sort((x, y) => x.drank - y.drank)[0]; if (sage && sage.drank < rows[0].drank) titles.push({ ico: '😇', t: 'Le sage', p: sage.p, v: `seulement ${sips(sage.drank)}` }); }
+            if (rounds >= 3) { const sage = rows.filter(r => r.rounds > 0).sort((x, y) => x.drank - y.drank)[0]; if (sage && sage.drank < rows[0].drank) titles.push({ ico: '😇', t: 'Le sage', p: sage.p, v: `seulement ${sips(sage.drank)}` }); }
         }
         return { rows, rounds, titles };
     }
@@ -2069,11 +2235,13 @@
     function renderLobby(data) {
         showScreen('screen-mobile-lobby');
         $('lobby-players').innerHTML = data.players.map((p, i) =>
-            `<div class="who" style="--i:${i}">${avatar(p, 38)}<span>${esc(p)}</span>${p === data.host ? '<em class="crown">👑</em>' : ''}</div>`).join('');
+            `<div class="who" style="--i:${i}">${avatar(p, 38)}<b>${signal(data,p)}${esc(p)}</b>${p === data.host ? '<em class="crown">👑</em>' : ''}</div>`).join('');
         const q = (data.queue || []).length;
         $('lobby-count').textContent = `${data.players.length} JOUEUR${data.players.length > 1 ? 'S' : ''}${q ? ` · +${q}` : ''}`;
         $('btn-start-game').style.display = isHost ? "block" : "none";
         $('msg-wait-host').style.display = isHost ? "none" : "block";
+        $('btn-start-game').disabled = members(data).length < 2;
+        $('btn-start-game').textContent = members(data).length < 2 ? 'En attente d’un joueur' : 'Lancer la partie 🚀';
         const set = getSettings(data), s1 = $('seg-intensity'), s2 = $('seg-maxbet');
         [...s1.children].forEach(b => b.classList.toggle('on', b.dataset.v === set.intensity));
         [...s2.children].forEach(b => b.classList.toggle('on', b.dataset.v === String(set.maxBet)));
@@ -2091,7 +2259,7 @@
         renderEventBanner($('bet-event'), data);
         $('bet-waiting').innerHTML = data.players.map(p => {
             const ok = !!(data.bets && data.bets[p]);
-            return `<span class="mini${ok ? ' ok' : ''}">${avatar(p, 22)}${esc(p)} ${ok ? '✓' : '…'}</span>`;
+            return `<span class="mini${ok ? ' ok' : ''}">${avatar(p, 22)}${signal(data,p)}${esc(p)} ${ok ? '✓' : '…'}</span>`;
         }).join('');
         if (isHost && data.players.length && data.players.every(p => data.bets && data.bets[p])) dealCards(rn);
     }
@@ -2104,35 +2272,39 @@
         if (!seen) playEventStage(data);
     }
 
+    // Reprise d'une table 1.0 déjà distribuée avant la publication.
+    async function restoreLegacy(rn) {
+        if (pending.has('legacy') || !connected) return;
+        pending.add('legacy');
+        try {
+            const snap = await rt.get(rt.ref(rdb,'decks/'+currentRoomCode));
+            await submit(d => {
+                if (d.status !== 'playing' || d.roundNo !== rn || d.host !== myPseudo || d.shoe) return;
+                return snap.exists() ? {shoe:pack(asArr(snap.val())),turnStart:stamp()} :
+                    {status:'waiting',activeEvent:null};
+            });
+        } catch(e) { netError(e); }
+        finally { pending.delete('legacy'); }
+    }
+
     function handleStateChange(data) {
-        busy = false;
         const queue = data.queue || [], inQueue = queue.includes(myPseudo);
-        // Joueur retiré de la table (kick de l'hôte ou départ) : retour à l'accueil
-        if (myPseudo && data.players && !data.players.includes(myPseudo) && !inQueue) {
-            clearSession(); toast('Tu as quitté la table.'); setTimeout(() => window.location.reload(), 900); return;
-        }
-        // MIGRATION AUTOMATIQUE DE L'HÔTE
-        if (data.players && data.players.length > 0) {
-            if (!data.players.includes(data.host) && data.players[0] === myPseudo) {
-                upd({ host: myPseudo });
-                isHost = true;
-            } else {
-                isHost = (data.host === myPseudo);
-            }
-        }
-        const st = data.status, rn = data.roundNo || 0;
+        isHost = data.host === myPseudo;
+        const st = data.status, rn = data.roundNo;
+        elect(data);
         setTheme(st === 'waiting' ? null : data.activeEvent);
         updateHostBar(data);
+        if (st !== 'playing') clearTurnTimer();
+        if (st === 'waiting' && prevStatus && prevStatus !== 'waiting') {
+            toast('Manche annulée · en attente de joueurs');
 
-        // NETTOYAGE AUTO DES GHOSTS EN DISTRIBUTION
-        if (isHost && st === "distributing") {
-            const updates = {}; let needsUpdate = false;
-            for (const p in data.poolToGive) {
-                if (data.poolToGive[p] > 0 && !data.players.includes(p)) { updates[`poolToGive.${p}`] = 0; needsUpdate = true; }
-            }
-            if (needsUpdate) upd(updates);
         }
-
+        if (isHost && st === 'playing' && !data.shoe) {
+            restoreLegacy(rn);
+            return;
+        }
+        if (st === 'distributing' && isHost && !Object.values(data.poolToGive).some(n => n > 0)
+            && !data.playerHands[myPseudo]) finishRound(rn);
         if (st !== 'distributing' && st !== 'finished') { closeModal('mobile-distrib-modal'); closeModal('mobile-drink-modal'); }
         if (st === 'betting' || st === 'waiting') reveal.round = -1;
 
@@ -2142,7 +2314,7 @@
             if (inQueue) {
                 showScreen('screen-spectate');
                 $('spec-status').textContent = 'Les joueurs posent leurs mises…';
-                $('spec-bet-waiting').innerHTML = data.players.map(p => `<span class="mini${data.bets && data.bets[p] ? ' ok' : ''}">${avatar(p, 22)}${esc(p)} ${data.bets && data.bets[p] ? '✓' : '…'}</span>`).join('');
+                $('spec-bet-waiting').innerHTML = data.players.map(p => `<span class="mini${data.bets && data.bets[p] ? ' ok' : ''}">${avatar(p, 22)}${signal(data,p)}${esc(p)} ${data.bets && data.bets[p] ? '✓' : '…'}</span>`).join('');
             } else renderBetting(data, rn);
             maybePlayStage(data, rn);
         } else if (st === "playing") {
@@ -2174,14 +2346,14 @@
             return;
         }
         clearTimeout(quitT);
-        await leaveRoom();
+        if (!await leaveRoom()) return;
         clearSession(); window.location.reload();
     });
 
     $('btn-host-force').addEventListener('click', async () => {
         if (!isHost || !localRoomData || !hostBarInfo(localRoomData)) return;
         if (!hostArmed) {
-            hostArmed = true; updateHostBar(localRoomData);
+            hostArmed = hostBarInfo(localRoomData).label; updateHostBar(localRoomData);
             clearTimeout(hostArmT); hostArmT = setTimeout(() => { hostArmed = false; if (localRoomData) updateHostBar(localRoomData); }, 3000);
             return;
         }
@@ -2229,8 +2401,8 @@
     $('btn-action-double').addEventListener('click', double);
 
     // Réglages (hôte)
-    $('seg-intensity').addEventListener('click', e => { const b = e.target.closest('button'); if (b && isHost) upd({ 'settings.intensity': b.dataset.v }); });
-    $('seg-maxbet').addEventListener('click', e => { const b = e.target.closest('button'); if (b && isHost) upd({ 'settings.maxBet': parseInt(b.dataset.v, 10) }); });
+    $('seg-intensity').addEventListener('click', e => { const b = e.target.closest('button'); if (b && isHost) setting('intensity', b.dataset.v); });
+    $('seg-maxbet').addEventListener('click', e => { const b = e.target.closest('button'); if (b && isHost) setting('maxBet', Number(b.dataset.v)); });
 
     // Distribution : délégation (les lignes sont reconstruites à chaque mise à jour)
     $('distrib-buttons-container').addEventListener('click', e => {
@@ -2247,17 +2419,18 @@
     (async () => {
         try {
             const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-            if (saved && saved.room && saved.pseudo) {
+            if (saved && /^[A-Z]{4}$/.test(saved.room) && saved.pseudo && saved.pseudo === norm(saved.pseudo)) {
                 const snapData = await dbGet(saved.room);
-                if (snapData && (snapData.players.includes(saved.pseudo) || (snapData.queue || []).includes(saved.pseudo))) {
+                if (!watching && !entering && snapData && (snapData.players.includes(saved.pseudo) || (snapData.queue || []).includes(saved.pseudo))) {
                     currentRoomCode = saved.room; myPseudo = saved.pseudo;
                     listenToRoom(); return;
                 }
+                if (watching || entering) return;
                 clearSession();
             }
             const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase().slice(0, 4);
             if (code.length === 4) { $('input-room').value = code; showScreen('screen-join'); }
-        } catch (e) {}
+        } catch (e) { netError(e); }
     })();
 </script>
 </body></html>
