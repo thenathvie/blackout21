@@ -527,7 +527,7 @@
 .es-tag { text-align: center; text-wrap: balance; max-width: 92vw; }
 #ardoise-modal .eyebrow, #ardoise-modal h2 { padding: 0 28px; text-wrap: balance; }
         .sheet-box .eyebrow, .sheet-box h2 { padding: 0 30px; text-wrap: balance; }
-        @media (max-height: 700px) { .hero-cards { display: none; } }
+
         @media (max-width: 380px) { .room-pill span { display: none; } .room-pill { padding: 7px 12px; } }
 
         /* 1.1 • Commandes accessibles au pouce, y compris sur écran à encoche. */
@@ -599,6 +599,85 @@
             .controls { gap: 6px }
             .big-num { font-size: 90px }
         }
+        /* V1.2 · Welcome Party */
+        [hidden] { display: none !important }
+        #screen-home { padding-top: max(18px,env(safe-area-inset-top)) }
+        #screen-home .wrap { max-width: 390px; margin: auto }
+        #screen-home .logo { animation: deal-in .65s .12s both }
+        #screen-home .hero-cards { animation: deal-in .6s both }
+        @keyframes deal-in { from { opacity: 0; transform: translateY(28px) rotate(-5deg) scale(.8) } }
+        .party-chip { position: absolute; top: 42%; left: 7%; display: grid; place-items: center;
+            width: 42px; aspect-ratio: 1; background: repeating-conic-gradient(#fff 0 12deg, var(--chip) 12deg 36deg);
+            border-radius: 50%; box-shadow: 0 4px var(--chip),0 8px 26px -4px var(--chip);
+            --chip: #a435e3; animation: drift 3.8s ease-in-out infinite alternate }
+        .party-chip::after { content: '21'; border: 2px solid white; background: var(--chip);
+            width: 70%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font: 900 13px var(--font-d) }
+        .party-chip.right { left: auto; right: 6%; top: 18%; --chip: #e82774; animation-delay: -2s; scale: .8 }
+        @keyframes drift { from { transform: translateY(8px) rotate(-22deg) } to { transform: translateY(-12px) rotate(18deg) } }
+        .tagline { color: #e4ceff; letter-spacing: .25em; font-size: 10px; margin: 12px 0 20px }
+        #screen-home .btn:not(.btn-link) { display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 19px; min-height: 56px; font-size: 17px; letter-spacing: 0; text-transform: none; border-radius: 18px }
+        #screen-home .btn:not(.btn-link)::before { content: '↗'; order: 2; font-size: 22px }
+        #nav-resume { color: var(--green); border: 1px solid #2bff9a66; background: #10251e; text-align: left }
+        #nav-resume small { display: block; font-size: 12px; color: #ceffeb; margin-top: 5px; overflow-wrap: anywhere }
+        #screen-home .btn-link, .lead, .rule p + p { color: #cdc7e2 }
+        #screen-home .hint { margin-top: 0 }
+        .field::placeholder { color: #aea8c3 }
+        .quick { text-align: left; padding-left: 22px; color: #e3dff1; line-height: 1.45; font-size: 15px }
+        .quick li { margin: 10px 0 }
+        .quick li::marker { color: var(--cyan); font-weight: 800 }
+        .profile { margin: 16px auto; width: min(100%,310px) }
+        .picks { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin: 9px 0 }
+        .picks button { background: #ffffff0d; padding: 0; font-size: 24px; min-height: 46px; border: 2px solid transparent; border-radius: 15px }
+        .picks button[aria-pressed=true] { border-color: white; background-color: #ffffff20 }
+        .picks .colour { background: radial-gradient(circle, hsl(var(--h) 88% 56%) 14px, transparent 15px); font-weight: bold; font-size: 17px }
+        .av.custom { font-size: calc(var(--s) * .59); border: 2px solid hsl(var(--h) 100% 72%); background: hsl(var(--h) 68% 28%) }
+        #screen-mobile-lobby .panel { padding: 18px 12px 10px }
+        #display-room-code { margin: 10px 0; gap: 7px }
+        #display-room-code span { width: 52px; height: 58px; font-size: 30px; border-radius: 15px }
+        .invite, .roster-actions { display: flex; gap: 8px }
+        .invite button, #btn-manage { flex: 1; min-height: 46px; margin: 4px 0 12px; padding: 8px; font-size: 14px; letter-spacing: 0; text-transform: none; border-radius: 14px }
+        #btn-qr { color: #22153a; background: #f1e8ff }
+        #qr-image { display: block; width: min(100%,310px); height: auto; margin: 18px auto; border-radius: 12px; image-rendering: pixelated }
+        #qr-code { letter-spacing: .24em; font: 900 30px var(--font-d) }
+        .squad { padding: 8px 12px }
+        .squad-head { align-items: center; margin: 0; color: #c9c5e0; letter-spacing: .1em; min-height: 36px }
+        #btn-manage { flex: none; margin: 0; color: var(--cyan); background: transparent; padding: 0 4px; border: none; font-weight: 700 }
+        .who { gap: 8px; padding: 8px 0; font-size: 15px; animation: none }
+        .who.arrival { animation: whoIn .44s both }
+        .who .crown { display: inline-block; animation: coronation 2s infinite alternate ease-in-out }
+        @keyframes coronation { to { transform: translateY(-3px) rotate(12deg); filter: drop-shadow(0 0 6px #ffae00) } }
+        .who small { font-size: 12px; color: #d3cae2 }
+        .who small.ready { color: var(--green) }
+        .roster { flex-wrap: wrap }
+        .roster .roster-actions { flex: 0 0 100%; justify-content: flex-end }
+        .remove-btn { color: #ffb1c3; background: #391625; border-color: #80415a }
+        #msg-wait-host { margin: 6px 0; animation: none; color: #dfd7f0; line-height: 1.35 }
+        #btn-ready[aria-pressed=true] { background: #19382e; color: var(--green); box-shadow: none }
+        .lobby-actions .btn { letter-spacing: .06em; padding-inline: 8px }
+        #lobby-settings { margin-top: 12px; padding: 4px 10px 8px }
+        #lobby-settings summary { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; min-height: 44px; font-weight: 700; font-size: 14px; cursor: pointer }
+        #lobby-settings summary::-webkit-details-marker { display:none }
+        #settings-summary { color: #d2b2ff }
+        #settings-summary::after { content: ' ▾' }
+        [open] #settings-summary::after { content: ' ▴' }
+        #btn-rules { color: #c5bcdc; margin: 0; letter-spacing: .1em; min-height: 44px }
+        #launch { z-index: 1250; background: radial-gradient(ellipse at center,#371146f5,#080414fa) }
+        #launch-digit { font: 900 clamp(96px,40vw,180px)/1.2 var(--font-d); text-shadow: 0 0 40px var(--pink); margin: 12px 0 }
+        #launch-digit b { display: block; animation: deal-in .32s both }
+        #launch .btn { max-width: 285px }
+        @media (max-height: 780px) {
+            .hero-cards { height: 116px; margin-top: -15px; transform: scale(.75); transform-origin: top center }
+            .logo-21 { font-size: min(34vw,125px) }
+            .tagline { margin-bottom: 12px }
+            .marquee { display: none }
+            #screen-create, #screen-join { padding-top: max(12px,env(safe-area-inset-top)) }
+        }
+        @media (max-height: 650px) {
+            .hero-cards { height: 84px; transform: scale(.55) }
+            .logo-21 { font-size: 82px }
+            #screen-home .btn { margin: 4px 0 }
+        }
 </style>
 </head>
 <body>
@@ -626,6 +705,7 @@
     <section id="screen-home" class="screen active">
         <div class="wrap">
             <div class="hero-cards" aria-hidden="true">
+                <i class="party-chip"></i><i class="party-chip right"></i>
                 <div class="card hc1" style="--cw:104px"><span class="idx tl">A<em>♠</em></span><span class="pip">♠</span><span class="idx br">A<em>♠</em></span></div>
                 <div class="card red face hc2" style="--cw:104px"><span class="idx tl">K<em>♥</em></span><span class="pip" data-suit="♥">K</span><span class="idx br">K<em>♥</em></span></div>
             </div>
@@ -633,12 +713,13 @@
                 <span class="logo-word">BLACK<i>OUT</i></span>
                 <span class="logo-21" aria-hidden="true"><i class="l c">21</i><i class="l p">21</i><i class="l main">21</i></span>
             </h1>
-            <div class="tagline">AFTER PARTY EDITION 🪩</div>
-            <button id="nav-show-create" class="btn btn-main">Créer la table 🔥</button>
-            <button id="nav-show-join" class="btn btn-ghost">Rejoindre la squad 🎯</button>
-            <button id="nav-show-rules" class="btn btn-link">Voir les événements 🎲</button>
+            <div class="tagline">BLACKJACK ✦ ENTRE AMIS</div>
+            <button id="nav-resume" class="btn" hidden><span>Reprendre ma partie<small id="resume-info"></small></span></button>
+            <button id="nav-show-create" class="btn btn-main">Créer une table</button>
+            <button id="nav-show-join" class="btn btn-ghost">Rejoindre une table</button>
+            <button id="nav-show-rules" class="btn btn-link">Comment jouer ?</button>
             <p class="hint">Avec ou sans alcool, tu peux toujours passer. Les pénalités sont limitées à 3 par personne et par manche.</p>
-            <button id="version" class="v-link">V1.1 · Nouveautés ↗</button>
+            <button id="version" class="v-link">V1.2 · Nouveautés ↗</button>
             <div class="marquee" aria-hidden="true"><div class="marquee-track">
                 <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
                 <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
@@ -650,9 +731,14 @@
     <section id="screen-create" class="screen">
         <div class="wrap"><div class="panel">
             <h2>Lance <span class="grad">l'after</span></h2>
-            <p class="lead">T'es le boss de cette game.</p>
-            <input type="text" id="input-pseudo-create" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
-            <button id="action-create-room" class="btn btn-main">C'EST PARTI 🚀</button>
+            <p class="lead">Tu seras l’hôte de la table.</p>
+            <div class="profile" id="profile-create">
+                <div class="eyebrow">Ton avatar</div>
+                <div class="picks icons" role="group" aria-label="Avatar"></div>
+                <div class="picks colours" role="group" aria-label="Couleur"></div>
+            </div>
+            <input type="text" id="input-pseudo-create" aria-label="Ton pseudo" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
+            <button id="action-create-room" class="btn btn-main">Créer la table</button>
             <button class="btn btn-link nav-back">Retour</button>
         </div></div>
     </section>
@@ -660,11 +746,16 @@
     <!-- REJOINDRE -->
     <section id="screen-join" class="screen">
         <div class="wrap"><div class="panel">
-            <h2>Incognito 🕶️</h2>
-            <p class="lead">Pseudo + code secret de la table.</p>
-            <input type="text" id="input-pseudo-join" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
-            <input type="text" id="input-room" class="field code" placeholder="CODE · 4 LETTRES" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            <button id="action-join-room" class="btn btn-main">S'INFILTRER 🤫</button>
+            <h2>Rejoindre</h2>
+            <p class="lead">Entre ton pseudo et le code à 4 lettres.</p>
+            <div class="profile" id="profile-join">
+                <div class="eyebrow">Ton avatar</div>
+                <div class="picks icons" role="group" aria-label="Avatar"></div>
+                <div class="picks colours" role="group" aria-label="Couleur"></div>
+            </div>
+            <input type="text" id="input-pseudo-join" aria-label="Ton pseudo" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
+            <input type="text" id="input-room" aria-label="Code de la table" class="field code" placeholder="CODE · 4 LETTRES" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button id="action-join-room" class="btn btn-main">Rejoindre la table</button>
             <div id="error-msg" role="alert"></div>
             <button class="btn btn-link nav-back">Retour</button>
         </div></div>
@@ -675,12 +766,21 @@
         <div class="wrap"><div class="panel">
             <div class="eyebrow">Code de la table</div>
             <div id="display-room-code"></div>
+            <div class="invite">
+                <button id="btn-qr" class="btn">▦ &nbsp; QR code</button>
+                <button id="btn-share" class="btn btn-ghost">Partager ↗</button>
+            </div>
             <div class="squad">
-                <div class="squad-head"><span>👥 LA SQUAD</span><span id="lobby-count"></span></div>
+                <div class="squad-head"><span id="lobby-count" aria-live="polite"></span><button id="btn-manage">Gérer</button></div>
                 <div id="lobby-players"></div>
             </div>
-
-            <div class="settings" id="lobby-settings">
+            <div class="lobby-actions">
+                <button id="btn-ready" class="btn btn-main" hidden>Je suis prêt</button>
+                <button id="btn-start-game" class="btn btn-main" hidden>Lancer la partie</button>
+                <p id="msg-wait-host" role="status"></p>
+            </div>
+            <details class="settings" id="lobby-settings">
+                <summary>Réglages <span id="settings-summary"></span></summary>
                 <div class="set-row"><span>Intensité</span>
                     <div class="seg" id="seg-intensity" role="group" aria-label="Intensité de la soirée">
                         <button data-v="chill">Chill</button><button data-v="soiree">Soirée</button><button data-v="chaos">Chaos</button>
@@ -692,12 +792,8 @@
                     </div>
                 </div>
                 <p class="set-hint" id="set-hint"></p>
-            </div>
-
-            <button id="btn-share" class="btn btn-ghost" style="margin-top:14px;">Inviter la squad 🔗</button>
-            <button id="btn-rules" class="btn btn-ghost">Voir les événements 🎲</button>
-            <button id="btn-start-game" class="btn btn-main" style="display:none;">Lancer la dinguerie 🚀</button>
-            <p id="msg-wait-host">Le boss prépare les verres…</p>
+            </details>
+            <button id="btn-rules" class="btn btn-link">Règles et événements</button>
         </div></div>
     </section>
 
@@ -769,10 +865,26 @@
 
 <!-- ======== MODALES ======== -->
 
+<div id="qr-modal" class="fullscreen-modal sheet" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="sheet-box">
+        <button class="sheet-x" data-close="qr-modal" aria-label="Fermer">✕</button>
+        <h2 class="v-title" id="qr-title">Rejoins la table</h2>
+        <canvas id="qr-image" role="img" aria-label="QR code d’invitation" hidden></canvas>
+        <p id="qr-note" class="limit-note" role="status"></p>
+        <b id="qr-code"></b>
+        <button class="btn btn-ghost" data-close="qr-modal">Retour au salon</button>
+    </div>
+</div>
+<div id="launch" class="fullscreen-modal" role="dialog" aria-modal="true" aria-label="Début de partie">
+    <div class="eyebrow">Début de partie</div>
+    <div id="launch-digit" aria-live="assertive"></div>
+    <button id="cancel-launch" class="btn btn-ghost">Annuler le départ</button>
+</div>
 <div id="release-modal" class="fullscreen-modal sheet" role="dialog" aria-modal="true" aria-labelledby="release-title">
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div class="release"><b>V1.2 · Welcome Party</b>Choisis ton avatar et ta couleur. Invite tes amis par QR code, indique quand tu es prêt et lancez la partie ensemble après le décompte. Retrouve ta table depuis l’accueil.</div>
         <div class="release"><b>V1.1 · Stability</b>Ouvre 👥 pour voir les connexions ou passer la couronne. Si l’hôte s’absente, la table prend le relais après 15 secondes d’absence détectée. Le chrono est partagé et les doubles appuis sont filtrés. Chaque manche est plafonnée à 3 gorgées par personne, tous effets compris.</div>
         <div class="release"><b>V1.0 · First Night</b>Tables privées par code, blackjack en direct, sept événements et ardoise de la soirée.</div>
     </div>
@@ -831,9 +943,19 @@
 <div id="rules-modal" class="fullscreen-modal sheet">
     <div class="sheet-box">
         <button class="sheet-x" data-close="rules-modal" aria-label="Fermer">✕</button>
-        <div class="eyebrow">Un événement tombe parfois au début d'une manche</div>
-        <h2 class="m-title grad" style="font-size:clamp(30px,9vw,42px);">LES ÉVÉNEMENTS</h2>
+        <h2 class="v-title grad">Comment jouer ?</h2>
+        <ol class="quick">
+            <li><b>Rejoins la table</b> avec le QR code ou les 4 lettres. Choisis ton profil et indique que tu es prêt.</li>
+            <li><b>Mise, puis vise 21.</b> Bats la banque sans dépasser 21. Les figures valent 10, l’as vaut 1 ou 11.</li>
+            <li><b>À toi de jouer.</b> Tire une carte ou reste. Avec tes deux premières cartes, tu peux doubler ta mise et tirer une seule carte. Après 25 secondes, tu restes automatiquement.</li>
+            <li><b>La banque tire jusqu’à 17.</b> Si tu gagnes, tu distribues ta mise. Si tu perds, tu la reçois. En cas d’égalité, personne ne reçoit rien.</li>
+            <li><b>Blackjack !</b> Un 21 en deux cartes bat les autres 21 et rapporte ta mise × 1,5, arrondie au-dessus. Un blackjack de la banque double la perte des mains encore en jeu, sauf égalité entre blackjacks.</li>
+        </ol>
+        <p class="limit-note">Avec ou sans alcool, tu peux passer. Chacun reçoit au maximum <b>3 gorgées</b> par manche, tous effets compris.</p>
+        <h3>Les 7 événements</h3>
+        <p class="limit-note">Un événement peut modifier la règle au début de la manche.</p>
         <div id="rules-list"></div>
+        <button class="btn btn-ghost" data-close="rules-modal">Compris !</button>
     </div>
 </div>
 
@@ -857,7 +979,7 @@
     const rdb = rt.getDatabase(app);
     const roomRef = code => rt.ref(rdb, 'rooms/' + (code || currentRoomCode));
     const asArr = x => Object.values(x || {}).filter(v => v != null);
-    const maps = ['bets','poolToGive','poolInitial','receivedSips','bonusSips','doubled','playerHands','playerStates','totals','settings','given'];
+    const maps = ['profiles','ready','bets','poolToGive','poolInitial','receivedSips','bonusSips','doubled','playerHands','playerStates','totals','settings','given'];
     const suits = ['♠','♥','♣','♦'], values = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
     // Un caractère par carte. Le sabot et sa position changent ensemble, même en cas de conflit.
     const pack = cards => cards.map(c => String.fromCharCode(65 + suits.indexOf(c.suit)*13 + values.indexOf(c.value))).join('');
@@ -889,11 +1011,16 @@
     }
     async function submit(decide) {
         if (!connected) { setNet(false); return false; }
-        try { return await change(decide); }
+        try {
+            return await change(d => {
+                if (!members(d).includes(myPseudo) || (d.profiles[myPseudo]?.seat || '') !== mySeat) return;
+                return decide(d);
+            });
+        }
         catch (e) { console.warn(e); toast('Action non confirmée. Réessaie.'); return false; }
     }
     function setting(key, value) {
-        return submit(d => d.host === myPseudo && d.status === 'waiting' &&
+        return submit(d => d.host === myPseudo && d.status === 'waiting' && !d.launchAt &&
             { settings: { ...d.settings, [key]: value } });
     }
 
@@ -901,7 +1028,7 @@
     //  État local
     // ============================================================
     let currentRoomCode = "";
-    let myPseudo = "";
+    let myPseudo = "", mySeat = "";
     let isHost = false;
     let localRoomData = null;
     let mySelectedBet = 0;
@@ -924,7 +1051,7 @@
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     // Le pseudo sert de clé dans les cartes de joueurs de Realtime Database.
     const norm = s => s.trim().toUpperCase().replace(/[.~*\/\[\]`#$]/g, '');
-    const saveSession = () => { try { localStorage.setItem(SESSION_KEY, JSON.stringify({ room: currentRoomCode, pseudo: myPseudo })); } catch (e) {} };
+    const saveSession = () => { try { localStorage.setItem(SESSION_KEY, JSON.stringify({ room: currentRoomCode, pseudo: myPseudo, seat: mySeat })); } catch (e) {} };
     const clearSession = () => { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} };
     const keepAwake = () => { try { navigator.wakeLock?.request('screen').catch(() => {}); } catch (e) {} };
     const buzz = p => { try { navigator.vibrate?.(p); } catch (e) {} };
@@ -1067,7 +1194,67 @@
     //  Rendu : avatars, code de table, cartes
     // ============================================================
     const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-    const avatar = (name, size = 34) => `<span class="av" style="--s:${size}px;--h:${hue(name)}">${esc([...name][0] || '?')}</span>`;
+    // Les profils stockent des indices. Seuls les symboles et teintes ci-dessous sont affichés.
+    const icons = ['🪩','🦊','👽','🐸','🦁','👻','🎲','🐼','⚡','🐙'];
+    const iconNames = ['Disco','Renard','Alien','Grenouille','Lion','Fantôme','Dé','Panda','Éclair','Pieuvre'];
+    const colours = [327,263,193,148,34];
+    const colourNames = ['Rose','Violet','Bleu','Vert','Orange'];
+    const validIndex = (a,i) => Number.isInteger(i) && i >= 0 && i < a.length;
+    const validStyle = s => validIndex(icons,s?.icon) && validIndex(colours,s?.colour);
+    const STYLE_KEY = 'blackout21-style';
+    let styleChoice = { icon: Math.floor(Math.random()*icons.length), colour: Math.floor(Math.random()*colours.length) };
+    try {
+        const saved = JSON.parse(localStorage.getItem(STYLE_KEY));
+        if (validStyle(saved)) styleChoice = {icon:saved.icon, colour:saved.colour};
+    } catch {}
+    function renderChoices() {
+        document.querySelectorAll('.profile').forEach(box => {
+            box.querySelector('.icons').innerHTML = icons.map((icon,i) =>
+                `<button data-icon="${i}" aria-label="${iconNames[i]}" aria-pressed="${styleChoice.icon===i}">${icon}</button>`).join('');
+            box.querySelector('.colours').innerHTML = colours.map((h,i) =>
+                `<button class="colour" data-colour="${i}" style="--h:${h}" aria-label="${colourNames[i]}" aria-pressed="${styleChoice.colour===i}">${styleChoice.colour===i?'✓':''}</button>`).join('');
+        });
+    }
+    renderChoices();
+    document.querySelectorAll('.profile').forEach(box => box.onclick = e => {
+        const b = e.target.closest('button');
+        if (!b || entering) return;
+        const key = b.hasAttribute('data-icon') ? 'icon' : 'colour';
+        styleChoice[key] = Number(b.dataset[key]);
+        renderChoices();
+        box.querySelector(`[data-${key}="${styleChoice[key]}"]`).focus({preventScroll:true});
+    });
+    function avatar(name, size = 34) {
+        const s = localRoomData?.profiles?.[name];
+        if (!validStyle(s)) return `<span class="av" style="--s:${size}px;--h:${hue(name)}">${esc([...name][0] || '?')}</span>`;
+        return `<span class="av custom" aria-hidden="true" style="--s:${size}px;--h:${colours[s.colour]}">${icons[s.icon]}</span>`;
+    }
+
+    $('btn-qr').onclick = async () => {
+        const canvas = $('qr-image'), note = $('qr-note');
+        $('qr-code').textContent = currentRoomCode;
+        note.textContent = 'Préparation du QR code…';
+        canvas.hidden = true;
+        openModal('qr-modal');
+        try {
+            const { QRCode, QRErrorCorrectLevel } = await import('./vendor/qr.js');
+            const qr = new QRCode(0,QRErrorCorrectLevel.M);
+            qr.addData(inviteUrl());
+            qr.make();
+            const n = qr.getModuleCount(), unit = 16;
+            canvas.width = canvas.height = (n+8)*unit;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = '#090517';
+            for (let y=0; y<n; y++) for (let x=0; x<n; x++)
+                if (qr.isDark(y,x)) ctx.fillRect((x+4)*unit,(y+4)*unit,unit,unit);
+            canvas.hidden = false;
+            note.textContent = 'Scanne avec l’appareil photo ou saisis le code';
+        } catch {
+            note.textContent = 'QR code indisponible. Entre ce code pour rejoindre la table.';
+        }
+    };
 
     function setRoomCode(code) {
         $('display-room-code').innerHTML = [...code].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('');
@@ -1139,7 +1326,7 @@
             emoji: '🍻', name: 'Happy hour', color: '#ffb020',
             short: () => 'Toutes les mises comptent double',
             rule: 'Toutes les mises sont multipliées par 2 : on gagne double, on perd double.',
-            example: 'Mise de 3 : tu distribues 6 si tu gagnes, tu bois 6 si tu perds.'
+            example: 'Avec une mise de 3, tu distribues jusqu’à 6 si tu gagnes et tu reçois au maximum 3 si tu perds.'
         },
         duel: {
             emoji: '⚔️', name: 'Le duel', color: '#2ee6ff',
@@ -1197,7 +1384,8 @@
                 <span class="ri">${E.emoji}</span><div><b>${esc(E.name)}</b><p>${esc(E.rule)}</p><p>${esc(E.example)}</p></div></div>`;
         }).join('');
         openModal('rules-modal');
-        if (highlight) setTimeout(() => $('rule-' + highlight)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+        $('rules-modal').scrollTop = 0;
+        if (highlight) setTimeout(() => $('rule-' + highlight)?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }), 60);
     }
 
     // ---------- Verdict affiché après la manche ----------
@@ -1381,13 +1569,14 @@
         if (!create && !/^[A-Z]{4}$/.test(code)) return toast('Le code contient 4 lettres.');
         const button = $(create ? 'action-create-room' : 'action-join-room'), label = button.textContent;
         entering = true; button.disabled = true; button.textContent = 'Connexion…';
+        const profile = { ...styleChoice, seat: Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-') };
         const slow = setTimeout(() => setNet(false), 10000);
         try {
             if (create) {
                 for (let i = 0; i < 8; i++) {
                     const key = Array.from({length:4}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
                     const res = await rt.runTransaction(roomRef(key), cur => cur ? undefined : {
-                        status: 'waiting', players: [name], host: name, roundNo: 0, settings: { ...DEFAULT_SETTINGS }
+                        status: 'waiting', players: [name], host: name, profiles: {[name]:profile}, roundNo: 0, settings: { ...DEFAULT_SETTINGS }
                     }, {applyLocally:false});
                     if (res.committed) { currentRoomCode = key; break; }
                 }
@@ -1397,12 +1586,15 @@
                 const ok = await change(d => {
                     if (members(d).includes(name) || !d.players.length) return;
                     const key = ['waiting','finished'].includes(d.status) ? 'players' : 'queue';
-                    return { [key]: [...d[key],name] };
+                    return { [key]: [...d[key],name], profiles:{...d.profiles, [name]:profile},
+                        ready:{...d.ready,[name]:null}, launchAt:null };
                 }, roomRef(code));
                 if (!ok) return toast('Pseudo déjà pris ou table fermée.');
                 currentRoomCode = code;
             }
             myPseudo = name;
+            mySeat = profile.seat;
+            try { localStorage.setItem(STYLE_KEY,JSON.stringify(styleChoice)); } catch {}
             listenToRoom();
         } catch (e) { console.warn(e); toast('Connexion impossible. Réessaie.'); }
         finally { clearTimeout(slow); entering = false; button.disabled = false; button.textContent = label; }
@@ -1456,13 +1648,18 @@
     addEventListener('pageshow', e => { if (e.persisted) { publishPresence(); refresh(); } });
     function listenToRoom() {
         watching = true;
+        if (location.search && location.href) {
+            const url = new URL(location.href);
+            url.searchParams.delete('room');
+            history.replaceState(null,'',url);
+        }
         saveSession(); keepAwake(); setRoomCode(currentRoomCode);
         showScreen('screen-mobile-lobby');
         rt.onValue(rt.ref(rdb,'.info/serverTimeOffset'), s => { offset = s.val() || 0; refresh(); });
         rt.onValue(roomRef(), snap => {
             if (leaving) return;
             const data = normalize(snap.val());
-            if (!data || !members(data).includes(myPseudo)) {
+            if (!data || !members(data).includes(myPseudo) || (data.profiles[myPseudo]?.seat || '') !== mySeat) {
                 leaving = true; clearSession(); toast('Tu as quitté la table.');
                 setTimeout(() => location.reload(), 1000); return;
             }
@@ -1474,6 +1671,8 @@
     }
     const seenOnline = new Set();
     function notices(old,d) {
+        if (old.launchAt && !d.launchAt && d.status==='waiting') toast('Départ annulé.');
+        if (old.host!==d.host) removing = transfer = '';
         const before = members(old), after = members(d), messages = [];
         for (const p of before) if (!after.includes(p)) { seenOnline.delete(p); messages.push(p + ' a quitté la table'); }
         for (const p of after) {
@@ -1497,7 +1696,7 @@
             if (!connected || document.hidden || leaving) return;
             electing = true;
             const ok = await submit(cur => cur.host === host && candidate(cur) === myPseudo &&
-                presence(cur,host) !== 'on' && { host: myPseudo });
+                presence(cur,host) !== 'on' && { host: myPseudo, launchAt:null });
             electing = false;
             if (!ok && localRoomData) {
                 missingSince = now() - GRACE + 2500;
@@ -1510,12 +1709,12 @@
     function removePlayers(d, removed) {
         const players = d.players.filter(p => !removed.includes(p));
         const queue = d.queue.filter(p => !removed.includes(p));
-        const links = { ...d.links };
-        removed.forEach(p => delete links[p]);
+        const links = { ...d.links }, profiles = { ...d.profiles }, ready = { ...d.ready };
+        removed.forEach(p => { delete links[p]; delete profiles[p]; delete ready[p]; });
         if (!players.length && queue.length) players.push(...queue.splice(0));
-        if (!players.length) return {players: [], queue: [], links: null, status:'closed',host:null,shoe:null};
+        if (!players.length) return {players: [], queue: [], links:null, profiles:null, ready:null, launchAt:null, status:'closed',host:null,shoe:null};
         const host = players.includes(d.host) ? d.host : players.find(p => presence(d,p)==='on') || players[0];
-        const patch = {players, queue, host, links};
+        const patch = {players, queue, host, links, profiles, ready, launchAt:null};
         if ((players.length < 2 && ['betting','playing'].includes(d.status)) ||
             !players.some(p => d.players.includes(p))) {
             return {...patch, players:[...players,...queue], queue:null, status:'waiting', activeEvent:null, eventTarget:null, shoe:null, bets:null};
@@ -1542,7 +1741,7 @@
         if (!ok) { leaving = false; refresh(); }
         return ok;
     }
-    let hostArmed = false, hostArmT = 0, transfer = '';
+    let hostArmed = false, hostArmT = 0, transfer = '', removing = '', armedSeat, removeTimer;
     function hostBarInfo(d) {
         if (d.status === 'betting') {
             const n = d.players.filter(p => p !== myPseudo && !d.bets[p]).length;
@@ -1561,23 +1760,43 @@
         if (info) b.textContent = hostArmed ? 'Confirmer · ' + info.label : info.label;
         $('roster').innerHTML = members(d).map(p => {
             const can = isHost && p !== myPseudo && d.players.includes(p) && presence(d,p) === 'on';
+            const removable = isHost && d.status==='waiting' && !d.launchAt && p!==myPseudo;
             return `<div class="roster">${avatar(p)}<div><b>${esc(p)} ${p === d.host ? '👑':''}</b>
                 <small>${signal(d,p)}${states[presence(d,p)]}${d.queue.includes(p) ? ' · En attente':''}</small></div>
-                ${can ? `<button class="crown-btn" data-crown="${esc(p)}">${transfer === p ? 'Confirmer ?':'Passer 👑'}</button>` : ''}</div>`;
+                ${can || removable ? `<div class="roster-actions">
+                    ${can ? `<button class="crown-btn" data-crown="${esc(p)}">${transfer===p?'Confirmer 👑':'Passer 👑'}</button>` : ''}
+                    ${removable ? `<button class="crown-btn remove-btn" data-remove="${esc(p)}">${removing===p?'Confirmer ?':'Retirer'}</button>` : ''}
+                </div>` : ''}</div>`;
         }).join('');
         $('host-note').textContent = presence(d,d.host) !== 'on' ? 'Hôte absent · relais après 15 s si un joueur est disponible.' :
             isHost ? 'Tu peux confier la couronne à un joueur en ligne.' : d.host + ' gère la table.';
     }
-    $('btn-players').onclick = $('manage-distrib').onclick = () => {
-        transfer = ''; hostArmed = false; updateHostBar(localRoomData); openModal('players-modal');
+    $('btn-manage').onclick = $('btn-players').onclick = $('manage-distrib').onclick = () => {
+        if (!localRoomData) return;
+        removing = transfer = ''; hostArmed = false; updateHostBar(localRoomData); openModal('players-modal');
     };
     $('roster').onclick = async e => {
-        const p = e.target.closest('[data-crown]')?.dataset.crown;
-        if (!p) return;
-        if (transfer !== p) { transfer = p; updateHostBar(localRoomData); return; }
-        transfer = '';
-        if (await submit(d => d.host === myPseudo && d.players.includes(p) && presence(d,p)==='on' && {host:p}))
-            closeModal('players-modal');
+        const button = e.target.closest('[data-crown],[data-remove]');
+        if (!button || !isHost) return;
+        const {crown,remove} = button.dataset, p = crown || remove;
+        const seat = localRoomData.profiles[p]?.seat;
+        if (!p || p===myPseudo) return;
+        clearTimeout(removeTimer);
+        if (armedSeat!==seat || (crown ? transfer!==p : removing!==p)) {
+            armedSeat = seat;
+            transfer = crown || ''; removing = remove || '';
+            updateHostBar(localRoomData);
+            removeTimer = setTimeout(() => { transfer = removing = ''; updateHostBar(localRoomData); },4000);
+            return;
+        }
+        removing = transfer = '';
+        const ok = await submit(d => {
+            if (d.host!==myPseudo || d.launchAt || !d.players.includes(p) || d.profiles[p]?.seat!==seat) return;
+            if (remove) return d.status==='waiting' && removePlayers(d,[p]);
+            if (presence(d,p)==='on') return {host:p};
+        });
+        if (ok) closeModal('players-modal');
+        else updateHostBar(localRoomData);
     };
     async function hostForce() {
         const {status, roundNo, players, currentTurnIndex} = localRoomData;
@@ -1646,6 +1865,56 @@
     // ============================================================
     //  Cycle de la manche
     // ============================================================
+    // Le compte à rebours est commun à toute la table et reste ancré sur l’heure du serveur.
+    const LAUNCH_MS = 3000;
+    const ready = (d,p) => presence(d,p)==='on' && (d.host===p || d.ready[p]===true);
+    const canLaunch = d => d.players.length >= 2 && d.players.every(p => ready(d,p));
+    let launchTimer, launchPending = false;
+    $('btn-ready').onclick = async () => {
+        const b = $('btn-ready'), next = !localRoomData.ready[myPseudo];
+        b.disabled = true;
+        await submit(d => d.status==='waiting' && !d.launchAt && d.host!==myPseudo &&
+            d.players.includes(myPseudo) && {ready:{...d.ready,[myPseudo]:next}});
+        b.disabled = false;
+    };
+    $('cancel-launch').onclick = () => {
+        const at = localRoomData.launchAt;
+        return submit(d => d.status==='waiting' && d.host===myPseudo && d.launchAt===at && {launchAt:null});
+    };
+    function syncLaunch(d) {
+        clearTimeout(launchTimer);
+        if (d.status!=='waiting' || !d.launchAt) {
+            closeModal('launch');
+            return;
+        }
+        for (const id of ['players-modal','rules-modal','qr-modal','ardoise-modal']) closeModal(id);
+        $('cancel-launch').hidden = !isHost;
+        openModal('launch');
+        const left = d.launchAt + LAUNCH_MS - now();
+        const label = left>0 ? String(Math.min(3,Math.ceil(left/1000))) : '…';
+        const digit = $('launch-digit');
+        if (digit.textContent!==label) digit.innerHTML = '<b>'+label+'</b>';
+        if (!connected || leaving || launchPending) return;
+        if (!canLaunch(d) || (isHost && left<=0)) {
+            settleLaunch(d.launchAt);
+            return;
+        }
+        if (left>0) launchTimer = setTimeout(() => syncLaunch(localRoomData), (left-1)%1000+1);
+    }
+    async function settleLaunch(at) {
+        launchPending = true;
+        try {
+            await submit(d => {
+                if (d.status!=='waiting' || d.launchAt!==at || !d.players.includes(myPseudo)) return;
+                if (!canLaunch(d)) return {launchAt:null};
+                if (d.host===myPseudo && now()>=at+LAUNCH_MS) return beginRound(d);
+            });
+        } finally {
+            launchPending = false;
+            if (localRoomData.launchAt) launchTimer = setTimeout(() => syncLaunch(localRoomData),500);
+        }
+    }
+
     let starting = false;
     async function startGame() {
         if (!isHost || starting || !localRoomData) return;
@@ -1655,20 +1924,28 @@
         try {
             await submit(d => {
                 if (d.host !== myPseudo || !['waiting','finished'].includes(d.status) || d.roundNo !== rn) return;
-                const players = members(d);
-                if (players.length < 2) return;
-                let activeEvent = null, eventTarget = null;
-                if (Math.random() < INTENSITY[getSettings(d).intensity].p) {
-                    activeEvent = EVENT_IDS[Math.floor(Math.random() * EVENT_IDS.length)];
-                    if (activeEvent === 'roulette') eventTarget = players[Math.floor(Math.random() * players.length)];
+                if (d.status==='waiting') {
+                    if (d.launchAt || !canLaunch(d)) return;
+                    return {launchAt:stamp()};
                 }
-                return {
-                    status:'betting', players, queue:null, bets:null, poolToGive:null, poolInitial:null,
-                    receivedSips:null, bonusSips:null, given:null, activeEvent, eventTarget, eventResult:null,
-                    roundNo:rn+1, turnStart:null, shoe:null, playerHands:null, playerStates:null, dealerHand:null
-                };
+                return beginRound(d);
             });
         } finally { starting = false; }
+    }
+
+    function beginRound(d) {
+        const players = members(d);
+        if (players.length < 2) return;
+        let activeEvent = null, eventTarget = null;
+        if (Math.random() < INTENSITY[getSettings(d).intensity].p) {
+            activeEvent = EVENT_IDS[Math.floor(Math.random() * EVENT_IDS.length)];
+            if (activeEvent === 'roulette') eventTarget = players[Math.floor(Math.random() * players.length)];
+        }
+        return {
+            status:'betting', launchAt:null, ready:null, players, queue:null, bets:null, poolToGive:null, poolInitial:null,
+            receivedSips:null, bonusSips:null, given:null, activeEvent, eventTarget, eventResult:null,
+            roundNo:d.roundNo+1, turnStart:null, shoe:null, playerHands:null, playerStates:null, dealerHand:null
+        };
     }
 
     // Les gardes portent sur la manche et l'hôte au moment de la validation, y compris après un relais.
@@ -1964,7 +2241,7 @@
             const tbar = turn ? `<div class="tbar on run" style="--dur:${TURN_MS}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
             return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small>${(data.bets && data.bets[p]) ?? ''} 🥃${got > 0 ? ` <i>· boit ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
         }).join('');
-        if (turnInfo && turnInfo.fresh) strip.querySelector('.seat.on-turn')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+        if (turnInfo && turnInfo.fresh) strip.querySelector('.seat.on-turn')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
 
         // --- Événement : bannière, ambiance, tapis ---
         renderEventBanner($('active-event-banner'), data);
@@ -2232,17 +2509,37 @@
     // ============================================================
     //  Aiguillage selon l'état de la table
     // ============================================================
+    let previousSeats = new Set();
     function renderLobby(data) {
         showScreen('screen-mobile-lobby');
-        $('lobby-players').innerHTML = data.players.map((p, i) =>
-            `<div class="who" style="--i:${i}">${avatar(p, 38)}<b>${signal(data,p)}${esc(p)}</b>${p === data.host ? '<em class="crown">👑</em>' : ''}</div>`).join('');
-        const q = (data.queue || []).length;
-        $('lobby-count').textContent = `${data.players.length} JOUEUR${data.players.length > 1 ? 'S' : ''}${q ? ` · +${q}` : ''}`;
-        $('btn-start-game').style.display = isHost ? "block" : "none";
-        $('msg-wait-host').style.display = isHost ? "none" : "block";
-        $('btn-start-game').disabled = members(data).length < 2;
-        $('btn-start-game').textContent = members(data).length < 2 ? 'En attente d’un joueur' : 'Lancer la partie 🚀';
+        const joined = p => data.profiles[p]?.seat || p;
+        $('lobby-players').innerHTML = data.players.map(p => {
+            const ok = ready(data,p), online = presence(data,p)==='on';
+            const label = !online ? states[presence(data,p)] : ok ? '✓ Prêt' : 'En attente';
+            return `<div class="who${previousSeats.has(joined(p)) || !online ? '' : ' arrival'}">${avatar(p,36)}
+                <b>${signal(data,p)}${esc(p)}${p===myPseudo?' · toi':''}
+                ${p===data.host?'<em class="crown" aria-label="Hôte">👑</em>':''}</b>
+                <small class="${ok?'ready':''}">${label}</small></div>`;
+        }).join('');
+        previousSeats = new Set(data.players.filter(p => presence(data,p)==='on').map(joined));
+        const count = data.players.filter(p => ready(data,p)).length;
+        $('lobby-count').textContent = `${count}/${data.players.length} prêt${count>1?'s':''}`;
+        $('btn-manage').textContent = isHost ? 'Gérer' : 'Joueurs';
+        const start = $('btn-start-game'), toggle = $('btn-ready');
+        start.hidden = !isHost;
+        start.disabled = !canLaunch(data) || !!data.launchAt;
+        start.textContent = data.players.length<2 ? 'En attente d’un joueur' : 'Lancer la partie';
+        toggle.hidden = isHost;
+        toggle.setAttribute('aria-pressed',String(!!data.ready[myPseudo]));
+        toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
+        const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
+        $('msg-wait-host').textContent = isHost && outdated ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.2.' : isHost ?
+            (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
+            (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
         const set = getSettings(data), s1 = $('seg-intensity'), s2 = $('seg-maxbet');
+        $('settings-summary').textContent = `${({chill:'Chill',soiree:'Soirée',chaos:'Chaos'})[set.intensity]} · Mise max ${set.maxBet}`;
+        [...s1.children,...s2.children].forEach(b => b.disabled = !isHost);
         [...s1.children].forEach(b => b.classList.toggle('on', b.dataset.v === set.intensity));
         [...s2.children].forEach(b => b.classList.toggle('on', b.dataset.v === String(set.maxBet)));
         s1.classList.toggle('ro', !isHost); s2.classList.toggle('ro', !isHost);
@@ -2294,6 +2591,7 @@
         elect(data);
         setTheme(st === 'waiting' ? null : data.activeEvent);
         updateHostBar(data);
+        syncLaunch(data);
         if (st !== 'playing') clearTurnTimer();
         if (st === 'waiting' && prevStatus && prevStatus !== 'waiting') {
             toast('Manche annulée · en attente de joueurs');
@@ -2416,21 +2714,40 @@
         $(id).addEventListener('keydown', e => { if (e.key === 'Enter') fn(); }));
 
     // ---------- Reprise de session / lien d'invitation ----------
-    (async () => {
-        try {
-            const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-            if (saved && /^[A-Z]{4}$/.test(saved.room) && saved.pseudo && saved.pseudo === norm(saved.pseudo)) {
-                const snapData = await dbGet(saved.room);
-                if (!watching && !entering && snapData && (snapData.players.includes(saved.pseudo) || (snapData.queue || []).includes(saved.pseudo))) {
-                    currentRoomCode = saved.room; myPseudo = saved.pseudo;
-                    listenToRoom(); return;
+    // Une invitation explicite a priorité sur une ancienne table.
+    // Reprise automatique au rechargement, choix manuel lors d’une nouvelle visite.
+    function offerResume() {
+        const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
+        const invited = /^[A-Z]{4}$/.test(code);
+        if (invited) { $('input-room').value = code; showScreen('screen-join'); }
+        let saved;
+        try { saved = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch {}
+        if (!saved || !/^[A-Z]{4}$/.test(saved.room) || typeof saved.pseudo !== 'string' ||
+            !saved.pseudo || saved.pseudo !== norm(saved.pseudo)) return;
+        const b = $('nav-resume');
+        b.hidden = false;
+        $('resume-info').textContent = saved.room + ' · ' + saved.pseudo;
+        b.onclick = async () => {
+            if (entering || watching) return;
+            entering = true;
+            b.disabled = true;
+            const slow = setTimeout(() => setNet(false),10000);
+            try {
+                const d = await dbGet(saved.room);
+                if (!d || !members(d).includes(saved.pseudo) ||
+                    (d.profiles[saved.pseudo]?.seat || '') !== (saved.seat || '')) {
+                    clearSession(); b.hidden = true;
+                    return toast('Ta place n’est plus disponible.');
                 }
-                if (watching || entering) return;
-                clearSession();
-            }
-            const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase().slice(0, 4);
-            if (code.length === 4) { $('input-room').value = code; showScreen('screen-join'); }
-        } catch (e) { netError(e); }
-    })();
+                currentRoomCode = saved.room;
+                myPseudo = saved.pseudo;
+                mySeat = saved.seat || '';
+                listenToRoom();
+            } catch { toast('Impossible de reprendre. Réessaie.'); }
+            finally { clearTimeout(slow); entering = false; b.disabled = false; }
+        };
+        if (invited ? code === saved.room : globalThis.performance?.getEntriesByType?.('navigation')[0]?.type === 'reload') b.onclick();
+    }
+    offerResume();
 </script>
 </body></html>
