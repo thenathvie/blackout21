@@ -1,5 +1,6 @@
 const vm=require('node:vm'),fs=require('fs'),assert=require('node:assert/strict')
 // Depuis la racine du dépôt, exécuter node tests/table.cjs (Node 22+).
+// MOTION=full node tests/table.cjs active les délais complets.
 // Simule plusieurs navigateurs, les transactions et l’horloge sans accès à Firebase.
 const html=fs.readFileSync('index.html','utf8')
 const src=html.split('<script type="module">')[1].split('</script>')[0].replace(/^ +import .*$/gm,'')
@@ -39,12 +40,87 @@ function device(width,height,saved=null,search=''){
  const el=()=>({dataset:{},children:[],textContent:'',value:'',classList:{add:nop,remove:nop,toggle:nop,contains:()=>false},style:{setProperty:nop},setAttribute:nop,getContext:()=>({setTransform:nop}),addEventListener:nop,appendChild:nop,querySelector:()=>el(),querySelectorAll:()=>[],scrollIntoView:nop})
  const nodes=Object.fromEntries(ids.map(i=>[i,el()]))
  const document={hidden:false,body:el(),getElementById:id=>nodes[id],createElement:el,addEventListener:nop,querySelectorAll:()=>[],querySelector:()=>el()}
- const context=vm.createContext({document,window:{},addEventListener:nop,console:{warn:e=>{errors.push(e);console.log(e)}},navigator:{},crypto,rt,initializeApp:nop,requestAnimationFrame:nop,matchMedia:()=>({matches:true}),innerWidth:width,innerHeight:height,location:{search,reload:nop},sessionStorage:{getItem:nop,setItem:nop},localStorage:{getItem:k=>k==='blackout21-session'?saved:null,setItem:nop,removeItem:nop},setTimeout:schedule,clearTimeout:id=>pending=pending.filter(m=>m.id!==id),Date:class extends Date{static now(){return simTime}},URLSearchParams})
+ const context=vm.createContext({document,window:{},addEventListener:nop,console:{warn:e=>{errors.push(e);console.log(e)}},navigator:{},crypto,rt,initializeApp:nop,requestAnimationFrame:nop,matchMedia:()=>({matches:process.env.MOTION!=='full'}),innerWidth:width,innerHeight:height,location:{search,reload:nop},sessionStorage:{getItem:nop,setItem:nop},localStorage:{getItem:k=>k==='blackout21-session'?saved:null,setItem:nop,removeItem:nop},setTimeout:schedule,clearTimeout:id=>pending=pending.filter(m=>m.id!==id),Date:class extends Date{static now(){return simTime}},URLSearchParams})
  const run=s=>vm.runInContext(s,context)
  run('Math.random=()=>.79;'+src)
  return {run,nodes,drop:()=>{active=false;net(snap(false));update(link,()=>null)},back:()=>{active=true;net(snap(true))}}
 }
+function checkRoyale(){
+ const probe=device(393,852)
+ const {nodes,run}=probe
+ const faces=run("suits.flatMap(suit=>values.map(value=>cardHTML({value,suit})))")
+ assert.equal(faces.length,52)
+ assert.equal(new Set(faces).size,52)
+ for(let n=2;n<=10;n++){
+  const pips=run("cardArt('"+n+"','♦')")
+  assert.equal((pips.match(/<span/g)||[]).length,n)
+ }
+ run("resetBetUI(5);selectBet(3,document.createElement('button'))")
+ assert.equal(nodes['bet-preview-num'].textContent,3)
+ assert.equal(nodes['bet-prompt'].hidden,true)
+ assert.equal(nodes['btn-confirm-bet'].style.display,'block')
+ run('resetBetUI(5)')
+ assert.equal(nodes['bet-prompt'].hidden,false)
+ const bank=nodes['mobile-bank-cards']
+ run("const bankCards=[{value:'2',suit:'♣'},{value:'K',suit:'♥'}];renderHand($('mobile-bank-cards'),bankCards,1)")
+ assert.match(bank.innerHTML,/Carte cachée/)
+ assert.doesNotMatch(bank.innerHTML,/♥|>K</)
+ run("renderHand($('mobile-bank-cards'),bankCards)")
+ assert.match(bank.innerHTML,/card red flip/)
+ assert.match(bank.innerHTML,/K ♥/)
+ run("localRoomData={roundNo:2};renderHand($('mobile-bank-cards'),bankCards)")
+ assert.doesNotMatch(bank.innerHTML,/card red flip/)
+
+ run(`
+  motion.matches=false;refreshAmbience()
+  const flights=[]
+  $('shoe-top').getBoundingClientRect=()=>({x:260,y:20,width:40,height:60})
+  const cardElement={
+   animate:(frames,options)=>flights.push({frames,options}),
+   style:{getPropertyValue:k=>k==='--r'?'2deg':'0px'},
+   getBoundingClientRect:()=>({x:100,y:300,width:80,height:120})
+  }
+  fromShoe(cardElement,false,110)
+  fromShoe(cardElement,true,330)
+ `)
+ assert.match(run('flights[0].frames[0].transform'),/translate\(140px,-310px\).*rotateY\(180deg\)/)
+ assert.equal(run('flights[0].options.delay'),110)
+ assert.match(run('flights[1].frames[0].transform'),/rotateY\(0deg\)/)
+ nodes.lite.onclick()
+ assert.equal(run('reduced'),true)
+ run('fromShoe(cardElement,false,0)')
+ assert.equal(run('flights.length'),2)
+ nodes.lite.onclick()
+ assert.equal(run('reduced'),false)
+ run('motion.matches=true;refreshAmbience()')
+ assert.equal(run('reduced'),true)
+ assert.equal(nodes.lite.disabled,true)
+
+ // La musique reste indépendante des bruitages et s'arrête hors de la table.
+ assert.equal(run('musicOn'),false)
+ run(`
+  let notes=0,stops=0
+  window.AudioContext=class {
+   currentTime=0
+   state='running'
+   createGain(){return {gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){stops++}}}
+   createOscillator(){return {frequency:{},connect(){},start(){notes++},stop(){}}}
+  }
+ `)
+ nodes['sound-fx'].onclick()
+ nodes.music.onclick()
+ assert.equal(run('musicOn && sfx.muted'),true)
+ assert.equal(run('notes'),0)
+ run('watching=true;music.sync()')
+ assert(run('notes')>0)
+ run('document.hidden=true;music.sync()')
+ assert.equal(run('stops'),1)
+ run('document.hidden=false;music.sync();leaving=true;music.sync()')
+ assert.equal(run('stops'),2)
+ console.log('PASS 52 cards, hidden card, flip, shoe, reduced motion, audio')
+}
 ;(async()=>{
+checkRoyale()
 let a=device(320,568),b=device(390,844),c=device(360,740)
 a.nodes['input-pseudo-create'].value='NATH'
 await a.run('createRoom()');await wait(0);assert(room.links.NATH);assert(a.nodes['btn-start-game'].disabled)
