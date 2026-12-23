@@ -295,6 +295,13 @@
 
         /* ---------- Réglages du lobby ---------- */
         .settings { margin-top: 14px; padding: 10px 14px 12px; border-radius: 20px; background: rgba(0,0,0,.28); border: 1px solid var(--line); text-align: left; }
+        .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+        .set-row > span { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+        .seg { display: flex; padding: 3px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+        .seg button { border: 0; background: transparent; padding: 8px 12px; border-radius: 11px; font: 800 13px var(--font-b); color: var(--mute); cursor: pointer; transition: .15s; }
+        .seg button.on { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -6px rgba(255,46,147,.8); }
+        .seg.ro button { pointer-events: none; }
+        .set-hint { margin: 4px 0 0; font-size: 12px; color: var(--mute); line-height: 1.45; font-weight: 500; }
         #bet-max-note { color: var(--amber); font-weight: 800; }
 
         /* ---------- Bannière d'événement ---------- */
@@ -525,7 +532,7 @@
 
         /* 1.1 • Commandes accessibles au pouce, y compris sur écran à encoche. */
         #topbar { grid-template-columns: minmax(0,1fr) auto auto; padding-inline: 8px; gap: 5px }
-        #topbar button, .sheet-x, .btn-give, .v-link { min-height: 44px; min-width: 44px }
+        #topbar button, .sheet-x, .btn-give, .seg button, .v-link { min-height: 44px; min-width: 44px }
         .tb-right { gap: 3px }
         .room-pill { padding: 6px 10px; color: white }
         #btn-players { justify-self: start; color: var(--green); border: 1px solid var(--line); font-size: 13px; padding: 0 10px }
@@ -551,6 +558,8 @@
         .signal.off { background: #aaa4be; box-shadow: inset 0 0 0 2px #aaa4be; background-color: transparent }
         .limit-note { font-size: 13px; color: #cbc6df; line-height: 1.5; margin: 10px 0 }
         .hint { color: #b6b0cc }
+        .set-row { flex-wrap: wrap }
+        .set-row .seg { margin-left: auto }
         .game-wrap { flex: 1 0 auto; min-height: min-content }
         .game-wrap > * { flex-shrink: 0 }
         button:disabled { cursor: default }
@@ -565,6 +574,8 @@
             .room-pill b { font-size: 11px }
             .bet-grid { gap: 6px }
             .roster { gap: 6px }
+            .set-row .seg { width: 100% }
+            .set-row button { flex: 1 }
         }
         #mobile-controls { position: sticky; bottom: 0; z-index: 4; flex-shrink: 0; padding-block: 6px; background: linear-gradient(transparent,#090717 14%); border-radius: 20px }
         .act-stand { background-color: #262236 }
@@ -575,6 +586,7 @@
             .room-pill b { letter-spacing: .1em }
             .panel { padding-inline: 14px }
             .screen { padding-inline: 11px }
+            .seg button { padding-inline: 6px }
             .distrib-row { gap: 6px }
             .btn-give { padding-inline: 10px }
         }
@@ -666,47 +678,6 @@
             .logo-21 { font-size: 82px }
             #screen-home .btn { margin: 4px 0 }
         }
-        /* 1.3 · Les contrôles natifs ouvrent le sélecteur du téléphone. */
-        #options { padding: 0 3px 6px; color: #f5f2ff; font-size: 15px; line-height: 1.35 }
-        #options button, #switch-role, .watch-choice { cursor: pointer; min-height: 46px; border-radius: 14px }
-        #options button:disabled, #options input:disabled, #options select:disabled { opacity: 1; cursor: default }
-        .watch-choice, .option-row, .event-options-head { display:flex; align-items:center; gap:8px; min-height:54px }
-        .watch-choice { margin-bottom:8px; justify-content:center; background:#ffffff0b; font-weight:700 }
-        .option-row, .event-options-head { justify-content:space-between; border-top:1px solid var(--line); font-weight:600 }
-        .option-row select { font:700 16px var(--font-b); color:white; background:#2b2046; min-width:85px; border:1px solid #554877; border-radius:12px; min-height:44px; padding:0 10px }
-        .option-row input, .watch-choice input { width:24px; height:24px; accent-color:var(--violet); margin:0 8px; flex:none }
-        .option-guide, #table-info { color:#cfc8e5; font-size:13px; margin:7px 0 13px; line-height:1.45 }
-        .option-guide:empty { display:none }
-        #table-info { margin:12px 0 6px; font-size:14px; font-weight:600 }
-        #seats-count { color:#bfb5da; font-size:13px; margin:0 0 7px; overflow-wrap:anywhere }
-        .option-caption { font-size:13px; margin:15px 0 8px; font-weight:800; letter-spacing:.04em; color:#e4ccff }
-        .choices { display:flex; gap:5px }
-        .choices button, #event-options button, #switch-role { background:#211b33; border:1px solid #ffffff20; padding:5px; font-size:14px; font-weight:700; color:#ded9e9; flex:1 }
-        #options button[aria-pressed=true] { border-color:#c49bff; color:white; background:#503584 }
-        .event-options-head { margin:14px 0 6px; font-size:14px }
-        #select-events { border:0; color:var(--cyan); background:transparent; font-weight:700; font-size:14px }
-        #event-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px }
-        #event-options button { min-height:56px; overflow-wrap:anywhere; text-align:left; padding-inline:9px }
-        #event-options button[aria-pressed=true]::before { content:'✓ '; color:var(--green) }
-        #settings-summary { white-space:nowrap; font-size:13px }
-        #switch-role { padding-inline:15px }
-        .lobby-actions .btn { margin-bottom:6px }
-        #lobby-players { max-height: min(39dvh, 310px); overflow-y: auto }
-        #lobby-settings, #lobby-players { scroll-margin-block: 74px 12px }
-        .turn { overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
-        #switch-role:disabled { color:#bfb5da; cursor:default }
-        #options button[aria-pressed=true]:disabled { color:white }
-        #lobby-settings summary { gap:6px; flex-wrap:wrap }
-        #spec-hands { display:grid; gap:6px; width:100%; margin-top:5px }
-        .spec-hand { display:flex; align-items:center; gap:10px; padding:11px; border-radius:14px; background:#ffffff0d; text-align:left }
-        .spec-hand.active { box-shadow:inset 0 0 0 1px var(--green) }
-        .spec-hand div { flex:1; min-width:0; overflow-wrap:anywhere }
-        .spec-hand small { display:block; font-size:15px; letter-spacing:.05em; margin-top:4px }
-        .spec-hand strong { font:700 18px var(--font-d) }
-        .spec-red { color:#ff83ac }
-        #spec-note { overflow-wrap:anywhere }
-        @media(max-width:355px) { #presets button { font-size:12px; padding-inline:2px } .option-row { font-size:13px } }
-
 </style>
 </head>
 <body>
@@ -748,7 +719,7 @@
             <button id="nav-show-join" class="btn btn-ghost">Rejoindre une table</button>
             <button id="nav-show-rules" class="btn btn-link">Comment jouer ?</button>
             <p class="hint">Avec ou sans alcool, tu peux toujours passer. Les pénalités sont limitées à 3 par personne et par manche.</p>
-            <button id="version" class="v-link">V1.3 · Nouveautés ↗</button>
+            <button id="version" class="v-link">V1.2 · Nouveautés ↗</button>
             <div class="marquee" aria-hidden="true"><div class="marquee-track">
                 <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
                 <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
@@ -784,7 +755,6 @@
             </div>
             <input type="text" id="input-pseudo-join" aria-label="Ton pseudo" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
             <input type="text" id="input-room" aria-label="Code de la table" class="field code" placeholder="CODE · 4 LETTRES" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
-            <label class="watch-choice"><input type="checkbox" id="watch-only"> Rejoindre en spectateur</label>
             <button id="action-join-room" class="btn btn-main">Rejoindre la table</button>
             <div id="error-msg" role="alert"></div>
             <button class="btn btn-link nav-back">Retour</button>
@@ -802,49 +772,26 @@
             </div>
             <div class="squad">
                 <div class="squad-head"><span id="lobby-count" aria-live="polite"></span><button id="btn-manage">Gérer</button></div>
-                <div id="seats-count"></div>
                 <div id="lobby-players"></div>
             </div>
-            <div id="table-info"></div>
             <div class="lobby-actions">
                 <button id="btn-ready" class="btn btn-main" hidden>Je suis prêt</button>
                 <button id="btn-start-game" class="btn btn-main" hidden>Lancer la partie</button>
-                <button id="switch-role" class="v-link" hidden>Regarder</button>
                 <p id="msg-wait-host" role="status"></p>
             </div>
             <details class="settings" id="lobby-settings">
                 <summary>Réglages <span id="settings-summary"></span></summary>
-                <div id="options">
-                    <p class="option-guide" id="option-guide"></p>
-                    <div class="option-caption">Style de jeu</div>
-                    <div class="choices" id="presets" role="group" aria-label="Styles">
-                        <button data-preset="classic">Classique</button><button data-preset="fast">Express</button><button data-preset="relax">Détente</button>
+                <div class="set-row"><span>Intensité</span>
+                    <div class="seg" id="seg-intensity" role="group" aria-label="Intensité de la soirée">
+                        <button data-v="chill">Chill</button><button data-v="soiree">Soirée</button><button data-v="chaos">Chaos</button>
                     </div>
-                    <p class="option-guide" id="preset-info"></p>
-                    <div class="option-caption">Pénalités</div>
-                    <div class="choices" role="group" aria-label="Pénalités">
-                        <button data-key="mode" data-v="points">Points</button><button data-key="mode" data-v="sips">Gorgées</button>
-                    </div>
-                    <p id="mode-info" class="option-guide"></p>
-                    <label class="option-row">Places de jeu<select id="capacity" aria-label="Places de jeu"></select></label>
-                    <label class="option-row">Temps par décision<select id="seconds" aria-label="Temps par décision">
-                        <option value="10">10 s</option><option value="15">15 s</option><option value="25">25 s</option>
-                        <option value="45">45 s</option><option value="60">60 s</option><option value="0">Libre</option>
-                    </select></label>
-                    <label class="option-row">Mise maximale<select id="maxBet" aria-label="Mise maximale">
-                        <option>3</option><option>5</option><option>10</option>
-                    </select></label>
-                    <label class="option-row">Autoriser le double<input type="checkbox" id="allowDouble"></label>
-                    <label class="option-row">Autoriser les spectateurs<input type="checkbox" id="allowWatch"></label>
-                    <p class="option-guide" id="watch-hint"></p>
-                    <div class="option-caption">Fréquence des événements</div>
-                    <div class="choices" role="group" aria-label="Fréquence">
-                        <button data-key="intensity" data-v="chill">10 %</button><button data-key="intensity" data-v="soiree">20 %</button><button data-key="intensity" data-v="chaos">40 %</button>
-                    </div>
-                    <div class="event-options-head"><b id="event-count"></b><button id="select-events"></button></div>
-                    <div id="event-options"></div>
-                    <button class="btn btn-ghost" id="settings-close">Retour au salon</button>
                 </div>
+                <div class="set-row"><span>Mise max</span>
+                    <div class="seg" id="seg-maxbet" role="group" aria-label="Mise maximale">
+                        <button data-v="3">3</button><button data-v="5">5</button><button data-v="10">10</button>
+                    </div>
+                </div>
+                <p class="set-hint" id="set-hint"></p>
             </details>
             <button id="btn-rules" class="btn btn-link">Règles et événements</button>
         </div></div>
@@ -855,11 +802,11 @@
         <div class="wrap"><div class="panel">
             <div id="bet-event"></div>
             <h2>Faites vos <span class="grad">jeux</span> 🎲</h2>
-            <p class="lead" style="margin-bottom:0;"><span id="bet-question">Combien mises-tu ?</span> <span id="bet-max-note"></span></p><p class="limit-note" id="bet-limit"></p>
-            <div class="bet-preview"><b id="bet-preview-num">–</b><span id="bet-symbol">🥃</span></div>
+            <p class="lead" style="margin-bottom:0;">Combien de gorgées tu paries ? <span id="bet-max-note"></span></p><p class="limit-note">Maximum reçu par manche · 3, bonus compris. Tu peux toujours passer.</p>
+            <div class="bet-preview"><b id="bet-preview-num">–</b><span>🥃</span></div>
             <div class="bet-grid" id="bet-grid"></div>
             <div class="bet-slot">
-                <button id="btn-confirm-bet" class="btn btn-main" style="display:none;margin:0;">Valider le pari</button>
+                <button id="btn-confirm-bet" class="btn btn-main" style="display:none;margin:0;">Valider le pari 🥃</button>
                 <div id="bet-accepted-msg" class="status-success" style="display:none;">Pari enregistré 🔥<small>En attente des autres joueurs…</small></div>
             </div>
             <div id="bet-waiting" class="bet-waiting"></div>
@@ -870,7 +817,7 @@
     <section id="screen-spectate" class="screen">
         <div class="wrap"><div class="panel">
             <h2>Tu es <span class="grad">dans la place</span></h2>
-            <p class="lead" id="spec-intro"></p>
+            <p class="lead">Une manche est en cours. Tu joues dès la prochaine.</p>
             <div id="spec-status" class="spec-status">…</div>
             <div id="spec-bet-waiting" class="bet-waiting"></div>
         </div></div>
@@ -889,14 +836,13 @@
                 <div id="bank-stamp"></div>
             </div>
 
-            <div id="spec-note" class="spec-note" style="display:none;"></div>
-            <div id="spec-hands" hidden></div>
+            <div id="spec-note" class="spec-note" style="display:none;">👀 Tu regardes cette manche. Tu joues dès la prochaine.</div>
 
             <div id="me-panel" class="me-panel" data-state="wait">
                 <div class="tbar" id="my-tbar"><i></i></div>
                 <div class="me-head">
                     <div id="turn-indicator" class="turn" data-state="wait">…</div>
-                    <div class="stake">MISE <span class="token"><span id="mobile-my-bet">0</span></span> <span id="stake-symbol"></span></div>
+                    <div class="stake">MISE <span class="token"><span id="mobile-my-bet">0</span></span> 🥃</div>
                 </div>
                 <div id="my-evline" class="evline"></div>
                 <div id="mobile-my-cards" class="hand"></div>
@@ -938,7 +884,6 @@
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
-        <div class="release"><b>V1.3 · My Table</b>Ouvre Réglages avant de lancer la partie. Choisis un style de jeu, le chrono, le double, les événements et la taille de la table. En mode Points, le plus petit total de pénalités est en tête. Tu peux aussi rejoindre la table pour regarder.</div>
         <div class="release"><b>V1.2 · Welcome Party</b>Choisis ton avatar et ta couleur. Invite tes amis par QR code, indique quand tu es prêt et lancez la partie ensemble après le décompte. Retrouve ta table depuis l’accueil.</div>
         <div class="release"><b>V1.1 · Stability</b>Ouvre 👥 pour voir les connexions ou passer la couronne. Si l’hôte s’absente, la table prend le relais après 15 secondes d’absence détectée. Le chrono est partagé et les doubles appuis sont filtrés. Chaque manche est plafonnée à 3 gorgées par personne, tous effets compris.</div>
         <div class="release"><b>V1.0 · First Night</b>Tables privées par code, blackjack en direct, sept événements et ardoise de la soirée.</div>
@@ -961,7 +906,7 @@
     <p id="distrib-modal-text" class="m-sub"></p>
     <div id="distrib-verdict" class="verdict"></div>
     <div id="distrib-buttons-container"></div>
-    <p class="limit-note" id="give-limit"></p>
+    <p class="limit-note">3 maximum par personne, tous effets compris.</p>
     <button id="skip-mine" class="v-link">Passer ma distribution</button>
     <button id="manage-distrib" class="crown-btn">👥 Voir la table</button>
 </div>
@@ -1002,13 +947,13 @@
         <ol class="quick">
             <li><b>Rejoins la table</b> avec le QR code ou les 4 lettres. Choisis ton profil et indique que tu es prêt.</li>
             <li><b>Mise, puis vise 21.</b> Bats la banque sans dépasser 21. Les figures valent 10, l’as vaut 1 ou 11.</li>
-            <li id="play-rule"></li>
+            <li><b>À toi de jouer.</b> Tire une carte ou reste. Avec tes deux premières cartes, tu peux doubler ta mise et tirer une seule carte. Après 25 secondes, tu restes automatiquement.</li>
             <li><b>La banque tire jusqu’à 17.</b> Si tu gagnes, tu distribues ta mise. Si tu perds, tu la reçois. En cas d’égalité, personne ne reçoit rien.</li>
             <li><b>Blackjack !</b> Un 21 en deux cartes bat les autres 21 et rapporte ta mise × 1,5, arrondie au-dessus. Un blackjack de la banque double la perte des mains encore en jeu, sauf égalité entre blackjacks.</li>
         </ol>
-        <p class="limit-note" id="rule-limit"></p>
-        <h3 id="rule-count"></h3>
-        <p class="limit-note" id="rule-frequency"></p>
+        <p class="limit-note">Avec ou sans alcool, tu peux passer. Chacun reçoit au maximum <b>3 gorgées</b> par manche, tous effets compris.</p>
+        <h3>Les 7 événements</h3>
+        <p class="limit-note">Un événement peut modifier la règle au début de la manche.</p>
         <div id="rules-list"></div>
         <button class="btn btn-ghost" data-close="rules-modal">Compris !</button>
     </div>
@@ -1044,7 +989,7 @@
     });
     function normalize(raw) {
         if (!raw) return null;
-        const d = { ...raw, players: asArr(raw.players), queue: asArr(raw.queue), observers: asArr(raw.observers), roundNo: raw.roundNo || 0 };
+        const d = { ...raw, players: asArr(raw.players), queue: asArr(raw.queue), roundNo: raw.roundNo || 0 };
         for (const k of maps) d[k] = { ...raw[k] };
         for (const p in d.playerHands) d.playerHands[p] = asArr(d.playerHands[p]);
         d.dealerHand = asArr(raw.dealerHand);
@@ -1074,6 +1019,11 @@
         }
         catch (e) { console.warn(e); toast('Action non confirmée. Réessaie.'); return false; }
     }
+    function setting(key, value) {
+        return submit(d => d.host === myPseudo && d.status === 'waiting' && !d.launchAt &&
+            { settings: { ...d.settings, [key]: value } });
+    }
+
     // ============================================================
     //  État local
     // ============================================================
@@ -1088,11 +1038,11 @@
     const SESSION_KEY = 'blackout21-session';
     const MUTE_KEY = 'blackout21-mute';
     const CAP = 3, GRACE = 15000;
+    const TURN_MS = 25000;                       // durée d'un tour avant "Rester" automatique
     const $ = id => document.getElementById(id);
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const unit = (n,d=localRoomData) => (points(d) ? 'point' : 'gorgée') + (n>1?'s':'');
-    const sips = n => n + ' ' + unit(n);
+    const sips = n => `${n} gorgée${n > 1 ? 's' : ''}`;
 
     // ============================================================
     //  Utilitaires
@@ -1148,108 +1098,13 @@
     // ============================================================
     //  Réglages de la partie
     // ============================================================
-    const DEFAULT_SETTINGS = {
-        intensity:'soiree', maxBet:10, mode:'sips', seconds:25, capacity:12,
-        allowDouble:true, allowWatch:true, eventMask:127
-    };
+    const DEFAULT_SETTINGS = { intensity: 'soiree', maxBet: 10 };
     const INTENSITY = {
-        chill:  { p: 0.10 },
-        soiree: { p: 0.20 },
-        chaos:  { p: 0.40 }
+        chill:  { p: 0.10, hint: 'Chill : un événement tombe environ 1 manche sur 10.' },
+        soiree: { p: 0.20, hint: 'Soirée : un événement tombe environ 1 manche sur 5.' },
+        chaos:  { p: 0.40, hint: 'Chaos : un événement tombe presque 1 manche sur 2.' }
     };
-    // Le masque conserve le choix « aucun » même après sérialisation Firebase.
-    const PRESETS = {
-        classic:{seconds:25,maxBet:10,intensity:'soiree',allowDouble:true,eventMask:127},
-        fast:{seconds:10,maxBet:5,intensity:'chill',allowDouble:false,eventMask:0},
-        relax:{seconds:45,maxBet:3,intensity:'chill',allowDouble:true,eventMask:127}
-    };
-    const limits = {
-        seconds:[0,10,15,25,45,60], maxBet:[3,5,10], intensity:Object.keys(INTENSITY),
-        mode:['points','sips'], allowDouble:[true,false], allowWatch:[true,false]
-    };
-    const validOption = (key,v) => {
-        if (key==='capacity') return Number.isInteger(v) && v>=2 && v<=12;
-        if (key==='eventMask') return Number.isInteger(v) && v>=0 && v<=127;
-        return Array.isArray(limits[key]) && limits[key].includes(v);
-    };
-    function getSettings(d) {
-        const s = {...DEFAULT_SETTINGS};
-        for (const k of Object.keys(s)) if (validOption(k,d?.settings?.[k])) s[k]=d.settings[k];
-        return s;
-    }
-    const points = d => d?.settings?.mode==='points';
-    const penaltyCap = d => points(d) ? Infinity : CAP;
-    const turnMs = d => getSettings(d).seconds*1000;
-    const clockText = s => s.seconds ? s.seconds+' s' : 'Temps libre';
-    const modeText = s => s.mode==='points'?'Points':'Gorgées';
-    const enabledEvents = s => EVENT_IDS.filter((_,i) => s.eventMask & (1<<i));
-    const guide = d => points(d) ? 'Les points reçus sont des pénalités sans plafond. Le plus petit total est en tête.' :
-        'Maximum 3 gorgées reçues par personne et par manche, bonus compris. Avec ou sans alcool, tu peux passer.';
-    const leaderboard = d => points(d) ? 'pointTotals' : 'totals';
-
-    const sameRules = (a,b) => Object.keys(a).every(k => ['capacity','allowWatch'].includes(k) || a[k]===b[k]);
-    async function setting(key,value) {
-        if (!isHost || !localRoomData) return false;
-        const ok = await submit(d => {
-            if (d.host!==myPseudo || d.status!=='waiting' || d.launchAt) return;
-            const old=getSettings(d), s={...old};
-            if (key==='preset' && Object.hasOwn(PRESETS,value)) Object.assign(s,PRESETS[value]);
-            else if (key==='event' && EVENT_IDS.includes(value)) s.eventMask ^= 1<<EVENT_IDS.indexOf(value);
-            else if (validOption(key,value)) s[key]=value;
-            else return;
-            if (s.capacity<seated(d).length || (!s.allowWatch && d.observers.length)) return;
-            if (Object.keys(old).every(k => old[k]===s[k])) return;
-            // Une modification des règles de jeu demande une nouvelle confirmation des joueurs.
-            const changed=!sameRules(old,s);
-            return changed ? {settings:s, ready:null} : {settings:s};
-        });
-        if (!ok && localRoomData.status==='waiting') renderSettings(localRoomData);
-        return ok;
-    }
-    $('capacity').innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+2}">${i+2}</option>`).join('');
-    for (const k of ['seconds','maxBet','capacity','allowDouble','allowWatch']) {
-        $(k).onchange = e => setting(k,e.target.type==='checkbox' ? e.target.checked : Number(e.target.value));
-    }
-    $('options').onclick = e => {
-        const b=e.target.closest('button');
-        if (!b) return;
-        if (b.id==='settings-close') {
-            $('lobby-settings').open=false;
-            $('lobby-settings').scrollIntoView({block:'end'});
-            return;
-        }
-        if (!isHost) return;
-        if (b.id==='select-events') return setting('eventMask',getSettings(localRoomData).eventMask===127?0:127);
-        if (b.dataset.event) return setting('event',b.dataset.event);
-        if (b.dataset.preset) return setting('preset',b.dataset.preset);
-        return setting(b.dataset.key,b.dataset.v);
-    };
-    function renderSettings(d) {
-        const s=getSettings(d), active=enabledEvents(s), canEdit=isHost && !d.launchAt;
-        const preset=Object.keys(PRESETS).find(p=>Object.entries(PRESETS[p]).every(([k,v])=>s[k]===v));
-        $('settings-summary').textContent=modeText(s)+' · '+clockText(s);
-        $('option-guide').textContent=isHost?'Changer les règles remet les joueurs en attente.':'Seul l’hôte peut modifier les réglages.';
-        $('mode-info').textContent=guide(d);
-        $('preset-info').textContent=({classic:'25 s · Mise max 10 · Double · Événements 20 %',fast:'10 s · Mise max 5 · Sans double ni événement',relax:'45 s · Mise max 3 · Double · Événements 10 %'})[preset] || 'Réglages personnalisés';
-        $('event-count').textContent=active.length ? active.length+' / 7 événements' : 'Aucun événement';
-        $('select-events').textContent=s.eventMask===127?'Tout retirer':'Tout activer';
-        $('select-events').hidden=!isHost;
-        $('watch-hint').textContent=d.observers.length?'Les spectateurs doivent quitter la table ou prendre une place pour que tu puisses désactiver ce mode.':'';
-        $('table-info').textContent=modeText(s)+' · '+clockText(s)+' · Mise max '+s.maxBet+' · '+(s.allowDouble?'Double':'Sans double')+
-            ' · '+(active.length ? active.length+' évén. à '+Math.round(INTENSITY[s.intensity].p*100)+' %' : 'Sans événement');
-        $('seats-count').textContent=d.players.length+' / '+s.capacity+' places'+(d.observers.length?' · Spectateurs ('+d.observers.length+') · '+d.observers.join(', '):'');
-        for (const k of ['seconds','maxBet','capacity']) $(k).value=String(s[k]);
-        for (const k of ['allowDouble','allowWatch']) $(k).checked=s[k];
-        for (const o of $('capacity').children) o.disabled=Number(o.value)<seated(d).length;
-        if (!$('event-options').children.length) $('event-options').innerHTML=EVENT_IDS.map(k=>
-            `<button data-event="${k}">${esc(EVENTS[k].name)}</button>`).join('');
-        $('options').querySelectorAll('button,select,input').forEach(b=>{
-            if (b.id==='settings-close') return;
-            b.disabled=!canEdit || (b.id==='allowWatch' && d.observers.length>0);
-            const {key,v,event,preset:name}=b.dataset;
-            if (key || event || name) b.setAttribute('aria-pressed',String(key ? s[key]===v : event ? active.includes(event) : name===preset));
-        });
-    }
+    const getSettings = d => ({ ...DEFAULT_SETTINGS, ...((d && d.settings) || {}) });
 
     // ============================================================
     //  Sons (synthétisés, aucun fichier)
@@ -1463,12 +1318,12 @@
     const EVENTS = {
         roulette: {
             emoji: '🔫', name: 'Roulette russe', color: '#ff3b5c',
-            short: d => `${d.eventTarget || 'Un joueur'} reçoit les gains à distribuer`,
-            rule: 'Un joueur tiré au sort reçoit tous les gains à distribuer. Les pertes restent individuelles.',
+            short: d => `${d.eventTarget || 'Un joueur'} encaisse les gorgées des gagnants`,
+            rule: 'Un joueur est tiré au sort. Tout ce que les gagnants devraient distribuer, c\'est lui qui le boit. Les perdants boivent normalement.',
             example: 'Si deux joueurs gagnent 3 et 4 gorgées, la cible reçoit 3 au maximum.'
         },
         happy_hour: {
-            emoji: '⚡', name: 'Happy hour', color: '#ffb020',
+            emoji: '🍻', name: 'Happy hour', color: '#ffb020',
             short: () => 'Toutes les mises comptent double',
             rule: 'Toutes les mises sont multipliées par 2 : on gagne double, on perd double.',
             example: 'Avec une mise de 3, tu distribues jusqu’à 6 si tu gagnes et tu reçois au maximum 3 si tu perds.'
@@ -1476,32 +1331,32 @@
         duel: {
             emoji: '⚔️', name: 'Le duel', color: '#2ee6ff',
             short: () => 'Seul le meilleur score distribue',
-            rule: 'Personne ne distribue ses gains normaux. Seul le meilleur score (sans avoir cramé) distribue : son score moins 15, minimum 1. Les pertes restent individuelles.',
-            example: 'Un 20 permet de distribuer 5. En cas d\'égalité de score, chacun distribue.'
+            rule: 'Personne ne distribue ses gains normaux. Seul le meilleur score (sans avoir cramé) distribue : son score moins 15 gorgées, minimum 1. Les perdants boivent normalement.',
+            example: 'Un 20 distribue 5 gorgées. En cas d\'égalité de score, chacun distribue.'
         },
         bank_bust: {
             emoji: '💸', name: 'Banqueroute', color: '#2bff9a',
             short: () => 'Banque qui saute : gains ×2 · blackjack banque : +3 pour tous',
-            rule: 'Si la banque saute, les gagnants distribuent le double. Si la banque fait blackjack, chaque joueur reçoit une pénalité supplémentaire de 3.',
+            rule: 'Si la banque saute, les gagnants distribuent le double. Si la banque fait blackjack, tout le monde boit 3 gorgées en plus.',
             example: 'Prie pour que la banque tire un 10 sur son 16.'
         },
         tournee: {
-            emoji: '🎉', name: 'Tournée générale', color: '#f5d36b',
-            short: () => 'Chaque joueur reçoit une pénalité de 1',
-            rule: 'Quoi qu\'il arrive, chaque joueur reçoit une pénalité de 1, gagnant comme perdant.',
-            example: 'Même un blackjack reçoit cette pénalité.'
+            emoji: '🥂', name: 'Tournée générale', color: '#f5d36b',
+            short: () => 'Tout le monde boit 1 gorgée de plus',
+            rule: 'Quoi qu\'il arrive, chaque joueur boit 1 gorgée en plus, gagnant comme perdant.',
+            example: 'Même avec un blackjack, tu trinques.'
         },
         sans_pitie: {
             emoji: '💀', name: 'Sans pitié', color: '#ff3b3b',
             short: () => 'Une égalité avec la banque = perdu',
-            rule: 'Contre la banque, une égalité compte comme une défaite : tu reçois ta mise. Seul le blackjack contre blackjack reste une égalité.',
-            example: 'Tu fais 18, la banque fait 18 : tu reçois ta mise.'
+            rule: 'Contre la banque, une égalité compte comme une défaite : tu bois ta mise. Seul le blackjack contre blackjack reste une égalité.',
+            example: 'Tu fais 18, la banque fait 18 : tu bois ta mise.'
         },
         miroir: {
             emoji: '🪞', name: 'Miroir', color: '#b48cff',
-            short: () => 'Ton voisin reçoit la moitié de ta perte',
-            rule: 'Le joueur suivant reçoit aussi la moitié de ta perte, arrondie au-dessus. Le dernier renvoie au premier.',
-            example: 'Une perte de 3 ajoute 2 au voisin.'
+            short: () => 'Ton voisin boit la moitié de tes gorgées',
+            rule: 'Chaque gorgée que tu bois est renvoyée pour moitié (arrondi au-dessus) au joueur suivant dans la liste de la table. Le dernier renvoie au premier. Le plafond de 3 reste valable.',
+            example: 'Une perte de 3 ajoute 2 au voisin, dans la limite de son plafond.'
         }
     };
     const EVENT_IDS = Object.keys(EVENTS);
@@ -1523,19 +1378,10 @@
 
     // ---------- Feuille des règles ----------
     function openRules(highlight) {
-        const s=getSettings(localRoomData), events=enabledEvents(s);
-        $('play-rule').textContent='À toi de jouer. Tire une carte ou reste. '+
-            (s.allowDouble?'Avec deux cartes, tu peux doubler ta mise et tirer une seule carte. ':'Le double est désactivé. ')+
-            (s.seconds?'Après '+s.seconds+' secondes, tu restes automatiquement.':'Tu peux prendre ton temps.');
-        $('rule-limit').textContent=guide(localRoomData);
-        $('rule-count').textContent=events.length?'Événements actifs ('+events.length+')':'Aucun événement actif';
-        $('rule-frequency').textContent=events.length?Math.round(INTENSITY[s.intensity].p*100)+' % de chances par manche.':'';
-        $('rules-list').innerHTML = events.map(k => {
+        $('rules-list').innerHTML = EVENT_IDS.map(k => {
             const E = EVENTS[k];
-            const examples = {roulette:'Deux gains de 3 et 4 donnent 7 points à la cible.', happy_hour:'Une mise de 3 vaut 6 points.'};
-            const example = points(localRoomData) && examples[k] || E.example;
             return `<div class="rule${k === highlight ? ' hl' : ''}" id="rule-${k}" style="--evc:${E.color}">
-                <span class="ri">${E.emoji}</span><div><b>${esc(E.name)}</b><p>${esc(E.rule)}</p><p>${esc(example)}</p></div></div>`;
+                <span class="ri">${E.emoji}</span><div><b>${esc(E.name)}</b><p>${esc(E.rule)}</p><p>${esc(E.example)}</p></div></div>`;
         }).join('');
         openModal('rules-modal');
         $('rules-modal').scrollTop = 0;
@@ -1552,10 +1398,10 @@
         else if (k === 'duel') t = (r.winners && r.winners.length)
             ? `${r.winners.join(' & ')} ${r.winners.length > 1 ? 'remportent' : 'remporte'} le duel avec ${r.bestScore} et distribue${r.winners.length > 1 ? 'nt' : ''} ${sips(r.duelGive)}${r.winners.length > 1 ? ' chacun' : ''}.`
             : 'Tout le monde a cramé : pas de vainqueur.';
-        else if (k === 'bank_bust') t = r.dealerBust ? 'La banque a sauté : les gains des gagnants sont doublés.' : r.dealerBJ ? 'Blackjack de la banque. Pénalité de 3 pour tous.' : 'La banque tient : pas de bonus cette fois.';
-        else if (k === 'tournee') t = 'Tournée générale. Chaque joueur reçoit une pénalité de 1.';
+        else if (k === 'bank_bust') t = r.dealerBust ? 'La banque a sauté : les gains des gagnants sont doublés.' : r.dealerBJ ? 'Blackjack de la banque : +3 gorgées pour tout le monde.' : 'La banque tient : pas de bonus cette fois.';
+        else if (k === 'tournee') t = 'Tournée générale : +1 gorgée pour chaque joueur.';
         else if (k === 'sans_pitie') t = r.ties > 0 ? `${r.ties} égalité${r.ties > 1 ? 's' : ''} comptée${r.ties > 1 ? 's' : ''} comme défaite${r.ties > 1 ? 's' : ''}.` : 'Aucune égalité cette fois.';
-        else if (k === 'miroir') t = r.mirror > 0 ? `Les voisins reçoivent ${sips(r.mirror)} au total.` : 'Aucune pénalité à renvoyer.';
+        else if (k === 'miroir') t = r.mirror > 0 ? `${sips(r.mirror)} renvoyée${r.mirror > 1 ? 's' : ''} aux voisins.` : 'Aucune gorgée à renvoyer.';
         return { E, t };
     }
     function renderVerdict(el, d) {
@@ -1594,23 +1440,23 @@
         roulette: d => `<div class="es es-roulette"><div class="es-tag">🔫 Roulette russe</div>
             <div class="rv-wrap"><svg class="rv" id="rv" viewBox="0 0 200 200">${cylinderSVG()}</svg><i class="rv-pin"></i></div>
             <div class="rv-name" id="rv-name">…</div>
-            <div class="es-sub">reçoit tous les gains à distribuer</div><div class="es-flash" id="es-flash"></div></div>`,
-        happy_hour: () => `<div class="es es-happy"><div class="rays"></div><div class="es-tag">⚡ Happy hour</div>
-            <div class="x2">×2</div><div class="glasses"><i>🎉</i><i>⚡</i><i>🎉</i></div>
-            <div class="es-sub">Toutes les mises comptent double</div></div>`,
+            <div class="es-sub">encaisse toutes les gorgées des gagnants</div><div class="es-flash" id="es-flash"></div></div>`,
+        happy_hour: () => `<div class="es es-happy"><div class="rays"></div><div class="es-tag">🍻 Happy hour</div>
+            <div class="x2">×2</div><div class="glasses"><i>🥂</i><i>🍻</i><i>🥂</i></div>
+            <div class="es-sub">Toutes les gorgées comptent double</div></div>`,
         duel: d => {
             const ps = d.players || [], L = ps.filter((_, i) => i % 2 === 0), R = ps.filter((_, i) => i % 2 === 1);
             return `<div class="es es-duel"><div class="duel-l"></div><div class="duel-r"></div><div class="duel-line"></div>
             ${sideAvatars(L, 'l')}${sideAvatars(R, 'r')}
             <div class="es-tag">⚔️ Le duel</div><div class="vs">VS</div>
-            <div class="es-sub">Seul le meilleur score distribue.</div></div>`;
+            <div class="es-sub">Seul le meilleur score distribue. Les autres trinquent.</div></div>`;
         },
         bank_bust: () => `<div class="es es-bank"><div class="es-tag">💸 Banqueroute</div>
             <svg class="vault" viewBox="0 0 200 200">${vaultSVG()}</svg>
             <div class="es-sub">Banque qui saute : gains ×2.<br>Blackjack de la banque : +3 pour tous.</div><div class="es-flash" id="es-flash"></div></div>`,
-        tournee: () => `<div class="es es-tournee"><div class="es-tag">🎉 Tournée générale</div>
-            <div class="clink"><span class="g g1">🪙</span><span class="g g2">🪙</span><span class="spark">✨</span></div>
-            <div class="plus1">+1</div><div class="es-sub">Chaque joueur reçoit une pénalité de 1.</div></div>`,
+        tournee: () => `<div class="es es-tournee"><div class="es-tag">🥂 Tournée générale</div>
+            <div class="clink"><span class="g g1">🍺</span><span class="g g2">🍺</span><span class="spark">✨</span></div>
+            <div class="plus1">+1</div><div class="es-sub">Tout le monde boit une gorgée de plus.</div></div>`,
         sans_pitie: () => `<div class="es es-nomercy"><div class="siren"></div><div class="scan"></div>
             <div class="skull">💀</div><div class="es-tag" style="font-size:clamp(34px,11vw,58px)">Sans pitié</div>
             <div class="nm-title" data-t="Égalité = perdu">Égalité = perdu</div>
@@ -1620,7 +1466,7 @@
             const chain = shown.map((p, i) => `<span style="animation-delay:${.5 + i * .12}s">${avatar(p, 40)}</span>` + (i < shown.length - 1 || ps.length > 1 ? `<span class="lk">½</span>` : '')).join('');
             return `<div class="es es-mirror"><div class="es-tag">🪞 Miroir</div><div class="es-tag refl" aria-hidden="true">🪞 Miroir</div>
             <div class="chain">${chain}${ps.length > 5 ? '<span class="lk">…</span>' : ''}</div>
-            <div class="es-sub">Ton voisin reçoit aussi la moitié de ta perte.</div></div>`;
+            <div class="es-sub">Chaque gorgée que tu bois, ton voisin en boit la moitié.</div></div>`;
         }
     };
 
@@ -1737,22 +1583,13 @@
                 if (!currentRoomCode) return toast('Aucun code disponible. Réessaie.');
             } else {
                 if (!await dbGet(code)) return toast('Table introuvable.');
-                const observe=$('watch-only').checked;
-                let reason;
                 const ok = await change(d => {
-                    reason='Pseudo déjà pris ou table fermée.';
                     if (members(d).includes(name) || !d.players.length) return;
-                    const s=getSettings(d);
-                    if (observe && !s.allowWatch) { reason='Les spectateurs sont désactivés sur cette table.'; return; }
-                    if (!observe && seated(d).length>=s.capacity) {
-                        reason=s.allowWatch?'Table complète. Coche « Rejoindre en spectateur ».':'Table complète.';
-                        return;
-                    }
-                    const key = observe ? 'observers' : d.status==='waiting' ? 'players' : 'queue';
+                    const key = ['waiting','finished'].includes(d.status) ? 'players' : 'queue';
                     return { [key]: [...d[key],name], profiles:{...d.profiles, [name]:profile},
-                        ready:{...d.ready,[name]:null}, ...(observe?{}:{launchAt:null}) };
+                        ready:{...d.ready,[name]:null}, launchAt:null };
                 }, roomRef(code));
-                if (!ok) return toast(reason);
+                if (!ok) return toast('Pseudo déjà pris ou table fermée.');
                 currentRoomCode = code;
             }
             myPseudo = name;
@@ -1763,22 +1600,7 @@
         finally { clearTimeout(slow); entering = false; button.disabled = false; button.textContent = label; }
     }
     const createRoom = () => enter(true), joinRoom = () => enter(false);
-    const seated = d => [...d.players,...d.queue];
-    const members = d => [...seated(d),...d.observers];
-    const observerText = d => d.observers.includes(myPseudo) ? 'Mode spectateur · Tu suis la partie sans jouer.' :
-        'Tu regardes cette manche. Tu joues dès la prochaine.';
-    $('switch-role').onclick = async () => {
-        const toPlayer=localRoomData.observers.includes(myPseudo);
-        const ok=await submit(d=>{
-            if (d.status!=='waiting' || d.launchAt || d.host===myPseudo) return;
-            const s=getSettings(d);
-            if (toPlayer && d.observers.includes(myPseudo) && seated(d).length<s.capacity)
-                return {players:[...d.players,myPseudo],observers:d.observers.filter(p=>p!==myPseudo)};
-            if (!toPlayer && s.allowWatch && d.players.includes(myPseudo))
-                return {players:d.players.filter(p=>p!==myPseudo), observers:[...d.observers,myPseudo],ready:{...d.ready,[myPseudo]:null}};
-        });
-        if (!ok) toast('Changement de rôle indisponible.');
-    };
+    const members = d => [...d.players, ...d.queue];
     const presence = (d,p) => {
         const links = Object.values(d.links?.[p] || {});
         return links.includes('on') ? 'on' : links.length ? 'away' : 'off';
@@ -1849,8 +1671,6 @@
     }
     const seenOnline = new Set();
     function notices(old,d) {
-        if (old.status==='waiting' && old.ready[myPseudo] && !d.ready[myPseudo] &&
-            !sameRules(getSettings(old),getSettings(d))) toast('Règles modifiées. Confirme à nouveau quand tu es prêt.');
         if (old.launchAt && !d.launchAt && d.status==='waiting') toast('Départ annulé.');
         if (old.host!==d.host) removing = transfer = '';
         const before = members(old), after = members(d), messages = [];
@@ -1888,15 +1708,13 @@
     // Départs et gestion de la couronne
     function removePlayers(d, removed) {
         const players = d.players.filter(p => !removed.includes(p));
-        const observers = d.observers.filter(p => !removed.includes(p));
         const queue = d.queue.filter(p => !removed.includes(p));
         const links = { ...d.links }, profiles = { ...d.profiles }, ready = { ...d.ready };
         removed.forEach(p => { delete links[p]; delete profiles[p]; delete ready[p]; });
-        if (removed.every(p=>d.observers.includes(p))) return {observers,links,profiles};
         if (!players.length && queue.length) players.push(...queue.splice(0));
-        if (!players.length) return {players: [], queue: [], observers:null, links:null, profiles:null, ready:null, launchAt:null, status:'closed',host:null,shoe:null};
+        if (!players.length) return {players: [], queue: [], links:null, profiles:null, ready:null, launchAt:null, status:'closed',host:null,shoe:null};
         const host = players.includes(d.host) ? d.host : players.find(p => presence(d,p)==='on') || players[0];
-        const patch = {players, queue, observers, host, links, profiles, ready, launchAt:null};
+        const patch = {players, queue, host, links, profiles, ready, launchAt:null};
         if ((players.length < 2 && ['betting','playing'].includes(d.status)) ||
             !players.some(p => d.players.includes(p))) {
             return {...patch, players:[...players,...queue], queue:null, status:'waiting', activeEvent:null, eventTarget:null, shoe:null, bets:null};
@@ -1912,7 +1730,7 @@
         if (d.status === 'distributing') {
             patch.poolToGive = { ...d.poolToGive };
             for (const p of removed) delete patch.poolToGive[p];
-            trimPools(d,players,patch.poolToGive,d.receivedSips);
+            trimPools(players, patch.poolToGive, d.receivedSips);
         }
         return patch;
     }
@@ -1944,7 +1762,7 @@
             const can = isHost && p !== myPseudo && d.players.includes(p) && presence(d,p) === 'on';
             const removable = isHost && d.status==='waiting' && !d.launchAt && p!==myPseudo;
             return `<div class="roster">${avatar(p)}<div><b>${esc(p)} ${p === d.host ? '👑':''}</b>
-                <small>${signal(d,p)}${states[presence(d,p)]}${d.observers.includes(p) ? ' · Spectateur' : d.queue.includes(p) ? ' · En attente':''}</small></div>
+                <small>${signal(d,p)}${states[presence(d,p)]}${d.queue.includes(p) ? ' · En attente':''}</small></div>
                 ${can || removable ? `<div class="roster-actions">
                     ${can ? `<button class="crown-btn" data-crown="${esc(p)}">${transfer===p?'Confirmer 👑':'Passer 👑'}</button>` : ''}
                     ${removable ? `<button class="crown-btn remove-btn" data-remove="${esc(p)}">${removing===p?'Confirmer ?':'Retirer'}</button>` : ''}
@@ -1973,9 +1791,9 @@
         }
         removing = transfer = '';
         const ok = await submit(d => {
-            if (d.host!==myPseudo || d.launchAt || !members(d).includes(p) || d.profiles[p]?.seat!==seat) return;
+            if (d.host!==myPseudo || d.launchAt || !d.players.includes(p) || d.profiles[p]?.seat!==seat) return;
             if (remove) return d.status==='waiting' && removePlayers(d,[p]);
-            if (d.players.includes(p) && presence(d,p)==='on') return {host:p};
+            if (presence(d,p)==='on') return {host:p};
         });
         if (ok) closeModal('players-modal');
         else updateHostBar(localRoomData);
@@ -2001,7 +1819,7 @@
     for (let i = 1; i <= 10; i++) {
         const btn = document.createElement('button');
         btn.className = 'bet-btn'; btn.style.setProperty('--c', CHIP_COLORS[i - 1]);
-        btn.setAttribute('aria-label', `Mise de ${i}`);
+        btn.setAttribute('aria-label', `${i} gorgées`);
         btn.innerHTML = `<span>${i}</span>`;
         btn.addEventListener('click', (e) => selectBet(i, e.currentTarget));
         betGrid.appendChild(btn);
@@ -2033,7 +1851,7 @@
     }
 
     async function confirmBet() {
-        if (!Number.isInteger(mySelectedBet) || mySelectedBet<1 || betConfirmed || !localRoomData.players.includes(myPseudo)) return;
+        if (mySelectedBet === 0 || betConfirmed) return;
         betConfirmed = true;
         lockBetUI(mySelectedBet); sfx.lock();
         const rn = localRoomData.roundNo, amount = mySelectedBet;
@@ -2050,15 +1868,13 @@
     // Le compte à rebours est commun à toute la table et reste ancré sur l’heure du serveur.
     const LAUNCH_MS = 3000;
     const ready = (d,p) => presence(d,p)==='on' && (d.host===p || d.ready[p]===true);
-    const canLaunch = d => d.players.length >= 2 && seated(d).length<=getSettings(d).capacity && d.players.every(p => ready(d,p));
+    const canLaunch = d => d.players.length >= 2 && d.players.every(p => ready(d,p));
     let launchTimer, launchPending = false;
     $('btn-ready').onclick = async () => {
         const b = $('btn-ready'), next = !localRoomData.ready[myPseudo];
-        const shown = getSettings(localRoomData);
         b.disabled = true;
         await submit(d => d.status==='waiting' && !d.launchAt && d.host!==myPseudo &&
-            d.players.includes(myPseudo) && (!next || sameRules(shown,getSettings(d))) &&
-            {ready:{...d.ready,[myPseudo]:next}});
+            d.players.includes(myPseudo) && {ready:{...d.ready,[myPseudo]:next}});
         b.disabled = false;
     };
     $('cancel-launch').onclick = () => {
@@ -2103,7 +1919,7 @@
     async function startGame() {
         if (!isHost || starting || !localRoomData) return;
         const rn = localRoomData.roundNo;
-        if (seated(localRoomData).length < 2) return toast('Il faut au moins deux joueurs.');
+        if (members(localRoomData).length < 2) return toast('Il faut au moins deux joueurs.');
         starting = true;
         try {
             await submit(d => {
@@ -2118,11 +1934,11 @@
     }
 
     function beginRound(d) {
-        const players = seated(d), s=getSettings(d), events=enabledEvents(s);
-        if (players.length < 2 || players.length>s.capacity) return;
+        const players = members(d);
+        if (players.length < 2) return;
         let activeEvent = null, eventTarget = null;
-        if (events.length && Math.random() < INTENSITY[s.intensity].p) {
-            activeEvent = events[Math.floor(Math.random() * events.length)];
+        if (Math.random() < INTENSITY[getSettings(d).intensity].p) {
+            activeEvent = EVENT_IDS[Math.floor(Math.random() * EVENT_IDS.length)];
             if (activeEvent === 'roulette') eventTarget = players[Math.floor(Math.random() * players.length)];
         }
         return {
@@ -2196,17 +2012,17 @@
             if (ev === 'tournee') players.forEach(p => { recv[p] += 1; bonus[p] += 1; });
             if (ev === 'miroir' && players.length > 1) {
                 players.forEach((p, i) => {
-                    const nx = players[(i + 1) % players.length], m = Math.ceil(Math.min(penaltyCap(d),takes[p] || 0) / 2);
+                    const nx = players[(i + 1) % players.length], m = Math.ceil(Math.min(CAP,takes[p] || 0) / 2);
                     if (m > 0) { recv[nx] += m; bonus[nx] += m; res.mirror += m; }
                 });
             }
             for (const p of players) {
-                recv[p] = Math.min(penaltyCap(d), recv[p]);
+                recv[p] = Math.min(CAP, recv[p]);
                 bonus[p] = Math.max(0, recv[p] - takes[p]);
             }
             if (rouletteOn) res.rouletteSum = bonus[d.eventTarget];
             if (ev === 'miroir') res.mirror = Object.values(bonus).reduce((a,b) => a+b,0);
-            trimPools(d,players,pool,recv);
+            trimPools(players,pool,recv);
             return {
                 turnStart:null, dealerHand: dHand, deckPos: pos, dealerPlayed: true, dealerPlaying: false,
                 poolToGive: pool, poolInitial: { ...pool }, receivedSips: recv, bonusSips: bonus, eventResult: res, status: "distributing"
@@ -2215,16 +2031,16 @@
     }
 
     // Les montants devenus impossibles à donner sont annulés, jamais comptés comme donnés.
-    function trimPools(d,players,pool,recv) {
+    function trimPools(players,pool,recv) {
         for (const p of players) {
-            const left = players.reduce((n,q) => n + (p === q ? 0 : Math.max(0,penaltyCap(d)-(recv[q]||0))), 0);
+            const left = players.reduce((n,q) => n + (p === q ? 0 : Math.max(0,CAP-(recv[q]||0))), 0);
             pool[p] = Math.min(left,pool[p]||0);
         }
     }
     function finishRound(rn) {
         return advance('distributing',rn,d => {
             if (Object.values(d.poolToGive).some(v => v>0)) return;
-            const totals = { ...(d[leaderboard(d)] || {}) };
+            const totals = { ...(d.totals || {}) };
             d.players.forEach(p => {
                 const t = { drank: 0, given: 0, busts: 0, wins: 0, bj: 0, rounds: 0, ...(totals[p] || {}) };
                 const j = judge(d, p, d.dealerHand);
@@ -2234,7 +2050,7 @@
                 if (j) { if (j.kind === 'bust') t.busts += 1; if (j.kind === 'win' || j.kind === 'bj') t.wins += 1; if (j.kind === 'bj') t.bj += 1; }
                 totals[p] = t;
             });
-            return {status:'finished', [leaderboard(d)]:totals, shoe:null};
+            return {status:'finished', totals, shoe:null};
         });
     }
 
@@ -2252,13 +2068,13 @@
                 const p = d.players[d.currentTurnIndex], hand = d.playerHands[p];
                 if (d.status !== 'playing' || turnId(d) !== key || !hand || !d.shoe ||
                     d.playerStates[p] !== 'playing' || !d.turnStart) return;
-                const natural = calculateScore(hand) === 21, expired = turnMs(d)>0 && now() >= d.turnStart + turnMs(d);
+                const natural = calculateScore(hand) === 21, expired = now() >= d.turnStart + TURN_MS;
                 if (auto ? (p !== myPseudo && d.host !== myPseudo) || (!natural && !expired) :
                     p !== myPseudo || expired || natural) return;
                 const patch = { turnStart:stamp() };
                 let done = true, state = 'stand';
                 if (action === 'hit' || action === 'double') {
-                    if (action === 'double' && (hand.length !== 2 || !getSettings(d).allowDouble)) return;
+                    if (action === 'double' && hand.length !== 2) return;
                     const deck = unpack(d.shoe);
                     if (!deck[d.deckPos]) return;
                     const next = [...hand,deck[d.deckPos]], score = calculateScore(next);
@@ -2299,13 +2115,13 @@
                 if (target === null) pool[myPseudo] = 0;
                 else {
                     if (target === myPseudo || !d.players.includes(target)) return;
-                    const n = Math.min(amount,pool[myPseudo],penaltyCap(d)-(recv[target]||0));
+                    const n = Math.min(amount,pool[myPseudo],CAP-(recv[target]||0));
                     if (!Number.isInteger(n) || n<=0) return;
                     pool[myPseudo] -= n;
                     recv[target] = (recv[target]||0)+n;
                     given[myPseudo] = (given[myPseudo]||0)+n;
                 }
-                trimPools(d,d.players,pool,recv);
+                trimPools(d.players,pool,recv);
                 return {poolToGive:pool,receivedSips:recv,given};
             });
             if (ok) { sfx.chip(); buzz(15); }
@@ -2316,11 +2132,6 @@
     let urgentT = 0;
     const turnTimer = { key:'', start:0, tids:[] };
     function clearTurnTimer() { turnTimer.tids.forEach(clearTimeout); turnTimer.tids = []; turnTimer.key = ''; }
-    function decisionLabel(data) {
-        if (!turnMs(data)) return 'À TOI · Libre';
-        const left=Math.max(0,data.turnStart+turnMs(data)-now());
-        return 'À TOI · '+Math.ceil(left/1000)+' s';
-    }
     function syncTurnTimer(data) {
         const p = data.players[data.currentTurnIndex];
         if (data.status !== 'playing' || !p || !data.turnStart) { clearTurnTimer(); return null; }
@@ -2329,22 +2140,13 @@
         clearTurnTimer();
         Object.assign(turnTimer,{key,host:isHost,start:data.turnStart});
         const natural = calculateScore(data.playerHands[p]) === 21;
-        if (!natural && !turnMs(data)) return {fresh:true,key,p};
-        const left = data.turnStart + (natural ? 1100 : turnMs(data)) - now();
+        const left = data.turnStart + (natural ? 1100 : TURN_MS) - now();
         if (p === myPseudo || isHost) {
             turnTimer.tids.push(setTimeout(() => {
                 if (turnTimer.key === key) play('auto',key);
             },Math.max(0,left)+(p === myPseudo ? 0 : 350)));
         }
         if (p === myPseudo && !natural) {
-            // Même en mode animations réduites, le temps restant reste lisible.
-            const tick = () => {
-                if (turnTimer.key!==key) return;
-                $('turn-indicator').textContent=decisionLabel(data);
-                const remaining=data.turnStart+turnMs(data)-now();
-                if (remaining>0) turnTimer.tids.push(setTimeout(tick,(remaining-1)%1000+1));
-            };
-            if (left>0) turnTimer.tids.push(setTimeout(tick,(left-1)%1000+1));
             for (let s=5;s>0;s--) if (left > s*1000)
                 turnTimer.tids.push(setTimeout(() => {sfx.tick(); buzz(30);},left-s*1000));
         }
@@ -2414,8 +2216,8 @@
         const dh = data.dealerHand || [];
         const dShown = revealing ? dh.slice(0, reveal.shown) : dh;
         const evk = data.activeEvent, E = EVENTS[evk];
-        const turnInfo = syncTurnTimer(data), duration = turnMs(data);
-        const myHand = players.includes(me) && data.playerHands?.[me];
+        const turnInfo = syncTurnTimer(data);
+        const myHand = data.playerHands && data.playerHands[me];
         const spectating = !myHand;
         const leaders = evk === 'duel' ? duelLeaders(data, stampsOn) : [];
         const kindOf = p => stampsOn ? ((judge(data, p, dh) || {}).kind || null) : null;
@@ -2430,14 +2232,14 @@
             const kind = kindOf(p), isTarget = evk === 'roulette' && p === data.eventTarget, isLeader = leaders.includes(p);
             let badge = '';
             if (evk === 'miroir' && players.length > 1) badge = `🪞 → ${esc(shortName(players[(i + 1) % players.length]))}`;
-            else if (evk === 'tournee') badge = '🎉 +1 garanti';
-            else if (evk === 'happy_hour') badge = '⚡ mise ×2';
+            else if (evk === 'tournee') badge = '🥂 +1 garanti';
+            else if (evk === 'happy_hour') badge = '🍻 mise ×2';
             else if (isTarget) badge = '🎯 encaisse tout';
             else if (isLeader) badge = '⚔️ en tête';
             const cls = ['seat', turn && 'on-turn', stt === 'bust' && 'bust', p === me && 'me', isTarget && 'target', isLeader && 'leader'].filter(Boolean).join(' ');
             const elapsed = turn ? Math.max(0,now() - turnTimer.start) : 0;
-            const tbar = turn && duration ? `<div class="tbar on run" style="--dur:${duration}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
-            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small>${(data.bets && data.bets[p]) ?? ''} ${points(data)?'pts':'🥃'}${got > 0 ? ` <i>· +${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
+            const tbar = turn ? `<div class="tbar on run" style="--dur:${TURN_MS}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
+            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small>${(data.bets && data.bets[p]) ?? ''} 🥃${got > 0 ? ` <i>· boit ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
         }).join('');
         if (turnInfo && turnInfo.fresh) strip.querySelector('.seat.on-turn')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
 
@@ -2465,23 +2267,10 @@
         // --- Moi ---
         $('me-panel').style.display = spectating ? 'none' : '';
         $('spec-note').style.display = spectating ? 'block' : 'none';
-        $('spec-hands').hidden=!spectating;
-        if (spectating) {
-            $('mobile-controls').style.display='none';
-            clearTimeout(urgentT);
-            $('spec-note').textContent=observerText(data);
-            $('spec-hands').innerHTML=players.map((p,i)=>{
-                const hand=data.playerHands[p] || [];
-                const cards=hand.map(c=>`<span class="${['♦','♥'].includes(c.suit)?'spec-red':''}">${esc(c.value)}${esc(c.suit)}</span>`).join(' ');
-                const active=st==='playing' && i===data.currentTurnIndex;
-                const result=stampsOn ? ' · '+(OUTCOME_LABEL[kindOf(p)]||'')+' · +'+sips(data.receivedSips[p]||0) : '';
-                return `<div class="spec-hand${active?' active':''}">${avatar(p)}<div><b>${esc(p)}</b>${result}<small>${cards}</small></div><strong>${calculateScore(hand)}</strong></div>`;
-            }).join('');
-        }
+        if (spectating) { $('mobile-controls').style.display = 'none'; clearTimeout(urgentT); }
         if (myHand) {
             const baseBet = (data.bets && data.bets[me]) || 0;
             const effective = baseBet * (data.doubled && data.doubled[me] ? 2 : 1) * (evk === 'happy_hour' ? 2 : 1);
-            $('stake-symbol').textContent=points(data)?'pts':'🥃';
             $('mobile-my-bet').textContent = effective;
             const r = renderHand($('mobile-my-cards'), myHand, -1, 0);
             for (let i = 0; i < r.added; i++) setTimeout(sfx.deal, i * 150);
@@ -2500,7 +2289,7 @@
 
             let state, text;
             if (stt === "bust") { state = 'bust'; text = "T'ES CRAMÉ 💀"; }
-            else if (isMyTurn) { state = 'me'; text = sc===21 ? '21 !' : decisionLabel(data); }
+            else if (isMyTurn) { state = 'me'; text = 'À TOI DE JOUER'; }
             else if (st !== 'playing') { state = 'done'; text = stampsOn ? 'MANCHE TERMINÉE' : 'LA BANQUE JOUE…'; }
             else { const cp = players[data.currentTurnIndex]; state = 'wait'; text = cp ? `TOUR DE ${cp}` : 'LA BANQUE JOUE…'; }
             const ind = $('turn-indicator'), panel = $('me-panel');
@@ -2512,13 +2301,13 @@
 
             // Chrono visible sur mon panneau
             const tb = $('my-tbar');
-            if (isMyTurn && stt !== 'bust' && duration) {
+            if (isMyTurn && stt !== 'bust') {
                 if ((turnInfo && turnInfo.fresh) || !tb.classList.contains('on')) {
                     tb.classList.remove('run', 'urgent'); void tb.offsetWidth;
                     const elapsed = Math.max(0,now()-turnTimer.start);
                     tb.querySelector('i').style.animationDelay = '-' + elapsed + 'ms';
-                    tb.style.setProperty('--dur', duration + 'ms'); tb.classList.add('on', 'run');
-                    clearTimeout(urgentT); urgentT = setTimeout(() => tb.classList.add('urgent'), duration - elapsed - 6000);
+                    tb.style.setProperty('--dur', TURN_MS + 'ms'); tb.classList.add('on', 'run');
+                    clearTimeout(urgentT); urgentT = setTimeout(() => tb.classList.add('urgent'), TURN_MS - elapsed - 6000);
                 }
             } else { tb.classList.remove('on', 'run', 'urgent'); clearTimeout(urgentT); }
 
@@ -2527,19 +2316,19 @@
             // Ligne d'explication de l'événement pour moi
             let line = '';
             const nextP = players[(players.indexOf(me) + 1) % players.length];
-            if (evk === 'roulette') line = data.eventTarget === me ? '🎯 Cible de la roulette : tu reçois les gains à distribuer' : `🎯 ${data.eventTarget} reçoit les gains à distribuer`;
-            else if (evk === 'happy_hour') line = '⚡ Happy hour : ta mise compte double';
+            if (evk === 'roulette') line = data.eventTarget === me ? '🎯 Cible de la roulette : tu bois les gains des gagnants' : `🎯 ${data.eventTarget} encaisse les gorgées des gagnants`;
+            else if (evk === 'happy_hour') line = '🍻 Happy hour : ta mise compte double';
             else if (evk === 'duel') line = leaders.includes(me) ? `⚔️ Tu mènes le duel avec ${sc}` : leaders.length ? `⚔️ ${leaders.join(' & ')} ${leaders.length > 1 ? 'mènent' : 'mène'} le duel` : '⚔️ Vise le meilleur score : seul lui distribue';
             else if (evk === 'bank_bust') line = '💸 Si la banque saute, les gains sont doublés';
-            else if (evk === 'tournee') line = '🎉 Tournée générale : +1 pour toi, quoi qu\'il arrive';
+            else if (evk === 'tournee') line = '🥂 Tournée générale : +1 gorgée pour toi, quoi qu\'il arrive';
             else if (evk === 'sans_pitie') line = '💀 Une égalité avec la banque = perdu';
-            else if (evk === 'miroir' && players.length > 1) line = `🪞 ${nextP} reçoit la moitié de ta perte`;
+            else if (evk === 'miroir' && players.length > 1) line = `🪞 ${nextP} boit la moitié de tes gorgées`;
             const el = $('my-evline'); el.textContent = line; el.classList.toggle('on', !!line); if (E) el.style.setProperty('--evc', E.color);
             panel.classList.toggle('target', evk === 'roulette' && data.eventTarget === me);
             panel.classList.toggle('leader', leaders.includes(me));
 
             $('mobile-controls').style.display = (isMyTurn && stt === "playing" && sc < 21 && data.turnStart && data.shoe) ? "grid" : "none";
-            $('btn-action-double').style.display = getSettings(data).allowDouble && myHand.length === 2 ? "block" : "none";
+            $('btn-action-double').style.display = myHand.length === 2 ? "block" : "none";
         }
 
         const finished = st === "finished" && (!revealing || reveal.modals);
@@ -2553,14 +2342,13 @@
     function handleEndGameModals(data) {
         if (!reveal.modals) return;
         const rn = data.roundNo || 0, me = myPseudo;
-        if (!data.players.includes(me) || !data.playerHands?.[me]) { closeModal('mobile-distrib-modal'); closeModal('mobile-drink-modal'); return; }   // spectateur
+        if (!data.playerHands || !data.playerHands[me]) { closeModal('mobile-distrib-modal'); closeModal('mobile-drink-modal'); return; }   // spectateur
         const distribModal = $('mobile-distrib-modal'), drinkModal = $('mobile-drink-modal');
 
         if (data.status === "distributing") {
             const totalToGive = Object.values(data.poolToGive || {}).reduce((a, b) => a + b, 0);
             if (totalToGive > 0) {
                 const myAmountToGive = (data.poolToGive && data.poolToGive[me]) || 0;
-                $('give-limit').textContent=guide(data);
                 distribModal.style.display = "flex";
                 renderVerdict($('distrib-verdict'), data);
                 const isDuelWinner = data.activeEvent === 'duel' && data.eventResult && (data.eventResult.winners || []).includes(me);
@@ -2568,18 +2356,18 @@
                 if (myAmountToGive > 0) {
                     $('distrib-modal-title').textContent = isDuelWinner ? 'VAINQUEUR DU DUEL ⚔️' : 'BINGO 🎉';
                     $('distrib-big').textContent = myAmountToGive;
-                    $('distrib-modal-text').textContent = unit(myAmountToGive).toUpperCase()+' À DONNER';
+                    $('distrib-modal-text').textContent = myAmountToGive > 1 ? 'GORGÉES À DONNER' : 'GORGÉE À DONNER';
                     if (distribOpened !== rn) { distribOpened = rn; burst(150); buzz([80, 40, 80, 40, 200]); sfx.win(); }
 
                     const btnContainer = $('distrib-buttons-container'); btnContainer.innerHTML = "";
-                    data.players.filter(p => p !== me && (data.receivedSips[p]||0) < penaltyCap(data)).forEach((p, i) => {
+                    data.players.filter(p => p !== me && (data.receivedSips[p]||0) < CAP).forEach((p, i) => {
                         const got = (data.receivedSips && data.receivedSips[p]) || 0;
                         const row = document.createElement('div');
                         row.className = 'distrib-row'; row.style.animationDelay = `${i * 60}ms`;
-                        row.innerHTML = `${avatar(p, 38)}<span class="distrib-name">${esc(p)}${got ? `<span class="got">reçu · ${got}${points(data)?' pts':'/3'}</span>` : ''}</span>
+                        row.innerHTML = `${avatar(p, 38)}<span class="distrib-name">${esc(p)}${got ? `<span class="got">reçu · ${got}/3</span>` : ''}</span>
                             <div>
                                 <button class="btn-give" data-target="${esc(p)}" data-amount="1">+1</button>
-                                <button class="btn-give btn-give-all" data-target="${esc(p)}" data-amount="all">+${Math.min(myAmountToGive,penaltyCap(data)-got)} MAX</button>
+                                <button class="btn-give btn-give-all" data-target="${esc(p)}" data-amount="all">+${Math.min(myAmountToGive,CAP-got)} MAX</button>
                             </div>`;
                         btnContainer.appendChild(row);
                     });
@@ -2608,11 +2396,11 @@
 
         if (received > 0) {
             drinkModal.dataset.mode = 'hurt';
-            $('drink-modal-icon').textContent = myKind === 'bust' ? '💀' : points(data)?'🎯':'🥃';
+            $('drink-modal-icon').textContent = myKind === 'bust' ? '💀' : '🥃';
             $('drink-modal-title').textContent = "TON BILAN";
             $('drink-big').textContent = received;
-            $('drink-modal-text').textContent = unit(received).toUpperCase()+(points(data)?' DE PÉNALITÉ':' · TU PEUX PASSER');
-            buzz([200, 80, 200]); if (!points(data)) sfx.glug();
+            $('drink-modal-text').textContent = received > 1 ? 'GORGÉES · TU PEUX PASSER' : 'GORGÉE · TU PEUX PASSER';
+            buzz([200, 80, 200]); sfx.glug();
         } else {
             drinkModal.dataset.mode = 'safe';
             $('drink-modal-icon').textContent = "😎";
@@ -2644,21 +2432,21 @@
         return `<svg class="tally" viewBox="0 0 ${w} 22" style="width:${w}px" aria-hidden="true">${s}</svg>${over ? '<small style="color:var(--mute);font-weight:700"> …et ça continue</small>' : ''}`;
     }
     function ardoiseData(d) {
-        const totals = d[leaderboard(d)] || {};
+        const totals = d.totals || {};
         const names = [...new Set([...Object.keys(totals), ...(d.players || [])])];
         const rows = names.map(p => ({ p, drank: 0, given: 0, busts: 0, wins: 0, bj: 0, rounds: 0, ...(totals[p] || {}) }))
-            .sort((a,b) => (points(d) ? (Number(!a.rounds)-Number(!b.rounds) || a.drank-b.drank) : b.drank-a.drank) || a.p.localeCompare(b.p));
+            .sort((a, b) => b.drank - a.drank || a.p.localeCompare(b.p));
         const rounds = Math.max(0, ...rows.map(r => r.rounds || 0));
         const titles = [];
         if (rounds >= 2 && rows.length >= 2) {
             const pick = (key) => rows.reduce((best, r) => (r[key] > 0 && (!best || r[key] > best[key])) ? r : best, null);
             let a;
-            if (!points(d) && (a = pick('drank'))) titles.push({ ico: '🍺', t: 'Le soiffard', p: a.p, v: `${sips(a.drank)} bues` });
+            if ((a = pick('drank'))) titles.push({ ico: '🍺', t: 'Le soiffard', p: a.p, v: `${sips(a.drank)} bues` });
             if ((a = pick('busts'))) titles.push({ ico: '💀', t: 'Le cramé', p: a.p, v: `cramé ${a.busts} fois` });
             if ((a = pick('wins'))) titles.push({ ico: '🍀', t: 'Le chanceux', p: a.p, v: `${a.wins} manche${a.wins > 1 ? 's' : ''} gagnée${a.wins > 1 ? 's' : ''}` });
-            if ((a = pick('given'))) titles.push({ ico: '🎁', t: 'Le généreux', p: a.p, v: `${sips(a.given)} distribué${points(d)?'':'e'}${a.given>1?'s':''}` });
+            if ((a = pick('given'))) titles.push({ ico: '🎁', t: 'Le généreux', p: a.p, v: `${sips(a.given)} distribuées` });
             if ((a = pick('bj'))) titles.push({ ico: '🃏', t: 'Roi du blackjack', p: a.p, v: `${a.bj} blackjack${a.bj > 1 ? 's' : ''}` });
-            if (!points(d) && rounds >= 3) { const sage = rows.filter(r => r.rounds > 0).sort((x, y) => x.drank - y.drank)[0]; if (sage && sage.drank < rows[0].drank) titles.push({ ico: '😇', t: 'Le sage', p: sage.p, v: `seulement ${sips(sage.drank)}` }); }
+            if (rounds >= 3) { const sage = rows.filter(r => r.rounds > 0).sort((x, y) => x.drank - y.drank)[0]; if (sage && sage.drank < rows[0].drank) titles.push({ ico: '😇', t: 'Le sage', p: sage.p, v: `seulement ${sips(sage.drank)}` }); }
         }
         return { rows, rounds, titles };
     }
@@ -2666,9 +2454,8 @@
         const d = localRoomData; if (!d) return;
         const { rows, rounds, titles } = ardoiseData(d);
         $('ardoise-sub').textContent = rounds ? `${rounds} manche${rounds > 1 ? 's' : ''} jouée${rounds > 1 ? 's' : ''}` : 'Aucune manche terminée pour l\'instant.';
-        if (points(d)) $('ardoise-sub').textContent += ' · Pénalités, du plus petit total au plus grand';
         $('ardoise-rows').innerHTML = rows.map((r, i) =>
-            `<div class="arow${i === 0 && (points(d)?r.rounds:r.drank) ? ' top' : ''}">${avatar(r.p, 40)}<div style="min-width:0"><div class="nm">${esc(r.p)}</div><div class="tl">${points(d) ? `<small>${r.rounds} manche${r.rounds>1?'s':''}</small>` : r.drank ? tallySVG(r.drank) : '<small style="color:var(--mute);font-weight:700">à jeun</small>'}</div></div><div class="n">${r.drank}</div></div>`).join('');
+            `<div class="arow${i === 0 && r.drank > 0 ? ' top' : ''}">${avatar(r.p, 40)}<div style="min-width:0"><div class="nm">${esc(r.p)}</div><div class="tl">${r.drank ? tallySVG(r.drank) : '<small style="color:var(--mute);font-weight:700">à jeun</small>'}</div></div><div class="n">${r.drank}</div></div>`).join('');
         $('ardoise-titles').innerHTML = titles.map(t => `<div class="trow"><span class="ti">${t.ico}</span><div><b>${esc(t.t)}</b><span>${esc(t.p)} · ${esc(t.v)}</span></div></div>`).join('');
         $('btn-share-recap').style.display = rounds ? 'block' : 'none';
         openModal('ardoise-modal');
@@ -2677,7 +2464,7 @@
     async function shareRecap() {
         const d = localRoomData; if (!d) return;
         const { rows, rounds, titles } = ardoiseData(d);
-        const W = 1080, H = 1350 + Math.max(0,rows.length-6)*124, c = document.createElement('canvas'); c.width = W; c.height = H;
+        const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
         const g = c.getContext('2d');
         try { await Promise.race([Promise.all([document.fonts.load('900 80px Unbounded'), document.fonts.load('800 36px Outfit')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
         const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#1b0c36'); bg.addColorStop(1, '#06050c');
@@ -2690,10 +2477,10 @@
         g.font = '800 34px Outfit, system-ui, sans-serif'; g.fillStyle = '#b8b4d6';
         g.fillText(`L'ARDOISE · ${rounds} MANCHE${rounds > 1 ? 'S' : ''} · TABLE ${currentRoomCode}`, W / 2, 210);
         let y = 290;
-        rows.forEach((r, i) => {
+        rows.slice(0, 6).forEach((r, i) => {
             g.fillStyle = i === 0 ? 'rgba(255,46,147,.18)' : 'rgba(255,255,255,.05)';
             g.beginPath(); g.roundRect(70, y - 50, W - 140, 104, 26); g.fill();
-            g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '800 44px Outfit, system-ui, sans-serif'; g.fillText(r.p, 110, y + 14, 290);
+            g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '800 44px Outfit, system-ui, sans-serif'; g.fillText(r.p, 110, y + 14);
             // bâtons
             g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round';
             let x = 420; const grp = Math.min(Math.floor(r.drank / 5), 5), rest = r.drank % 5;
@@ -2707,7 +2494,7 @@
             g.font = '800 38px Outfit, system-ui, sans-serif'; g.fillStyle = '#fff';
             g.fillText(`${t.ico} ${t.t} : ${t.p}`, W / 2, y + i * 62);
         });
-        g.font = '700 28px Outfit, system-ui, sans-serif'; g.fillStyle = '#8d8aa3'; g.fillText(points(d)?'Points de pénalité · Le plus petit total est en tête':'Avec ou sans alcool, tu peux passer.', W / 2, H - 50);
+        g.font = '700 28px Outfit, system-ui, sans-serif'; g.fillStyle = '#8d8aa3'; g.fillText('Bois avec modération.', W / 2, H - 50);
         c.toBlob(async blob => {
             if (!blob) return;
             const file = new File([blob], 'blackout21-recap.png', { type: 'image/png' });
@@ -2726,7 +2513,6 @@
     function renderLobby(data) {
         showScreen('screen-mobile-lobby');
         const joined = p => data.profiles[p]?.seat || p;
-        const listTop=$('lobby-players').scrollTop;
         $('lobby-players').innerHTML = data.players.map(p => {
             const ok = ready(data,p), online = presence(data,p)==='on';
             const label = !online ? states[presence(data,p)] : ok ? '✓ Prêt' : 'En attente';
@@ -2735,7 +2521,6 @@
                 ${p===data.host?'<em class="crown" aria-label="Hôte">👑</em>':''}</b>
                 <small class="${ok?'ready':''}">${label}</small></div>`;
         }).join('');
-        $('lobby-players').scrollTop=listTop;
         previousSeats = new Set(data.players.filter(p => presence(data,p)==='on').map(joined));
         const count = data.players.filter(p => ready(data,p)).length;
         $('lobby-count').textContent = `${count}/${data.players.length} prêt${count>1?'s':''}`;
@@ -2744,28 +2529,25 @@
         start.hidden = !isHost;
         start.disabled = !canLaunch(data) || !!data.launchAt;
         start.textContent = data.players.length<2 ? 'En attente d’un joueur' : 'Lancer la partie';
-        const observing=data.observers.includes(myPseudo), s=getSettings(data);
-        const role=$('switch-role');
-        role.hidden=isHost || !s.allowWatch;
-        role.disabled=observing && seated(data).length>=s.capacity;
-        role.textContent=observing ? (role.disabled?'Table complète':'Prendre une place') : 'Passer en spectateur';
-        toggle.hidden = isHost || observing;
+        toggle.hidden = isHost;
         toggle.setAttribute('aria-pressed',String(!!data.ready[myPseudo]));
         toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
         const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
-        $('msg-wait-host').textContent = observing ? observerText(data) : isHost && outdated ?
-            'Pour utiliser ces règles, tous les joueurs doivent recharger la page en V1.3.' : isHost ?
+        $('msg-wait-host').textContent = isHost && outdated ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.2.' : isHost ?
             (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
             (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
-        renderSettings(data);
+        const set = getSettings(data), s1 = $('seg-intensity'), s2 = $('seg-maxbet');
+        $('settings-summary').textContent = `${({chill:'Chill',soiree:'Soirée',chaos:'Chaos'})[set.intensity]} · Mise max ${set.maxBet}`;
+        [...s1.children,...s2.children].forEach(b => b.disabled = !isHost);
+        [...s1.children].forEach(b => b.classList.toggle('on', b.dataset.v === set.intensity));
+        [...s2.children].forEach(b => b.classList.toggle('on', b.dataset.v === String(set.maxBet)));
+        s1.classList.toggle('ro', !isHost); s2.classList.toggle('ro', !isHost);
+        $('set-hint').textContent = INTENSITY[set.intensity].hint;
     }
 
     function renderBetting(data, rn) {
         showScreen('screen-betting');
-        $('bet-question').textContent=points(data)?'Combien de points mises-tu ?':'Combien de gorgées mises-tu ?';
-        $('bet-symbol').textContent=points(data)?'pts':'🥃';
-        $('bet-limit').textContent=guide(data);
-        $('btn-confirm-bet').textContent='Valider la mise';
         const max = getSettings(data).maxBet;
         if (betRound !== rn) { betRound = rn; betConfirmed = false; mySelectedBet = 0; resetBetUI(max); }
         if (data.bets && data.bets[myPseudo] && !betConfirmed) { betConfirmed = true; mySelectedBet = data.bets[myPseudo]; lockBetUI(mySelectedBet); }
@@ -2803,7 +2585,7 @@
     }
 
     function handleStateChange(data) {
-        const inQueue = data.queue.includes(myPseudo) || data.observers.includes(myPseudo);
+        const queue = data.queue || [], inQueue = queue.includes(myPseudo);
         isHost = data.host === myPseudo;
         const st = data.status, rn = data.roundNo;
         elect(data);
@@ -2829,7 +2611,6 @@
         } else if (st === "betting") {
             if (inQueue) {
                 showScreen('screen-spectate');
-                $('spec-intro').textContent=observerText(data);
                 $('spec-status').textContent = 'Les joueurs posent leurs mises…';
                 $('spec-bet-waiting').innerHTML = data.players.map(p => `<span class="mini${data.bets && data.bets[p] ? ' ok' : ''}">${avatar(p, 22)}${signal(data,p)}${esc(p)} ${data.bets && data.bets[p] ? '✓' : '…'}</span>`).join('');
             } else renderBetting(data, rn);
@@ -2916,6 +2697,10 @@
     $('btn-action-hit').addEventListener('click', hit);
     $('btn-action-stand').addEventListener('click', stand);
     $('btn-action-double').addEventListener('click', double);
+
+    // Réglages (hôte)
+    $('seg-intensity').addEventListener('click', e => { const b = e.target.closest('button'); if (b && isHost) setting('intensity', b.dataset.v); });
+    $('seg-maxbet').addEventListener('click', e => { const b = e.target.closest('button'); if (b && isHost) setting('maxBet', Number(b.dataset.v)); });
 
     // Distribution : délégation (les lignes sont reconstruites à chaque mise à jour)
     $('distrib-buttons-container').addEventListener('click', e => {
