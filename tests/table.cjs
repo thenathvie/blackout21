@@ -119,8 +119,48 @@ function checkRoyale(){
  assert.equal(run('stops'),2)
  console.log('PASS 52 cards, hidden card, flip, shoe, reduced motion, audio')
 }
+function checkWager(){
+ const {nodes,run}=device(402,874)
+ const target=nodes['bet-chip']
+ const moves=[]
+ const chosen=new Set()
+ target.classList.toggle=(name,on)=>on?chosen.add(name):chosen.delete(name)
+ target.getBoundingClientRect=()=>({left:151,top:150,width:100,height:100})
+ target.animate=(frames,options)=>{
+  const move={frames,options,cancelled:false}
+  moves.push(move)
+  return {cancel(){move.cancelled=true}}
+ }
+ run(`motion.matches=false;refreshAmbience()
+      const pressed=document.createElement('button')
+      pressed.getBoundingClientRect=()=>({left:64,top:380,width:54,height:54})
+      resetBetUI(10)`)
+ assert(!chosen.has('loaded'))
+ for(const n of [1,2,3,4,5,6,7,8,9,10,1,10]){
+  run('selectBet('+n+',pressed)')
+  assert.equal(nodes['bet-preview-num'].textContent,n)
+  assert(chosen.has('loaded'))
+  assert.equal(moves.filter(x=>!x.cancelled).length,1)
+  assert.match(moves.at(-1).frames[0].transform,/translate\(-110px,207px\) scale\(0.54\)/)
+  assert.match(moves.at(-1).frames.at(-1).transform,/scale\(1\) rotate\(0\)/)
+ }
+ run('lockBetUI(10)')
+ assert(moves.every(x=>x.cancelled))
+ assert.equal(nodes['bet-preview-num'].textContent,10)
+ assert.equal(nodes['bet-accepted-msg'].style.display,'block')
+ const count=moves.length
+ run('motion.matches=true;refreshAmbience();resetBetUI(5);selectBet(3,pressed)')
+ assert.equal(moves.length,count)
+ assert.equal(nodes['bet-preview-num'].textContent,3)
+ run('resetBetUI(5)')
+ assert(!chosen.has('loaded'))
+ assert.equal(nodes['bet-preview-num'].textContent,'–')
+ assert.equal(nodes['bet-prompt'].hidden,false)
+ console.log('PASS wager 1–10, rapid selections, confirmation, reduced motion, reset')
+}
 ;(async()=>{
 checkRoyale()
+checkWager()
 let a=device(320,568),b=device(390,844),c=device(360,740)
 a.nodes['input-pseudo-create'].value='NATH'
 await a.run('createRoom()');await wait(0);assert(room.links.NATH);assert(a.nodes['btn-start-game'].disabled)
@@ -132,6 +172,17 @@ assert.equal(room.players.length,3)
 assert(a.run("avatar('NATH')").includes('custom'))
 assert.equal(a.run("validStyle({icon:10,colour:2})"),false)
 const code=a.run('currentRoomCode')
+for (const user of [a,b,c]) {
+ const letters=user.nodes['display-room-code'].innerHTML
+ assert.equal((letters.match(/data-pip=/g)||[]).length,4)
+ assert.equal(letters.replace(/<[^>]*>/g,''),code)
+ assert.equal(user.nodes['player-total'].textContent,3)
+ assert.equal(user.nodes['btn-players'].dataset.host,String(user===a))
+ assert.equal(user.nodes['lobby-count'].textContent,'1/3 prêt')
+ assert.equal(user.nodes['btn-ready'].hidden,user===a)
+ assert.equal(user.nodes['btn-start-game'].hidden,user!==a)
+}
+console.log('PASS invitation code and lobby roles on three clients')
 const saved=JSON.stringify({room:code,pseudo:'LOU',seat:room.profiles.LOU.seat})
 const invite=device(390,844,saved,'?room=ABCD')
 assert.equal(invite.nodes['input-room'].value,'ABCD')

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#06050c">
+    <meta name="theme-color" content="#080e17">
     <title>BLACKOUT 21</title>
     <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js">
     <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js">
@@ -13,19 +13,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BLACKOUT 21">
  
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪩</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text fill=%22%23eac782%22 x=%2211%22 y=%22.86em%22 font-size=%22103%22>♠</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
  
     <style>
-        /* ============================================================
-           BLACKOUT 21 — direction : casino néon d'after.
-           Fond noir-violet, laser qui tournent, tapis émeraude,
-           vraies cartes, vrais jetons. Un seul gros moment par écran.
-           ============================================================ */
+        /* BLACKOUT 21 · Casino Royale */
         :root {
-            --bg: #06050c;
+            --bg: #080e17;
             --mute: #8d8aa3;
             --pink: #ff2e93;
             --violet: #8b5cff;
@@ -45,19 +41,10 @@
         button { font-family: inherit; color: inherit; }
  
         /* ---------- Décor d'ambiance ---------- */
-        .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #1b0c36 0%, var(--bg) 62%); pointer-events: none; }
-        .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6; will-change: transform; }
-        .o1 { width: 70vmax; height: 70vmax; left: -25vmax; top: -25vmax; background: radial-gradient(circle, rgba(139,92,255,.6), transparent 65%); animation: drift1 16s ease-in-out infinite alternate; }
-        .o2 { width: 65vmax; height: 65vmax; right: -25vmax; bottom: -25vmax; background: radial-gradient(circle, rgba(255,46,147,.5), transparent 65%); animation: drift2 18s ease-in-out infinite alternate; }
-        .beams { position: absolute; top: 50%; left: 50%; width: 200vmax; height: 200vmax; margin: -100vmax 0 0 -100vmax; will-change: transform; mix-blend-mode: screen; opacity: .9;
-            background: conic-gradient(from 0deg, transparent 0 6%, rgba(46,230,255,.13) 8%, transparent 11%, transparent 36%, rgba(255,46,147,.15) 38%, transparent 42%, transparent 66%, rgba(139,92,255,.17) 68%, transparent 72%, transparent 88%, rgba(255,176,32,.09) 90%, transparent 93%);
-            -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent 58%); mask-image: radial-gradient(closest-side, #000 8%, transparent 58%);
-            animation: spin 55s linear infinite; }
+        .bg { position:fixed; inset:0; z-index:0; overflow:hidden; background:radial-gradient(ellipse at top,#182337,#080d14 49%,#06090e); pointer-events:none }
         .grain { position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay;
             background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
         .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.7) 100%); }
-        @keyframes drift1 { to { transform: translate(8vmax, 10vmax); } }
-        @keyframes drift2 { to { transform: translate(-9vmax, -7vmax); } }
         @keyframes spin { to { transform: rotate(360deg); } }
         #confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1500; pointer-events: none; }
  
@@ -104,69 +91,14 @@
         #error-msg { min-height: 20px; margin: 6px 0 2px; color: var(--pink); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
         :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
  
-        /* ---------- ACCUEIL ---------- */
-        .hero-cards { position: relative; height: 160px; margin-bottom: 6px; }
-        .hero-cards .card { position: absolute; left: 50%; top: 18px; --cw: 104px; }
-        .hero-cards .hc1 { margin-left: -92px; --r: -13deg; animation: float1 5s ease-in-out infinite; }
-        .hero-cards .hc2 { margin-left: -12px; --r: 11deg; animation: float2 5.6s ease-in-out infinite; }
-        .hero-cards::before { content: ''; position: absolute; left: 50%; top: 50%; width: 280px; height: 180px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255,46,147,.5), transparent 70%); filter: blur(10px); }
-        @keyframes float1 { 50% { transform: translateY(-9px) rotate(-16deg); } }
-        @keyframes float2 { 50% { transform: translateY(-14px) rotate(14deg); } }
-        .logo { margin: 0; line-height: 1; }
-        .logo-word { display: block; font: 900 clamp(34px, 11.5vw, 54px)/1 var(--font-d); letter-spacing: -.05em; color: #fff; text-shadow: 0 6px 30px rgba(255,255,255,.25); }
-        .logo-word i { font-style: normal; color: #ffd6ec; text-shadow: 0 0 6px #fff, 0 0 18px var(--pink), 0 0 42px var(--pink); animation: flick 5s linear infinite; }
-        @keyframes flick { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .35; } }
-        .logo-21 { position: relative; display: block; margin: 4px auto 0; width: fit-content; font: 900 clamp(130px, 44vw, 200px)/.82 var(--font-d); letter-spacing: -.07em; text-indent: -.07em; }
-        .logo-21 .l { display: block; }
-        .logo-21 .main { position: relative; background: linear-gradient(180deg, #fff 8%, #ffc2e2 40%, var(--pink) 68%, var(--violet) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 44px rgba(255,46,147,.55)); }
-        .logo-21 .c, .logo-21 .p { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .85; }
-        .logo-21 .c { color: var(--cyan); animation: glitchA 6s steps(1) infinite; }
-        .logo-21 .p { color: var(--pink); animation: glitchB 6s steps(1) infinite; }
-        @keyframes glitchA { 0%, 90%, 100% { transform: translate(-2px, 1px); } 92% { transform: translate(-8px, 2px); } 95% { transform: translate(5px, -3px); } }
-        @keyframes glitchB { 0%, 90%, 100% { transform: translate(2px, -1px); } 92% { transform: translate(8px, -2px); } 95% { transform: translate(-5px, 3px); } }
-        .tagline { margin: 10px 0 26px; font: 700 11px var(--font-d); letter-spacing: .38em; color: var(--mute); }
-        .marquee { margin: 26px -16px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-        .marquee-track { display: flex; width: max-content; animation: marq 26s linear infinite; }
-        .marquee-track span { white-space: pre; padding-right: 1em; font: 900 11px var(--font-d); letter-spacing: .32em; color: rgba(255,255,255,.28); }
-        @keyframes marq { to { transform: translateX(-50%); } }
- 
-        /* ---------- LOBBY ---------- */
         .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .3em; color: var(--mute); text-transform: uppercase; }
-        #display-room-code { display: flex; justify-content: center; gap: 10px; margin: 14px 0 20px; }
-        #display-room-code span { width: 62px; height: 78px; display: grid; place-items: center; border-radius: 18px; font: 900 40px var(--font-d); background: linear-gradient(180deg, #1d1236, #0d0820); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 0 30px -4px rgba(139,92,255,.6), inset 0 1px 0 rgba(255,255,255,.2); animation: tilePop .6s cubic-bezier(.2,1.5,.4,1) backwards; animation-delay: calc(var(--i) * 90ms); }
-        #display-room-code span::first-letter { background: var(--grad-hot); -webkit-background-clip: text; background-clip: text; color: transparent; }
         @keyframes tilePop { from { transform: translateY(30px) rotateX(70deg) scale(.6); opacity: 0; } }
-        .squad { width: 100%; padding: 14px; border-radius: 22px; background: rgba(0,0,0,.28); border: 1px solid var(--line); text-align: left; }
-        .squad-head { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: .22em; color: var(--mute); }
-        .who { display: flex; align-items: center; gap: 12px; padding: 8px 6px; font-weight: 800; font-size: 17px; animation: whoIn .4s cubic-bezier(.2,1.2,.4,1) backwards; animation-delay: calc(var(--i) * 60ms); }
-        .who + .who { border-top: 1px solid rgba(255,255,255,.06); }
-        .who .crown { margin-left: auto; font-style: normal; font-size: 18px; }
         @keyframes whoIn { from { opacity: 0; transform: translateX(-16px); } }
         .av { --s: 34px; flex: none; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; font: 800 calc(var(--s) * .42) var(--font-d); text-transform: uppercase; color: #fff; background: linear-gradient(135deg, hsl(var(--h) 95% 62%), hsl(calc(var(--h) + 60) 90% 42%)); box-shadow: 0 0 0 2px rgba(255,255,255,.16), 0 4px 14px -4px hsl(var(--h) 90% 55% / .7); }
-        #msg-wait-host { margin: 18px 0 0; color: var(--mute); font-size: 13px; font-weight: 600; animation: breathe 2s ease-in-out infinite; }
         @keyframes breathe { 50% { opacity: .35; } }
  
         /* ---------- PARIS : jetons ---------- */
-        .bet-preview { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 12px 0 4px; }
-        .bet-preview b { font: 900 76px/1 var(--font-d); background: var(--grad-hot); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 1.1ch; }
-        .bet-preview b.bump { animation: bump .35s cubic-bezier(.2,1.8,.4,1); }
-        .bet-preview span { font-size: 28px; }
         @keyframes bump { 0% { transform: scale(1.5); } 100% { transform: scale(1); } }
-        .bet-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 100%; margin: 18px 0 20px; }
-        .bet-btn { --c: #888; position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
-            background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 70%, white) 0 30%, var(--c) 31% 100%);
-            box-shadow: 0 6px 0 rgba(0,0,0,.5), 0 14px 24px -8px color-mix(in srgb, var(--c) 70%, transparent);
-            transition: transform .18s cubic-bezier(.3,1.7,.5,1), box-shadow .2s, opacity .2s; }
-        .bet-btn::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(255,255,255,.95) 0 11deg, transparent 11deg 30deg);
-            -webkit-mask: radial-gradient(closest-side, transparent 0 70%, #000 71% 93%, transparent 94%); mask: radial-gradient(closest-side, transparent 0 70%, #000 71% 93%, transparent 94%); }
-        .bet-btn::after { content: ''; position: absolute; inset: 22%; border-radius: 50%; border: 2px dashed rgba(255,255,255,.5); }
-        .bet-btn span { position: relative; z-index: 2; font: 900 19px var(--font-d); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
-        .bet-btn:hover { transform: translateY(-3px); }
-        .bet-btn:active { transform: translateY(3px) scale(.94); box-shadow: 0 2px 0 rgba(0,0,0,.5); }
-        .bet-btn.selected { transform: translateY(-9px) scale(1.12); z-index: 2; box-shadow: 0 14px 0 rgba(0,0,0,.35), 0 0 0 3px #fff, 0 0 34px color-mix(in srgb, var(--c) 90%, transparent); }
-        .bet-btn:disabled { opacity: .3; cursor: not-allowed; transform: none; }
-        .bet-btn.selected:disabled { opacity: 1; }
-        .bet-slot { min-height: 76px; display: flex; align-items: center; justify-content: center; width: 100%; }
         .status-success { width: 100%; padding: 14px 18px; border-radius: 18px; background: rgba(43,255,154,.1); border: 1px solid rgba(43,255,154,.35); color: var(--green); font-weight: 800; font-size: 17px; line-height: 1.35; }
         .status-success small { display: block; margin-top: 2px; color: var(--mute); font-size: 12px; font-weight: 600; }
         .bet-waiting { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
@@ -231,7 +163,6 @@
         .turn[data-state=bust] { color: var(--red); }
         @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,46,147,.9); } 100% { box-shadow: 0 0 0 10px rgba(255,46,147,0); } }
         .stake { display: inline-flex; align-items: center; gap: 7px; flex: none; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--mute); }
-        .token { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 900 14px var(--font-d); color: #fff; background: radial-gradient(circle at 50% 35%, #ff7cc0 0 30%, var(--pink) 31%); box-shadow: 0 3px 0 rgba(0,0,0,.5), 0 0 16px rgba(255,46,147,.5); border: 2px dashed rgba(255,255,255,.65); }
         .score { margin: 2px 0 0; font: 900 clamp(56px, 17vw, 74px)/1 var(--font-d); transition: color .2s, text-shadow .2s; }
         .score[data-state=hot] { color: var(--amber); text-shadow: 0 0 26px rgba(255,176,32,.5); }
         .score[data-state=twentyone] { color: var(--green); text-shadow: 0 0 34px rgba(43,255,154,.7); animation: bump .6s cubic-bezier(.2,1.8,.4,1); }
@@ -275,7 +206,6 @@
         #toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 2000; background: #1c1830; border: 1px solid var(--line); padding: 12px 20px; border-radius: 14px; font-weight: 800; font-size: 14px; transition: .2s; }
         #toast.show { opacity: 1; transform: translate(-50%, 0); }
  
-        @media (max-height: 640px) { .hero-cards { height: 120px; } .hero-cards .card { --cw: 80px; } .logo-21 { font-size: 110px; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
         /* ============================================================
@@ -572,7 +502,6 @@
             #btn-players { padding: 0 4px }
             #topbar { gap: 2px; padding-inline: 5px }
             .room-pill b { font-size: 11px }
-            .bet-grid { gap: 6px }
             .roster { gap: 6px }
             .set-row .seg { width: 100% }
             .set-row button { flex: 1 }
@@ -599,29 +528,7 @@
             .controls { gap: 6px }
             .big-num { font-size: 90px }
         }
-        /* V1.2 · Welcome Party */
-        [hidden] { display: none !important }
-        #screen-home { padding-top: max(18px,env(safe-area-inset-top)) }
-        #screen-home .wrap { max-width: 390px; margin: auto }
-        #screen-home .logo { animation: deal-in .65s .12s both }
-        #screen-home .hero-cards { animation: deal-in .6s both }
-        @keyframes deal-in { from { opacity: 0; transform: translateY(28px) rotate(-5deg) scale(.8) } }
-        .party-chip { position: absolute; top: 42%; left: 7%; display: grid; place-items: center;
-            width: 42px; aspect-ratio: 1; background: repeating-conic-gradient(#fff 0 12deg, var(--chip) 12deg 36deg);
-            border-radius: 50%; box-shadow: 0 4px var(--chip),0 8px 26px -4px var(--chip);
-            --chip: #a435e3; animation: drift 3.8s ease-in-out infinite alternate }
-        .party-chip::after { content: '21'; border: 2px solid white; background: var(--chip);
-            width: 70%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font: 900 13px var(--font-d) }
-        .party-chip.right { left: auto; right: 6%; top: 18%; --chip: #e82774; animation-delay: -2s; scale: .8 }
-        @keyframes drift { from { transform: translateY(8px) rotate(-22deg) } to { transform: translateY(-12px) rotate(18deg) } }
-        .tagline { color: #e4ceff; letter-spacing: .25em; font-size: 10px; margin: 12px 0 20px }
-        #screen-home .btn:not(.btn-link) { display: flex; justify-content: space-between; align-items: center;
-            padding: 14px 19px; min-height: 56px; font-size: 17px; letter-spacing: 0; text-transform: none; border-radius: 18px }
-        #screen-home .btn:not(.btn-link)::before { content: '↗'; order: 2; font-size: 22px }
-        #nav-resume { color: var(--green); border: 1px solid #2bff9a66; background: #10251e; text-align: left }
-        #nav-resume small { display: block; font-size: 12px; color: #ceffeb; margin-top: 5px; overflow-wrap: anywhere }
-        #screen-home .btn-link, .lead, .rule p + p { color: #cdc7e2 }
-        #screen-home .hint { margin-top: 0 }
+        [hidden] { display:none !important }
         .field::placeholder { color: #aea8c3 }
         .quick { text-align: left; padding-left: 22px; color: #e3dff1; line-height: 1.45; font-size: 15px }
         .quick li { margin: 10px 0 }
@@ -632,52 +539,13 @@
         .picks button[aria-pressed=true] { border-color: white; background-color: #ffffff20 }
         .picks .colour { background: radial-gradient(circle, hsl(var(--h) 88% 56%) 14px, transparent 15px); font-weight: bold; font-size: 17px }
         .av.custom { font-size: calc(var(--s) * .59); border: 2px solid hsl(var(--h) 100% 72%); background: hsl(var(--h) 68% 28%) }
-        #screen-mobile-lobby .panel { padding: 18px 12px 10px }
-        #display-room-code { margin: 10px 0; gap: 7px }
-        #display-room-code span { width: 52px; height: 58px; font-size: 30px; border-radius: 15px }
-        .invite, .roster-actions { display: flex; gap: 8px }
-        .invite button, #btn-manage { flex: 1; min-height: 46px; margin: 4px 0 12px; padding: 8px; font-size: 14px; letter-spacing: 0; text-transform: none; border-radius: 14px }
-        #btn-qr { color: #22153a; background: #f1e8ff }
+        .roster-actions { display:flex; gap:8px }
         #qr-image { display: block; width: min(100%,310px); height: auto; margin: 18px auto; border-radius: 12px; image-rendering: pixelated }
         #qr-code { letter-spacing: .24em; font: 900 30px var(--font-d) }
-        .squad { padding: 8px 12px }
-        .squad-head { align-items: center; margin: 0; color: #c9c5e0; letter-spacing: .1em; min-height: 36px }
-        #btn-manage { flex: none; margin: 0; color: var(--cyan); background: transparent; padding: 0 4px; border: none; font-weight: 700 }
-        .who { gap: 8px; padding: 8px 0; font-size: 15px; animation: none }
         .who.arrival { animation: whoIn .44s both }
-        .who .crown { display: inline-block; animation: coronation 2s infinite alternate ease-in-out }
-        @keyframes coronation { to { transform: translateY(-3px) rotate(12deg); filter: drop-shadow(0 0 6px #ffae00) } }
-        .who small { font-size: 12px; color: #d3cae2 }
-        .who small.ready { color: var(--green) }
         .roster { flex-wrap: wrap }
         .roster .roster-actions { flex: 0 0 100%; justify-content: flex-end }
         .remove-btn { color: #ffb1c3; background: #391625; border-color: #80415a }
-        #msg-wait-host { margin: 6px 0; animation: none; color: #dfd7f0; line-height: 1.35 }
-        #btn-ready[aria-pressed=true] { background: #19382e; color: var(--green); box-shadow: none }
-        .lobby-actions .btn { letter-spacing: .06em; padding-inline: 8px }
-        #lobby-settings { margin-top: 12px; padding: 4px 10px 8px }
-        #lobby-settings summary { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; min-height: 44px; font-weight: 700; font-size: 14px; cursor: pointer }
-        #lobby-settings summary::-webkit-details-marker { display:none }
-        #settings-summary { color: #d2b2ff }
-        #settings-summary::after { content: ' ▾' }
-        [open] #settings-summary::after { content: ' ▴' }
-        #btn-rules { color: #c5bcdc; margin: 0; letter-spacing: .1em; min-height: 44px }
-        #launch { z-index: 1250; background: radial-gradient(ellipse at center,#371146f5,#080414fa) }
-        #launch-digit { font: 900 clamp(96px,40vw,180px)/1.2 var(--font-d); text-shadow: 0 0 40px var(--pink); margin: 12px 0 }
-        #launch-digit b { display: block; animation: deal-in .32s both }
-        #launch .btn { max-width: 285px }
-        @media (max-height: 780px) {
-            .hero-cards { height: 116px; margin-top: -15px; transform: scale(.75); transform-origin: top center }
-            .logo-21 { font-size: min(34vw,125px) }
-            .tagline { margin-bottom: 12px }
-            .marquee { display: none }
-            #screen-create, #screen-join { padding-top: max(12px,env(safe-area-inset-top)) }
-        }
-        @media (max-height: 650px) {
-            .hero-cards { height: 84px; transform: scale(.55) }
-            .logo-21 { font-size: 82px }
-            #screen-home .btn { margin: 4px 0 }
-        }
         /* Casino Royale · table et mises */
         :root {
             --brass: #f0d195;
@@ -686,14 +554,7 @@
             --fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='135' height='135'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23t)' opacity='.32' d='M0 0h135v135H0z'/%3E%3C/svg%3E");
             --lattice: repeating-linear-gradient(45deg,transparent 0 5px,#dfbd7e60 5.2px 6px),repeating-linear-gradient(-45deg,transparent 0 5px,#dfbd7e60 5.2px 6px),linear-gradient(130deg,#232046,#441739 55%,#241631);
         }
-        body.royale .bg { background:radial-gradient(ellipse at top,#182337,#080d14 49%,#06090e) }
-        body.royale .bg .orb, body.royale .bg .beams { display:none }
-        body.royale #topbar button { color:#f7e8ce; background-color:#101820; border-color:#ffffff20 }
-        body.royale #topbar #btn-players { color:var(--brass) }
-        body.royale #topbar #btn-quit.armed { background:var(--red) }
         #topbar { max-width:480px; margin:auto }
-        .home-options { display:flex; flex-wrap:wrap; justify-content:center; gap:0 6px }
-        .home-options .v-link { padding:0 7px; font-size:13px }
         .option { width:100%; min-height:72px; display:flex; text-align:left; align-items:center; justify-content:space-between; gap:12px;
             padding:12px 4px; background:transparent; color:white; border:0; border-top:1px solid var(--line); cursor:pointer; font-size:16px; font-weight:700 }
         .option small { display:block; margin-top:4px; font-size:13px; color:#c7c2d7; font-weight:500; line-height:1.35 }
@@ -717,30 +578,51 @@
         #screen-betting .lead, #screen-betting .limit-note, #screen-betting .mini, #bet-accepted-msg small { color:#c5ded5 }
         #screen-betting .limit-note { font-size:12px; margin:9px auto; max-width:32ch }
         #screen-betting #bet-max-note { color:#fff1b1 }
-        .bet-preview { position:relative; margin:15px auto 22px; display:grid; place-items:center; width:clamp(74px,12dvh,108px); aspect-ratio:1; border-radius:50%; border:1px dashed #e2c47a9c; background:#001b172b; box-shadow:0 0 0 5px #03121025 }
-        .bet-preview b { display:grid; place-items:center; width:100%; height:100%; color:#f8eaca; font-size:32px; background:none }
-        .bet-preview b.bump { animation:chip-land .32s ease-out }
-        @keyframes chip-land { 0% { opacity:0; transform:scale(.6) } 80% { transform:scale(1.05) } }
-        #screen-betting .bet-grid { gap:16px clamp(6px,2.4vw,12px); margin:0 0 10px; grid-template-columns:repeat(5,minmax(0,1fr)) }
-        #bet-grid .bet-btn, .mini-chip, #bet-preview-num.loaded {
-            --c:#bc3549;
-            background:radial-gradient(circle at 50% 32%,#ffffff26,transparent 58%),radial-gradient(circle closest-side,var(--c) 0 72%,transparent 73% 91%,var(--c) 93%),
-                repeating-conic-gradient(#fff5d8 0 13deg,var(--c) 14deg 36deg);
-            box-shadow:inset 0 2px 2px #ffffff5e,0 2px 0 #0009,0 4px 0 var(--c),0 6px 1px #14141beb,0 11px 9px -4px #0008;
-            color:white; border-radius:50%; text-shadow:0 1px 3px #0009
+        /* Une pièce carrée, avec une seule origine pour le dessin, le chiffre et le mouvement. */
+        .bet-preview {
+            --diameter:96px; --diameter:clamp(74px,12svh,108px);
+            width:var(--diameter); height:var(--diameter); margin:14px auto 26px;
+            position:relative; z-index:4; pointer-events:none
         }
-        #bet-grid .bet-btn::before { inset:17%; background:none; mask:none; -webkit-mask:none; border:1px solid #ffeecd99 }
-        #bet-grid .bet-btn::after { inset:24%; border:1px dotted #ffedc675 }
-        #bet-grid .bet-btn.selected { outline:2px solid #ffe2a6; outline-offset:3px; transform:translateY(-4px) }
-        #bet-grid .bet-btn span { font-size:clamp(14px,4.2vw,20px) }
-        #bet-preview-num.loaded { box-shadow:inset 0 0 0 2px #fff2,0 3px #000a,0 6px var(--c),0 7px #000a,0 10px var(--c),0 17px 18px #00120ca6 }
-        #bet-preview-num.loaded::after { position:absolute; inset:18%; border:1px solid #fff9; border-radius:50%; content:'' }
-        .mini-chip { position:relative; flex:none; display:inline-grid; place-items:center; font:800 12px var(--font-b); width:31px; height:31px; letter-spacing:0 }
+        .bet-preview::before {
+            content:""; position:absolute; inset:0; border-radius:50%;
+            background:#001b172b; border:1px dashed #e2c47a9c; box-shadow:0 0 0 5px #03121025
+        }
+        .chip {
+            --c:#34435b; position:relative; padding:0; border:0; border-radius:50%;
+            display:grid; place-items:center; color:#fff; font-family:var(--font-b); font-weight:800;
+            font-variant-numeric:tabular-nums; line-height:1; letter-spacing:0;
+            text-shadow:0 1px 3px #001324ad; background-color:var(--c);
+            box-shadow:0 1px #0008,0 4px var(--c),0 5px #0009,0 9px 10px -2px #00110ece
+        }
+        .chip .disc { position:absolute; inset:0; width:100%; height:100%; color:var(--c); pointer-events:none }
+        .chip > span { position:relative; text-align:center; pointer-events:none }
+        #bet-chip {
+            position:absolute; inset:0; width:100%; height:100%; transform-origin:center;
+            font-size:calc(var(--diameter)*.34); isolation:isolate
+        }
+        #bet-chip.loaded { box-shadow:0 2px #0009,0 5px var(--c),0 6px #000b,0 9px var(--c),0 10px #000a,0 14px 14px #00120ca6 }
+        #bet-chip:not(.loaded) { background:none; box-shadow:none; color:#ffedc8 }
+        #bet-chip:not(.loaded) .disc { display:none }
+        .bet-grid {
+            display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:17px clamp(6px,2.4vw,12px);
+            width:100%; margin:0 0 10px; align-items:center; justify-items:center
+        }
+        .bet-btn {
+            appearance:none; -webkit-appearance:none; width:100%; aspect-ratio:1; min-width:0;
+            cursor:pointer; font-size:clamp(15px,4.6vw,21px); transition:transform .16s ease,opacity .18s
+        }
+        .bet-btn:active { transform:translateY(2px) }
+        .bet-btn.selected { outline:2px solid #ffe2a6; outline-offset:3px; transform:translateY(-3px) }
+        .bet-btn:disabled { opacity:.32; cursor:default; -webkit-text-fill-color:currentColor }
+        .bet-btn.selected:disabled { opacity:1 }
+        .stake .mini-chip { display:inline-grid; width:26px; height:26px; flex:none; font-size:11px; box-shadow:0 1px #0009,0 2px var(--c) }
+        .stake .mini-chip .disc { width:100%; height:100% }
+        .bet-slot { min-height:70px; display:flex; align-items:center; justify-content:center; width:100% }
         #btn-confirm-bet, #btn-next-round { color:#241706; background:linear-gradient(110deg,#e8ba70,#ffeab8 50%,#eac37e); box-shadow:0 5px 0 #8e6531,0 8px 20px #0004; padding-inline:10px }
         #bet-accepted-msg { background:#042d26; color:#8bf4c9 }
         #screen-betting .mini { background:#031b18a8; border-color:#a6d7cd33; max-width:100%; overflow-wrap:anywhere }
         #screen-betting .mini.ok { color:white; border-color:#88ffd2aa }
-        #screen-betting .bet-slot { min-height:70px }
         #bet-prompt { color:#d5f4e8; font-size:14px; font-weight:600 }
         #screen-mobile-game { padding-inline:10px; padding-bottom:max(12px,env(safe-area-inset-bottom)) }
         .game-wrap { gap:7px; min-height:min-content }
@@ -785,7 +667,6 @@
         .turn[data-state=me] { color:#ffe5a7 }
         .turn[data-state=me]::before { background:#ffdf8d; animation:none }
         .stake { color:#bcd3c9; margin-top:5px; letter-spacing:.08em; font-size:10px }
-        .stake .mini-chip { width:24px; height:24px; font-size:11px; box-shadow:0 2px #0008,0 3px var(--c) }
         .score-stack { text-align:center; flex:none; color:var(--brass); border-left:1px solid #d6dab533; padding-left:12px }
         .score-stack small { font-size:9px }
         .score { font-size:clamp(26px,8vw,38px); color:#fff9e8 }
@@ -898,14 +779,13 @@
             .turn { font-size:11px }
             #felt-label { font-size:13px }
             .act { font-size:13px }
-            #bet-grid .bet-btn { min-height:44px }
             #screen-betting .bet-grid { gap:13px 5px }
         }
         body.lite *, body.lite *::before, body.lite *::after {
             animation:none !important; transition:none !important; backdrop-filter:none !important;
             -webkit-backdrop-filter:none !important; filter:none !important; will-change:auto !important;
         }
-        body.lite .bg > *, body.lite #confetti, body.lite #ev-ambient, body.lite #event-stage, body.lite .marquee { display:none !important }
+        body.lite .bg > *, body.lite #confetti, body.lite #ev-ambient, body.lite #event-stage { display:none !important }
         body.lite .cloth, body.lite #screen-betting .panel { background:#084236; box-shadow:none }
         body.lite .me-head, body.lite .rail, body.lite .seat { box-shadow:none }
         body.lite .tbar { display:none }
@@ -913,11 +793,232 @@
         body.lite .card-side.reverse { display:none }
         body.lite .hand, body.lite .card { perspective:none; transform-style:flat }
 
+        /* Le même tapis accompagne le joueur de l’accueil à la table. */
+        .line-icon { display:inline-block; flex:none; width:21px; height:21px; vertical-align:middle; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+        .line-icon.arrow { width:18px; height:18px }
+        .casino-frame {
+            flex:none; position:relative; isolation:isolate; width:100%; overflow:visible;
+            border:1px solid #deb675; border-radius:32px;
+            background:var(--fibres),var(--baize); background-blend-mode:soft-light,normal;
+            box-shadow:inset 0 0 0 3px #553623,inset 0 0 0 5px #be985f,inset 0 0 0 6px #291b14,
+                       inset 0 0 52px 7px #011b19b5,0 4px 0 #36231a,0 14px 36px #0007;
+            color:#fff6e3; backdrop-filter:none; -webkit-backdrop-filter:none
+        }
+        .casino-frame::before { content:""; position:absolute; inset:12px; border:1px solid #f1d18950; border-radius:21px; pointer-events:none; z-index:-1 }
+        body.lite .casino-frame { background:#084236; box-shadow:inset 0 0 0 3px #563c2b,inset 0 0 0 4px #ddbd77 }
+        #screen-home, #screen-create, #screen-join {
+            padding:max(11px,env(safe-area-inset-top)) 10px max(15px,env(safe-area-inset-bottom))
+        }
+        #screen-home .wrap {
+            min-height:100%; margin:auto; padding:clamp(22px,4svh,42px) clamp(24px,7vw,36px) 15px;
+            display:flex; flex-direction:column; justify-content:space-between; gap:14px
+        }
+        .brand { margin-block:auto; flex:none; padding:0 0 6px }
+        .royal-crest, .royal-name { display:block; margin-inline:auto; width:100%; overflow:visible }
+        .royal-crest { height:clamp(126px,23svh,214px) }
+        .fan-left, .fan-right { animation:deal-fan .66s cubic-bezier(.15,.83,.3,1) both; transform-origin:180px 165px }
+        .fan-left { --angle:14deg }
+        .fan-right { --angle:-13deg; animation-delay:65ms }
+        @keyframes deal-fan { from { opacity:0; transform:translateY(14px) rotate(var(--angle)) } }
+        .logo { margin:2px 0 0; line-height:1 }
+        .royal-name { height:clamp(98px,17svh,150px); filter:drop-shadow(0 3px 4px #001c1bad) }
+        .tagline {
+            display:flex; align-items:center; justify-content:center; gap:12px; text-transform:uppercase;
+            font:700 clamp(10px,2.9vw,13px)/1.4 var(--font-b); color:#f5dcaa; letter-spacing:.25em; padding-left:.25em; margin:9px 0 0
+        }
+        .tagline::before, .tagline::after { content:""; width:5px; height:5px; background:#ffdf92; transform:rotate(45deg) }
+        .welcome-actions { width:100%; margin:auto 0 0; display:grid; gap:12px }
+        .casino-frame .btn, .sheet .btn { min-height:50px; border-radius:16px; font-size:16px; padding:15px 12px; text-transform:none; letter-spacing:.01em }
+        .casino-frame .btn-main, .sheet .btn-main, .settings .seg button.on {
+            background:linear-gradient(112deg,#e1b06b,#ffedc0 52%,#efc37f);
+            color:#271d12; box-shadow:0 4px 0 #8e6531,0 8px 13px #0018116b,inset 0 1px #fffad4
+        }
+        .casino-frame .btn-main:disabled::after { content:none }
+        .casino-frame .btn-ghost, .sheet .btn-ghost { background:#031b1acf; color:#ffeaca; border:1px solid #d5b37b9e; box-shadow:inset 0 0 18px #01171377 }
+        .casino-frame .btn-link { font-size:14px; min-height:44px; padding:10px 4px; background:none; color:#e7f2e7; font-weight:600 }
+        #screen-home .btn {
+            display:flex; gap:13px; align-items:center; text-align:left; width:100%; margin:0;
+            min-height:56px; padding:12px 18px; font-size:clamp(15px,4.35vw,18px); letter-spacing:0
+        }
+        #screen-home .btn span { flex:1; min-width:0; line-height:1.2 }
+        #screen-home .btn-link { justify-content:center; gap:8px; min-height:44px; padding:8px; font-size:14px; margin-top:-6px }
+        #screen-home .btn-link svg { width:18px; height:18px; color:var(--brass) }
+        #nav-resume { color:#baffea; border:1px solid #93edca8f; background:#062625 }
+        #nav-resume small { display:block; font-size:12px; color:#ceffeb; margin-top:4px; overflow-wrap:anywhere }
+        #screen-home footer { flex:none; border-top:1px solid #dfbf833f; padding:12px 0 0 }
+        #screen-home .hint { margin:0; font-size:12px; font-weight:500; line-height:1.5; color:#c0d8cc; text-wrap:balance }
+        .home-options { display:flex; align-items:center; justify-content:center; gap:clamp(6px,3vw,16px); margin-top:3px }
+        .home-options::before { content:""; order:1; width:1px; height:14px; background:#efcf9970 }
+        .home-options .v-link { padding:0; color:#f2d6a5; font-size:clamp(12px,3.35vw,14px); font-weight:600 }
+        #home-ambience { order:2; display:flex; gap:5px; align-items:center }
+        #home-ambience .line-icon { width:16px; height:16px }
+        @media (max-height:740px) {
+            #screen-home .wrap { padding-block:21px 13px; gap:7px }
+            .royal-crest { height:21svh }
+            .royal-name { height:15svh }
+            #screen-home .btn:not(.btn-link) { min-height:49px; padding:10px 14px }
+            #screen-home footer { padding-top:7px }
+            .home-options { margin-top:0 }
+        }
+        @media (max-height:610px) {
+            .royal-crest { height:96px }
+            .royal-name { height:78px }
+            .tagline { margin-top:5px }
+            .welcome-actions { gap:9px }
+            #screen-home .hint { font-size:11px }
+        }
+        /* Création, invitation et salon */
+        .screen .wrap { flex:none }
+        .panel.casino-frame { padding:27px clamp(21px,5.9vw,30px) 15px }
+        .casino-frame h2, .sheet .v-title {
+            font:bold clamp(26px,7vw,33px)/1.1 Georgia,serif; letter-spacing:-.02em;
+            text-transform:none; color:#fff1cf; text-wrap:balance
+        }
+        .casino-frame .lead { color:#cfe4d9; margin-bottom:16px }
+        .casino-frame .eyebrow, .sheet .eyebrow { color:#edd49f; letter-spacing:.19em; font-weight:700 }
+        .casino-frame .field {
+            color:#fff4db; background:#031e1cd9; border:1px solid #8eaf9d82; padding:15px 10px;
+            border-radius:14px; caret-color:#ffdc93
+        }
+        .casino-frame .field:focus { border-color:#ffe0a6; box-shadow:0 0 0 3px #ffcf832b; transform:none }
+        .casino-frame .field::placeholder { color:#acc4bc; font:600 13px var(--font-b); letter-spacing:.08em }
+        .picks button { background-color:#061e214d; cursor:pointer }
+        .picks button[aria-pressed=true] { border-color:#f4cd83; background-color:#013333d4; box-shadow:0 2px 6px #0019145e }
+        .picks .colour[aria-pressed=true] { color:#fff; text-shadow:0 1px 3px #151324 }
+        #error-msg { color:#ffb5ab }
+        #error-msg:empty { display:none }
+        #screen-mobile-lobby { padding-inline:10px; padding-bottom:max(15px,env(safe-area-inset-bottom)) }
+        #screen-mobile-lobby .casino-frame { padding:25px clamp(19px,5.6vw,28px) 14px }
+        #display-room-code {
+            display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(7px,2.4vw,14px);
+            width:min(100%,274px); margin:16px auto 22px
+        }
+        #display-room-code span {
+            position:relative; display:grid; place-items:center; aspect-ratio:.77;
+            color:#142137; font:bold clamp(28px,8.5vw,39px)/1 Georgia,serif;
+            background:linear-gradient(145deg,#fff,#fff9ec 77%,#ecdcb8); border-radius:8px;
+            box-shadow:0 2px #cbb48e,0 6px 11px #001c16a6;
+            animation:tilePop .4s ease-out backwards; animation-delay:calc(var(--i) * 65ms)
+        }
+        #display-room-code span:nth-child(even) { color:#b52941 }
+        #display-room-code span::before, #display-room-code span::after {
+            content:attr(data-pip); position:absolute; font:normal 13px/1 Georgia,serif; font-variant-emoji:text
+        }
+        #display-room-code span::before { top:5px; left:5px }
+        #display-room-code span::after { bottom:5px; right:5px; transform:rotate(180deg) }
+        #display-room-code span:nth-child(1) { transform:translateY(4px) rotate(-6deg) }
+        #display-room-code span:nth-child(2) { transform:rotate(-2deg) }
+        #display-room-code span:nth-child(3) { transform:rotate(2deg) }
+        #display-room-code span:nth-child(4) { transform:translateY(4px) rotate(6deg) }
+        .invite { display:flex; gap:9px; margin-bottom:14px }
+        .invite .btn {
+            display:flex; gap:8px; align-items:center; justify-content:center; flex:1; padding:8px 4px;
+            min-height:46px; margin:0; border-radius:14px; font-size:15px; font-weight:700
+        }
+        #btn-qr { background:linear-gradient(115deg,#ffecc8,#ecbe79); color:#291d12; box-shadow:0 3px 0 #805530,0 6px 9px #00181244 }
+        .squad, #lobby-settings { background:#041f20d6; border:1px solid #e4c4864d; border-radius:19px; text-align:left }
+        .squad { padding:0 12px 4px; width:100% }
+        .squad-head { display:flex; justify-content:space-between; align-items:center; gap:5px; min-height:44px }
+        #lobby-count { display:flex; align-items:center; gap:7px; color:#f1d7a5; font-size:14px; font-weight:700 }
+        .squad-head > span { display:flex; gap:7px; align-items:center; color:var(--brass) }
+        .squad-head .line-icon { width:18px }
+        #btn-manage { color:#cbeadd; font:600 14px var(--font-b); min-height:44px; min-width:48px; background:none; padding:0; border:0; cursor:pointer }
+        .who { display:flex; align-items:center; gap:10px; padding:9px 0; font-size:14px; border-top:1px solid #d5dac51c }
+        .who .av { box-shadow:0 0 0 2px #dce5d026 }
+        .who b { font-weight:700; color:#fff5da; line-height:1.28 }
+        .who .signal { height:7px; width:7px; vertical-align:2px; margin-right:6px }
+        .who .crown { color:var(--brass); vertical-align:middle; white-space:nowrap }
+        .who .crown svg { width:17px; height:17px; vertical-align:-2px; fill:#c9954066 }
+        .who small { color:#d5d9cd; font-size:12px; font-weight:600; flex:none }
+        .who small.ready { color:#8df6cd; background:#0f453b; padding:4px 8px; border-radius:10px }
+        .lobby-actions { margin-top:14px }
+        .lobby-actions .btn { margin:0; padding:14px 5px }
+        #btn-start-game:disabled { background:#08322e; color:#c8dcd1; border:1px dashed #bbd4c566; opacity:1; box-shadow:none }
+        #btn-ready[aria-pressed=true] { color:#97ffdb; background:#0a302d; border:1px solid #82c9a7; box-shadow:none }
+        #msg-wait-host { margin:11px 0 0; color:#d2eadf; font-size:13px; font-weight:500; line-height:1.4; overflow-wrap:anywhere }
+        #lobby-settings { margin-top:14px; padding:2px 11px; border-radius:15px }
+        #lobby-settings summary { display:flex; align-items:center; justify-content:space-between; gap:5px; min-height:44px; font-weight:600; font-size:14px; cursor:pointer }
+        #lobby-settings summary::-webkit-details-marker { display:none }
+        #lobby-settings summary .line-icon { width:17px; margin-right:5px; color:var(--brass) }
+        #settings-summary { color:#f3d9a8; font-size:13px }
+        #settings-summary::after { content:' ▾' }
+        [open] #settings-summary::after { content:' ▴' }
+        .set-row > span, .seg button, .set-hint { color:#d1e5db }
+        .settings .seg button.on { box-shadow:0 2px 0 #805530 }
+        .set-hint { margin-bottom:10px }
+        #btn-rules { margin:3px 0 0; font-size:13px }
+        #btn-rules .line-icon { width:16px; height:16px; margin-right:6px; color:var(--brass) }
+        #launch { z-index:1250; background:radial-gradient(ellipse at center,#0d503ff5,#041415fc) }
+        #launch .eyebrow { color:#ffe5b6 }
+        #launch-digit { font:900 clamp(96px,40vw,180px)/1.2 var(--font-d); color:#ffdd99; text-shadow:0 4px #a67039,0 10px 24px #041717; margin:12px 0 }
+        #launch-digit b { display:block; animation:deal-in .32s both }
+        @keyframes deal-in { from { opacity:0; transform:translateY(24px) rotate(-5deg) scale(.8) } }
+        #launch .btn { max-width:285px }
+        @media (max-width:355px) {
+            #lobby-settings summary .line-icon { display:none }
+            .who { gap:6px; font-size:13px }
+            .invite .btn { gap:5px; font-size:14px }
+            .squad { padding-inline:9px }
+        }
+        @media (max-height:700px) {
+            #display-room-code { max-width:225px; margin:10px auto 18px }
+            #screen-mobile-lobby .casino-frame { padding-block:21px 12px }
+            .invite, .lobby-actions, #lobby-settings { margin-block:9px }
+            .who { padding-block:6px }
+            #btn-rules { margin-top:-6px }
+            .casino-frame .profile { margin-block:8px }
+        }
+        /* Barre d’outils et fenêtres du salon. */
+        #topbar { background:linear-gradient(#080e17 38%,#080e17ee 83%,transparent) }
+        #topbar:not(:has(.room-pill.on)) { background:none }
+        #topbar button { color:#f7e8ce; background-color:#101a24; border-color:#eed59f40 }
+        #topbar .line-icon { width:20px; height:20px; vertical-align:middle }
+        #topbar #btn-players, #topbar .room-pill b { color:var(--brass) }
+        #btn-players .line-icon { margin-right:4px; width:19px; vertical-align:-5px }
+        #btn-players[data-host=true] .players, #btn-players:not([data-host=true]) .crown,
+        #btn-sound:not([data-mode="music"]) .music, #btn-sound:not([data-mode="sound"]) .sound,
+        #btn-sound:not([data-mode="silent"]) .silent, #btn-quit.armed .exit, #btn-quit:not(.armed) span { display:none }
+        #topbar #btn-quit.armed { background:#a53245; color:#fff }
+        #topbar .room-pill span { color:#d5ddda }
+        .fullscreen-modal.sheet { background:#010e12cf }
+        .sheet .sheet-box {
+            background:radial-gradient(ellipse at 50% 0%,#104a40,#082b28 50%,#061d20);
+            border-color:#d6b87d96; box-shadow:inset 0 0 0 4px #041e1daa,inset 0 0 0 5px #dcc89830,0 30px 60px -16px #000b
+        }
+        .sheet .sheet-x { color:#ffe6b7; background:#072825; border-color:#e4cf983f }
+        .sheet .option, .sheet .btn-link, .sheet .quick, .sheet .release, .sheet .rule p { color:#f3f5e9 }
+        .sheet .option small, .sheet .roster small, .sheet .limit-note, .sheet .lead, .sheet .rule p + p { color:#c6ddd4 }
+        .sheet .option i { background:#465c59 }
+        .sheet .option[aria-checked=true] i { background:#1b996c }
+        .sheet .quick li::marker, .sheet .release b, .sheet .v-link { color:#f5d399 }
+        .sheet .crown-btn { background:#3a3121; color:#ffdf9c; border-color:#937442 }
+        .sheet .m-title.grad { color:#ffdfa8; filter:none; background:none }
+        @media (max-width:360px) {
+            #topbar .room-pill { padding-inline:5px }
+            #btn-players .line-icon { width:16px; margin-right:2px }
+            .sheet .v-title { font-size:23px; margin-inline:15px }
+        }
 </style>
 </head>
 <body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="chip-light" x2=".28" y2="1">
+            <stop stop-color="#fff" stop-opacity=".24"/>
+            <stop offset=".46" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#101525" stop-opacity=".26"/>
+        </linearGradient>
+        <g id="chip-art">
+            <circle cx="50" cy="50" r="49.6" fill="currentColor"/>
+            <circle cx="50" cy="50" r="44.5" stroke="#fff1d2" stroke-width="9.6" stroke-dasharray="9.3 14" stroke-dashoffset="4.65" fill="none"/>
+            <circle cx="50" cy="50" r="49" fill="url(#chip-light)" stroke="#fff7df" stroke-opacity=".46"/>
+            <circle cx="50" cy="50" r="35.5" fill="#020e23" fill-opacity=".12" stroke="#fff2d6" stroke-width="1.7"/>
+            <circle cx="50" cy="50" r="31.5" fill="none" stroke="#fff6e8" stroke-opacity=".8" stroke-width="1.3" stroke-dasharray="2.3 3.2"/>
+        </g>
+    </defs>
+</svg>
 <div class="bg" aria-hidden="true">
-    <i class="orb o1"></i><i class="orb o2"></i><i class="beams"></i><i class="grain"></i><i class="vignette"></i>
+    <i class="grain"></i><i class="vignette"></i>
 </div>
 <div id="ev-ambient" class="ev-ambient" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -925,12 +1026,12 @@
 <div id="sr-live" class="sr" aria-live="polite"></div>
 
 <header id="topbar">
-    <button id="btn-players" class="tb-btn" aria-label="Joueurs et hôte">👥</button>
+    <button id="btn-players" class="tb-btn" aria-label="Joueurs et hôte"><svg class="line-icon crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5zM6 20h12"/></svg><svg class="line-icon players" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 7m1 3a5 5 0 0 1 5 5"/></svg><span id="player-total"></span></button>
     <button id="room-pill" class="room-pill" title="Copier le lien d'invitation"><span>TABLE</span><b id="topbar-code"></b></button>
     <div class="tb-right">
-        <button id="btn-sound" class="tb-ico" aria-label="Ambiance, effets sonores et musique" aria-haspopup="dialog">🔊</button>
-        <button id="btn-ardoise" class="tb-ico" aria-label="Ouvrir l'ardoise">🧾</button>
-        <button id="btn-quit" class="tb-ico" aria-label="Quitter la table">🚪</button>
+        <button id="btn-sound" class="tb-ico" aria-label="Ambiance, effets sonores et musique" aria-haspopup="dialog" data-mode="sound"><svg class="line-icon sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><svg class="line-icon music" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Zm12-2a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Z"/></svg><svg class="line-icon silent" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></svg></button>
+        <button id="btn-ardoise" class="tb-ico" aria-label="Ouvrir l'ardoise"><svg class="line-icon list" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h6"/></svg></button>
+        <button id="btn-quit" class="tb-ico" aria-label="Quitter la table"><svg class="line-icon exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6m-2-8h12m-5-5 5 5-5 5"/></svg><span>Quitter ?</span></button>
     </div>
 </header>
 
@@ -938,44 +1039,144 @@
 
     <!-- ACCUEIL -->
     <section id="screen-home" class="screen active">
-        <div class="wrap">
-            <div class="hero-cards" aria-hidden="true">
-                <i class="party-chip"></i><i class="party-chip right"></i>
-                <div class="card hc1" style="--cw:104px"><span class="idx tl">A<em>♠</em></span><span class="pip">♠</span><span class="idx br">A<em>♠</em></span></div>
-                <div class="card red face hc2" style="--cw:104px"><span class="idx tl">K<em>♥</em></span><span class="pip" data-suit="♥">K</span><span class="idx br">K<em>♥</em></span></div>
+        <div class="wrap casino-frame">
+            <div class="brand">
+                <svg class="royal-crest" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="porcelain" x1="0" y1="0" x2=".3" y2="1">
+                            <stop stop-color="#fffef9"/><stop offset=".6" stop-color="#fef4dc"/><stop offset="1" stop-color="#e4cfa4"/>
+                        </linearGradient>
+                        <linearGradient id="ink-gold" x2="0" y2="1">
+                            <stop stop-color="#fff3bc"/><stop offset=".45" stop-color="#f4cb82"/>
+                            <stop offset=".51" stop-color="#d89a43"/><stop offset="1" stop-color="#fff2b7"/>
+                        </linearGradient>
+                        <radialGradient id="table-shadow">
+                            <stop stop-color="#000c10" stop-opacity=".85"/><stop offset="1" stop-color="#001a19" stop-opacity="0"/>
+                        </radialGradient>
+                        <path id="spade" d="M0 -31C-5 -21 -28 -10 -28 6C-28 23 -10 26 -3 13Q-5 25 -14 30H14Q5 25 3 13C10 26 28 23 28 6C28 -10 5 -21 0 -31Z"/>
+                        <path id="heart" d="M0 -17C-13 -40 -39 -16 -22 5L0 29 22 5C39 -16 13 -40 0 -17Z"/>
+                        <path id="glint" fill="#ffdfa1" d="M0 -11Q1 -1 8 0Q1 1 0 11Q-1 1 -8 0Q-1 -1 0 -11"/>
+                        <g id="ivory">
+                            <rect y="6" width="100" height="142" rx="9" fill="#011617" opacity=".53"/>
+                            <rect y="2.8" width="100" height="142" rx="9" fill="#ab9368"/>
+                            <rect width="100" height="142" rx="9" fill="url(#porcelain)" stroke="#fffae9"/>
+                            <rect x="4" y="4" width="92" height="134" rx="6" fill="none" stroke="#ba9854" stroke-width=".7"/>
+                        </g>
+                        <g id="ace-index" fill="#101e2b">
+                            <path d="M7 25h2l6-16h2.5L24 25h1v1H16v-1h2l-1.6-4.4H12L10.5 25h2v1H7zm5.4-5.8h3.5L14.2 14z" fill-rule="evenodd"/>
+                            <use href="#spade" transform="translate(16 35) scale(.205)"/>
+                        </g>
+                        <g id="king-index" fill="#af2438">
+                            <path d="M7 9h9v1h-2v7l7-7h-2V9h7v1h-2l-6 6 7 9h1v1H16v-1h2.5L14 18v7h2v1H7v-1h2V10H7Z"/>
+                            <use href="#heart" transform="translate(16 35) scale(.205)"/>
+                        </g>
+                        <g id="king-half" stroke="#142638" stroke-width="1.25" stroke-linejoin="round">
+                            <path d="M22 71V51L40 42H58L78 51V71Z" fill="#b02535"/>
+                            <path d="M25 51L55 71H69L33 47z" fill="#e1ae50"/>
+                            <path d="M22 53L46 71H22Z" fill="#16293a"/>
+                            <path d="M24 64l4-3 4 3-4 3zM31 51l4 4 4-1-3-3z" fill="#ffe2a1" stroke="none"/>
+                            <path d="M45 27C35 29 34 39 36 42Q28 44 31 50L46 48Z" fill="#e7ac4c"/>
+                            <path d="M42 25L59 27 58 34 62 39 58 40V48L49 52 41 45Z" fill="#f3ce91"/>
+                            <path d="M50 33q4-3 7 0l-2 2h-2zM47 44q6-5 11-2l-2 2zM45 39q6 10 14 7l-4 9-5 3-7-8z" fill="#112639"/>
+                            <path d="M40 43q-9-9 4-11M40 37q-3 9-7 10M49 49l2 5 3-5" fill="none" stroke="#a57638"/>
+                            <path d="M36 29L31 12 41 19 48 9 55 18 65 12 60 29z" fill="#efb74f"/>
+                            <path d="M35 23H61V29H35Z" fill="#bf2e3b"/>
+                            <path d="M48 13l3 5-3 4-3-4zM39 26h4m10 0h4" fill="#a32438" stroke-width="1.6"/>
+                            <path d="M62 64L70 20 74 13 76 21 68 66Z" fill="#f8f0d7"/>
+                            <path d="M60 56L75 59 74 63 59 60z" fill="#ffc555"/>
+                            <path d="M58 70l3-9 8 2-1 8" fill="#f2bc76"/>
+                        </g>
+                        <g id="flourish" fill="none" stroke="#e0b662">
+                            <path d="M20 96Q43 48 99 32M34 99Q55 56 94 48" stroke-width=".8"/>
+                            <path d="M26 106Q42 74 65 61" stroke-dasharray="1 4"/>
+                            <path d="M29 115l-20-6 20 2M42 129l-24 2 22-6M52 139l-14 6 12-10" fill="#edc16e" stroke="none"/>
+                        </g>
+                    </defs>
+                    <g opacity=".8"><use href="#flourish"/><use href="#flourish" transform="translate(360) scale(-1 1)"/></g>
+                    <use href="#glint" transform="translate(45 46) scale(.75)"/>
+                    <use href="#glint" transform="translate(290 38)"/>
+                    <use href="#glint" transform="translate(320 56) scale(.45)"/>
+                    <ellipse cx="180" cy="169" rx="156" ry="29" fill="url(#table-shadow)"/>
+                    <g class="fan-left">
+                        <g transform="translate(85 23) rotate(-15 50 71)">
+                            <use href="#ivory"/>
+                            <use href="#ace-index"/><use href="#ace-index" transform="rotate(180 50 71)"/>
+                            <use href="#spade" transform="translate(45 73) scale(1.05)" fill="#112435"/>
+                            <use href="#spade" transform="translate(45 73) scale(.82)" stroke="#e7bd77" fill="none" stroke-width="1.3"/>
+                            <path d="M45 51L51 73 45 81 39 73Z" fill="url(#ink-gold)"/>
+                            <path d="M33 112h10l5 4 5-4h10M33 34h10l5-4 5 4h10" fill="none" stroke="#bd934e"/>
+                        </g>
+                    </g>
+                    <g class="fan-right">
+                        <g transform="translate(168 18) rotate(13 50 71)">
+                            <rect x="-5" y="2" width="102" height="144" rx="10" fill="#100f16" opacity=".22"/>
+                            <use href="#ivory"/>
+                            <use href="#king-index"/><use href="#king-index" transform="rotate(180 50 71)"/>
+                            <path d="M22 44V134H71M78 98V8H29" fill="none" stroke="#cda558"/>
+                            <use href="#king-half"/><use href="#king-half" transform="rotate(180 50 71)"/>
+                            <use href="#heart" transform="translate(50 71) scale(.29)" fill="#fff5da" stroke="#b4283e" stroke-width="5"/>
+                        </g>
+                    </g>
+                    <g transform="translate(53 123) rotate(-15 30 30) scale(.6)">
+                        <circle cx="50" cy="61" r="50" fill="#071116" opacity=".6"/>
+                        <circle cx="50" cy="56" r="50" fill="#662032"/>
+                        <use href="#chip-art" color="#bd3047"/>
+                        <use href="#heart" fill="#ffefd3" transform="translate(50 50) scale(.62)"/>
+                    </g>
+                    <g transform="translate(245 119) rotate(14 34 34) scale(.65)">
+                        <circle cx="50" cy="61" r="50" fill="#011316" opacity=".6"/>
+                        <circle cx="50" cy="56" r="50" fill="#111928"/>
+                        <use href="#chip-art" color="#21344c"/>
+                        <use href="#spade" transform="translate(50 49) scale(.6)" fill="#f1ca7e"/>
+                    </g>
+                    <use href="#glint" transform="translate(110 139) scale(1.15)"/>
+                    <use href="#glint" transform="translate(266 74) scale(.62)"/>
+                </svg>
+                <h1 class="logo" aria-label="Blackout 21">
+                    <svg class="royal-name" viewBox="0 0 340 141" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <defs>
+                            <path id="twenty-one" d="M106 82C106 63 119 54 137 54C156 54 166 62 166 76C166 92 144 103 123 119H148Q160 119 164 106H168L162 135H104V129C121 113 143 96 143 75Q143 59 133 59Q122 59 120 67A10 10 0 1 1 106 82ZM176 75V70L209 54H214V117C214 128 216 130 229 131V135H176V131C189 130 192 127 192 117V72Z"/>
+                            <g id="wing" fill="url(#ink-gold)">
+                                <path d="M8 92L68 90 76 92 68 94ZM40 101L73 98 77 102ZM40 83L77 82 73 86ZM71 92L85 85 99 92 85 99Z"/>
+                                <path d="M80 92L85 89 90 92 85 95Z" fill="#104638"/>
+                            </g>
+                        </defs>
+                        <text x="170" y="41" font-family="Georgia,'Times New Roman',serif" text-anchor="middle" fill="#fff5da" font-size="46" font-weight="bold" letter-spacing="2.7" textLength="317" lengthAdjust="spacingAndGlyphs">BLACKOUT</text>
+                        <use href="#twenty-one" y="3" fill="#85532b" stroke="#5d3d22"/>
+                        <use href="#twenty-one" fill="url(#ink-gold)" stroke="#ffedad" stroke-width="1.1"/>
+                        <use href="#wing"/><use href="#wing" transform="translate(333) scale(-1 1)"/>
+                    </svg>
+                </h1>
+                <div class="tagline">Blackjack entre amis</div>
             </div>
-            <h1 class="logo" aria-label="Blackout 21">
-                <span class="logo-word">BLACK<i>OUT</i></span>
-                <span class="logo-21" aria-hidden="true"><i class="l c">21</i><i class="l p">21</i><i class="l main">21</i></span>
-            </h1>
-            <div class="tagline">BLACKJACK ✦ ENTRE AMIS</div>
-            <button id="nav-resume" class="btn" hidden><span>Reprendre ma partie<small id="resume-info"></small></span></button>
-            <button id="nav-show-create" class="btn btn-main">Créer une table</button>
-            <button id="nav-show-join" class="btn btn-ghost">Rejoindre une table</button>
-            <button id="nav-show-rules" class="btn btn-link">Comment jouer ?</button>
-            <p class="hint">Avec ou sans alcool, tu peux toujours passer. Les pénalités sont limitées à 3 par personne et par manche.</p>
-            <div class="home-options">
-                <button id="version" class="v-link">V1.3 · Nouveautés ↗</button>
-                <button id="home-ambience" class="v-link" aria-haspopup="dialog">♫ Ambiance</button>
+            <div class="welcome-actions">
+                <button id="nav-resume" class="btn" hidden><svg class="line-icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span>Reprendre ma partie<small id="resume-info"></small></span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                <button id="nav-show-create" class="btn btn-main"><svg class="line-icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Créer une table</span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                <button id="nav-show-join" class="btn btn-ghost"><svg class="line-icon join" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg><span>Rejoindre une table</span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                <button id="nav-show-rules" class="btn btn-link"><svg class="line-icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Comment jouer ?</button>
             </div>
-            <div class="marquee" aria-hidden="true"><div class="marquee-track">
-                <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
-                <span>BLACKJACK ✦ GORGÉES ✦ AFTER PARTY ✦ BLACKOUT 21 ✦ DOUBLE OU RIEN ✦ À TOI ✦ </span>
-            </div></div>
+            <footer>
+                <p class="hint">Avec ou sans alcool, tu peux toujours passer. <br>3 gorgées maximum par personne et par manche.</p>
+                <div class="home-options">
+                    <button id="version" class="v-link">V1.3.1 · Nouveautés</button>
+                    <button id="home-ambience" class="v-link" aria-haspopup="dialog"><svg class="line-icon music" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Zm12-2a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Z"/></svg> Ambiance</button>
+                </div>
+            </footer>
         </div>
     </section>
 
     <!-- CRÉER UNE TABLE -->
     <section id="screen-create" class="screen">
-        <div class="wrap"><div class="panel">
-            <h2>Lance <span class="grad">l'after</span></h2>
+        <div class="wrap"><div class="panel casino-frame">
+            <div class="royal-caption">Blackout 21</div>
+            <h2>Créer une table</h2>
             <p class="lead">Tu seras l’hôte de la table.</p>
             <div class="profile" id="profile-create">
                 <div class="eyebrow">Ton avatar</div>
                 <div class="picks icons" role="group" aria-label="Avatar"></div>
                 <div class="picks colours" role="group" aria-label="Couleur"></div>
             </div>
-            <input type="text" id="input-pseudo-create" aria-label="Ton pseudo" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
+            <input type="text" id="input-pseudo-create" aria-label="Ton pseudo" class="field" placeholder="Ton pseudo (12 caractères max.)" maxlength="12" autocomplete="off">
             <button id="action-create-room" class="btn btn-main">Créer la table</button>
             <button class="btn btn-link nav-back">Retour</button>
         </div></div>
@@ -983,15 +1184,16 @@
 
     <!-- REJOINDRE -->
     <section id="screen-join" class="screen">
-        <div class="wrap"><div class="panel">
-            <h2>Rejoindre</h2>
+        <div class="wrap"><div class="panel casino-frame">
+            <div class="royal-caption">Blackout 21</div>
+            <h2>Rejoindre une table</h2>
             <p class="lead">Entre ton pseudo et le code à 4 lettres.</p>
             <div class="profile" id="profile-join">
                 <div class="eyebrow">Ton avatar</div>
                 <div class="picks icons" role="group" aria-label="Avatar"></div>
                 <div class="picks colours" role="group" aria-label="Couleur"></div>
             </div>
-            <input type="text" id="input-pseudo-join" aria-label="Ton pseudo" class="field" placeholder="TON BLASE (MAX 12)" maxlength="12" autocomplete="off">
+            <input type="text" id="input-pseudo-join" aria-label="Ton pseudo" class="field" placeholder="Ton pseudo (12 caractères max.)" maxlength="12" autocomplete="off">
             <input type="text" id="input-room" aria-label="Code de la table" class="field code" placeholder="CODE · 4 LETTRES" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
             <button id="action-join-room" class="btn btn-main">Rejoindre la table</button>
             <div id="error-msg" role="alert"></div>
@@ -1001,15 +1203,15 @@
 
     <!-- LOBBY D'ATTENTE -->
     <section id="screen-mobile-lobby" class="screen">
-        <div class="wrap"><div class="panel">
-            <div class="eyebrow">Code de la table</div>
-            <div id="display-room-code"></div>
+        <div class="wrap"><div class="panel casino-frame">
+            <div class="royal-caption">Code de la table</div>
+            <div id="display-room-code" role="img"></div>
             <div class="invite">
-                <button id="btn-qr" class="btn">▦ &nbsp; QR code</button>
-                <button id="btn-share" class="btn btn-ghost">Partager ↗</button>
+                <button id="btn-qr" class="btn"><svg class="line-icon qr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 0v4h3m4-7h-.1M21 21h-.1M6.5 6.5v0m11 0v0m-11 11v0"/></svg> QR code</button>
+                <button id="btn-share" class="btn btn-ghost"><svg class="line-icon share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M7 10H4v10q0 2 2 2h12q2 0 2-2V10h-3"/></svg> Partager</button>
             </div>
             <div class="squad">
-                <div class="squad-head"><span id="lobby-count" aria-live="polite"></span><button id="btn-manage">Gérer</button></div>
+                <div class="squad-head"><span><svg class="line-icon players" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 7m1 3a5 5 0 0 1 5 5"/></svg><span id="lobby-count" aria-live="polite"></span></span><button id="btn-manage">Gérer</button></div>
                 <div id="lobby-players"></div>
             </div>
             <div class="lobby-actions">
@@ -1018,7 +1220,7 @@
                 <p id="msg-wait-host" role="status"></p>
             </div>
             <details class="settings" id="lobby-settings">
-                <summary>Réglages <span id="settings-summary"></span></summary>
+                <summary><span><svg class="line-icon cog" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h6m4 0h8M10 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm8 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-5 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Réglages</span> <span id="settings-summary"></span></summary>
                 <div class="set-row"><span>Intensité</span>
                     <div class="seg" id="seg-intensity" role="group" aria-label="Intensité de la soirée">
                         <button data-v="chill">Chill</button><button data-v="soiree">Soirée</button><button data-v="chaos">Chaos</button>
@@ -1031,7 +1233,7 @@
                 </div>
                 <p class="set-hint" id="set-hint"></p>
             </details>
-            <button id="btn-rules" class="btn btn-link">Règles et événements</button>
+            <button id="btn-rules" class="btn btn-link"><svg class="line-icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Règles et événements</button>
         </div></div>
     </section>
 
@@ -1042,7 +1244,7 @@
             <div class="royal-caption" id="bet-round"></div>
             <h2>Place ta mise</h2>
             <p class="lead" style="margin-bottom:0;">En gorgées <span id="bet-max-note"></span></p>
-            <div class="bet-preview"><b id="bet-preview-num" aria-live="polite">–</b></div>
+            <div class="bet-preview"><div id="bet-chip" class="chip"><svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><use href="#chip-art"/></svg><span id="bet-preview-num" aria-live="polite" aria-atomic="true">–</span></div></div>
             <div class="bet-grid" id="bet-grid"></div>
             <div class="bet-slot">
                 <span id="bet-prompt">Touche un jeton pour choisir ta mise</span>
@@ -1056,8 +1258,8 @@
 
     <!-- SPECTATEUR (arrivée en cours de manche) -->
     <section id="screen-spectate" class="screen">
-        <div class="wrap"><div class="panel">
-            <h2>Tu es <span class="grad">dans la place</span></h2>
+        <div class="wrap"><div class="panel casino-frame">
+            <h2>À la prochaine manche</h2>
             <p class="lead">Une manche est en cours. Tu joues dès la prochaine.</p>
             <div id="spec-status" class="spec-status">…</div>
             <div id="spec-bet-waiting" class="bet-waiting"></div>
@@ -1109,7 +1311,7 @@
                             <div id="my-portrait"></div>
                             <div class="turn-copy">
                                 <span id="turn-indicator" class="turn" data-state="wait">…</span>
-                                <span class="stake">Mise <span id="my-token" class="mini-chip"><span id="mobile-my-bet">0</span></span></span>
+                                <span class="stake">Mise <span id="my-token" class="chip mini-chip"><svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><use href="#chip-art"/></svg><span id="mobile-my-bet">0</span></span></span>
                             </div>
                             <div class="score-stack"><small>Ta main</small><div id="mobile-my-score" class="score" data-state=""></div></div>
                         </div>
@@ -1163,6 +1365,7 @@
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div class="release"><b>V1.3.1 · Casino Royale</b>L’accueil et le salon reprennent les couleurs de la table. Le code s’affiche sur quatre cartes et le jeton de ta mise reste centré quand tu changes de montant.</div>
         <div class="release"><b>V1.3 · Casino Royale</b>Les cartes sortent du sabot, un halo indique qui joue et la banque retourne sa carte en 3D. Ouvre Ambiance pour choisir les sons, la musique et le mode allégé.</div>
         <div class="release"><b>V1.2 · Welcome Party</b>Choisis ton avatar et ta couleur. Invite tes amis par QR code, indique quand tu es prêt et lancez la partie ensemble après le décompte. Retrouve ta table depuis l’accueil.</div>
         <div class="release"><b>V1.1 · Stability</b>Ouvre 👥 pour voir les connexions ou passer la couronne. Si l’hôte s’absente, la table prend le relais après 15 secondes d’absence détectée. Le chrono est partagé et les doubles appuis sont filtrés. Chaque manche est plafonnée à 3 gorgées par personne, tous effets compris.</div>
@@ -1559,7 +1762,9 @@
     };
 
     function setRoomCode(code) {
-        $('display-room-code').innerHTML = [...code].map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join('');
+        const codeCards=$('display-room-code');
+        codeCards.setAttribute('aria-label','Code de la table '+[...code].join(' '));
+        codeCards.innerHTML=[...code].map((c,i)=>`<span style="--i:${i}" data-pip="${suits[i]}︎">${esc(c)}</span>`).join('');
         $('topbar-code').textContent = code;
         $('room-pill').classList.toggle('on', !!code);
     }
@@ -1656,7 +1861,6 @@
         document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
         const s = $(screenId); s.classList.add('active'); s.scrollTop = 0;
         $('error-msg').innerText = "";
-        document.body.classList.toggle('royale',['screen-mobile-game','screen-betting','screen-spectate'].includes(screenId));
         const inRoom = IN_ROOM.includes(screenId);
         ['btn-quit', 'btn-sound', 'btn-ardoise', 'btn-players'].forEach(id => $(id).style.display = inRoom ? 'block' : 'none');
     };
@@ -2106,7 +2310,9 @@
             return {label:'Terminer les distributions'};
     }
     function updateHostBar(d) {
-        $('btn-players').textContent = (isHost ? '👑 ' : '👥 ') + d.players.length;
+        $('btn-players').dataset.host=String(isHost);
+        $('player-total').textContent=d.players.length;
+        $('btn-players').setAttribute('aria-label',`Joueurs et hôte · ${d.players.length} à table`);
         $('btn-drink-next').style.display = isHost ? 'block' : 'none';
         const info = isHost && hostBarInfo(d), b = $('btn-host-force');
         b.style.display = info ? 'block' : 'none';
@@ -2170,29 +2376,33 @@
     // ============================================================
     const CHIP_COLORS=['#405471','#10629b','#c43950','#6c4897','#147469','#295594','#b33758','#6f3984','#945023','#1c252f'];
     const chipColour=n=>CHIP_COLORS[Math.min(n,CHIP_COLORS.length)-1] || CHIP_COLORS[0];
+    const faceMarkup='<svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><use href="#chip-art"/></svg>';
+    let chipFlight;
     function displayChip(amount,target) {
-        const num=$('bet-preview-num');
-        num.textContent=amount || '–';
-        num.classList.toggle('loaded',!!amount);
-        num.style.setProperty('--c',chipColour(amount));
+        const chip=$('bet-chip');
+        chipFlight?.cancel();
+        chipFlight=null;
+        $('bet-preview-num').textContent=amount || '–';
+        chip.classList.toggle('loaded',!!amount);
+        chip.style.setProperty('--c',chipColour(amount));
         $('bet-prompt').hidden=!!amount;
         chips().forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===amount)));
-        if (!target || reduced || !num.animate) return;
-        for (const effect of num.getAnimations()) effect.cancel();
-        const a=target.getBoundingClientRect(), b=num.getBoundingClientRect();
-        const x=a.x+a.width/2-b.x-b.width/2, y=a.y+a.height/2-b.y-b.height/2;
-        num.animate([
-            { transform:`translate(${x}px,${y}px) scale(${a.width/b.width}) rotate(-45deg)` },
-            { transform:`translate(${x*.25}px,${y*.2-12}px) scale(.93) rotate(9deg)` },
-            { transform:'translate(0,0) scale(1) rotate(0)' }
-        ],{duration:330,easing:'cubic-bezier(.27,.58,.34,1)'});
+        if (!amount || !target || reduced || !chip.animate) return;
+        const a=target.getBoundingClientRect(), b=chip.getBoundingClientRect();
+        if (!a.width || !b.width) return;
+        const x=a.left+a.width/2-b.left-b.width/2, y=a.top+a.height/2-b.top-b.height/2;
+        chipFlight=chip.animate([
+            {transform:`translate(${x}px,${y}px) scale(${a.width/b.width}) rotate(-32deg)`},
+            {transform:`translate(${x*.25}px,${y*.2-12}px) scale(.93) rotate(7deg)`},
+            {transform:'translate(0,0) scale(1) rotate(0)'}
+        ],{duration:320,easing:'cubic-bezier(.27,.58,.34,1)'});
     }
     const betGrid = $('bet-grid');
     for (let i = 1; i <= 10; i++) {
         const btn = document.createElement('button');
-        btn.className = 'bet-btn'; btn.style.setProperty('--c', CHIP_COLORS[i - 1]);
+        btn.className = 'chip bet-btn'; btn.style.setProperty('--c', CHIP_COLORS[i - 1]);
         btn.setAttribute('aria-label', sips(i));
-        btn.innerHTML = `<span>${i}</span>`;
+        btn.innerHTML = faceMarkup+`<span>${i}</span>`;
         btn.addEventListener('click', (e) => selectBet(i, e.currentTarget));
         betGrid.appendChild(btn);
     }
@@ -2912,7 +3122,7 @@
             const label = !online ? states[presence(data,p)] : ok ? '✓ Prêt' : 'En attente';
             return `<div class="who${previousSeats.has(joined(p)) || !online ? '' : ' arrival'}">${avatar(p,36)}
                 <b>${signal(data,p)}${esc(p)}${p===myPseudo?' · toi':''}
-                ${p===data.host?'<em class="crown" aria-label="Hôte">👑</em>':''}</b>
+                ${p===data.host?'<em class="crown" role="img" aria-label="Hôte"><svg class="line-icon crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5zM6 20h12"/></svg></em>':''}</b>
                 <small class="${ok?'ready':''}">${label}</small></div>`;
         }).join('');
         previousSeats = new Set(data.players.filter(p => presence(data,p)==='on').map(joined));
@@ -2928,7 +3138,7 @@
         toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
         const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
         $('msg-wait-host').textContent = isHost && outdated ?
-            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.' : isHost ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.1.' : isHost ?
             (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
             (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
         const set = getSettings(data), s1 = $('seg-intensity'), s2 = $('seg-maxbet');
@@ -3035,8 +3245,8 @@
     $('btn-quit').addEventListener('click', async () => {
         const b = $('btn-quit');
         if (!quitArmed) {
-            quitArmed = true; b.classList.add('armed'); b.textContent = 'Quitter ?';
-            clearTimeout(quitT); quitT = setTimeout(() => { quitArmed = false; b.classList.remove('armed'); b.textContent = '🚪'; }, 3000);
+            quitArmed = true; b.classList.add('armed'); b.setAttribute('aria-label','Confirmer la sortie de la table');
+            clearTimeout(quitT); quitT = setTimeout(() => { quitArmed = false; b.classList.remove('armed'); b.setAttribute('aria-label','Quitter la table'); }, 3000);
             return;
         }
         clearTimeout(quitT);
@@ -3135,7 +3345,7 @@
         $('lite').setAttribute('aria-checked',String(reduced));
         $('lite').disabled=motion.matches;
         $('lite-hint').textContent=motion.matches ? 'Activé par le réglage « Réduire les animations » du téléphone' : 'Moins d’animations, de textures et d’effets';
-        $('btn-sound').textContent=musicOn?'♫':sfx.muted?'🔇':'🔊';
+        $('btn-sound').dataset.mode=musicOn?'music':sfx.muted?'silent':'sound';
         music.sync();
     }
     function prefer(k,v) {
@@ -3157,7 +3367,7 @@
     $('lite').onclick=()=>{
         lite=!lite;
         prefer(LITE_KEY,lite);
-        if (reduced) { parts=[]; $('event-stage').onclick?.(); }
+        if (reduced) { chipFlight?.cancel(); parts=[]; $('event-stage').onclick?.(); }
         if (localRoomData?.status==='playing') updateGameUI(localRoomData);
     };
     motion.addEventListener?.('change',refreshAmbience);
