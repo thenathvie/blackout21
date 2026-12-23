@@ -249,35 +249,81 @@ b.back();await wait(0);assert.equal(room.host,'NATH');assert(room.links.LOU)
 await c.run('stand()');await wait(0);assert.equal(room.status,'distributing')
 await advance(4300)
 await Promise.all([b.run("giveSipTo('NATH',2)"),c.run("giveSipTo('NATH',2)")]);await wait(0)
-assert.equal(room.receivedSips.NATH,3);assert.equal(Object.values(room.given).reduce((a,b)=>a+b),1)
-await a.run('hostForce()');await wait(0)
-assert.equal(room.status,'finished');assert.equal(room.totals.NATH.drank,3)
-assert.equal(room.totals.LEO.given+room.totals.LOU.given,1)
+assert.equal(room.receivedSips.NATH,6)
+assert.equal(Object.values(room.given).reduce((a,b)=>a+b),4)
+assert.equal(room.status,'finished')
+assert.equal(room.totals.NATH.drank,6)
+assert.equal(a.nodes['drink-big'].textContent,6)
+assert.equal(room.totals.LEO.given+room.totals.LOU.given,4)
 await a.run('startGame()');assert.equal(room.roundNo,2)
 await b.run('leaveRoom()');await c.run('leaveRoom()');await wait(0);assert.equal(room.status,'waiting')
 assert.equal(room.players.length,1)
 assert.equal(a.run("judge({bets:{NATH:2},playerHands:{NATH:[{value:'A'},{value:'K'}]},activeEvent:'bank_bust'},'NATH',[{value:'10'},{value:'10'},{value:'5'}]).give"),6)
-for(const [i,ev] of ['happy_hour','bank_bust','miroir','sans_pitie','tournee','roulette','duel'].entries()){
+// Nombre à distribuer par NATH, puis valeurs reçues par NATH, MIA et KIM.
+// NATH a un blackjack, MIA est à égalité et KIM a doublé sa mise.
+const scenarios={
+ happy_hour:[30,0,0,40],
+ bank_bust:[15,0,0,20],
+ miroir:[15,10,0,20],
+ sans_pitie:[15,0,10,20],
+ tournee:[15,1,1,21],
+ roulette:[0,0,0,35],
+ duel:[6,0,0,20]
+}
+const rendered=[]
+a.nodes['distrib-buttons-container'].appendChild=row=>rendered.push(row.innerHTML)
+for(const [i,ev] of Object.keys(scenarios).entries()){
  const rn=i+10
  const r={status:'playing',roundNo:rn,players:['NATH','MIA','KIM'],host:'NATH',links:room.links,profiles:room.profiles,
  activeEvent:ev,eventTarget:'KIM',currentTurnIndex:3,deckPos:8,shoe:'A'.repeat(312),
- playerStates:{NATH:'stand',MIA:'stand',KIM:'stand'},playerHands:{NATH:pair('A','K'),MIA:pair('10','9'),KIM:pair('10','7')},
+ playerStates:{NATH:'stand',MIA:'stand',KIM:'stand'},playerHands:{NATH:pair('A','K'),MIA:pair('10','9'),KIM:pair('10','7','A')},
  dealerHand:pair('10','9'),bets:{NATH:10,MIA:10,KIM:10},doubled:{KIM:true}}
+ rendered.length=0
  update('rooms/CODE',()=>r);await wait(0)
  assert.equal(room.status,'distributing')
- assert(Object.values(room.receivedSips).every(n=>n>=0&&n<=3))
- assert(Object.values(room.poolToGive).every(n=>n>=0&&n<=6))
- if(ev==='roulette')assert.equal(room.eventResult.rouletteSum,0)
- if(ev==='sans_pitie')assert.equal(room.receivedSips.MIA,3)
- if(ev==='miroir')assert.equal(room.receivedSips.NATH,2)
+ const [give,nath,mia,kim]=scenarios[ev]
+ assert.deepEqual(clone(room.receivedSips),{NATH:nath,MIA:mia,KIM:kim},ev)
+ assert.deepEqual(clone(room.poolToGive),{NATH:give,MIA:0,KIM:0},ev)
+ if(ev==='roulette'){
+  assert.equal(room.eventResult.rouletteSum,15)
+  assert.equal(room.bonusSips.KIM,15)
+ }
+ if(ev==='miroir')assert.equal(room.eventResult.mirror,10)
  await advance(3200)
- if(room.status==='distributing')await a.run('hostForce()')
+ if(ev==='happy_hour'){
+  assert(rendered.some(row=>row.includes('data-target="KIM"') && row.includes('reçu · 40') && row.includes('+30 TOUT')))
+  await a.run("giveSipTo('NATH',1)")
+  await advance(301)
+  assert.equal(room.poolToGive.NATH,30)
+  await a.run("giveSipTo('KIM',1)")
+  await advance(301)
+  assert.equal(room.receivedSips.KIM,41)
+  assert.equal(room.poolToGive.NATH,29)
+  // Même en cas de requête périmée, le solde de l’expéditeur reste la seule limite.
+  await a.run("giveSipTo('KIM',30)")
+ }else if(ev==='miroir'){
+  await a.run("$('skip-mine').onclick()")
+ }else if(room.status==='distributing')await a.run('hostForce()')
  await wait(0);assert.equal(room.status,'finished')
+ assert.equal(room.totals.NATH.given,ev==='happy_hour'?30:0)
+ assert.equal(room.totals.KIM.drank,ev==='happy_hour'?70:kim)
  assert.equal(room.totals.NATH.rounds,1)
+ const totals=clone(room.totals)
  await a.run('finishRound('+rn+')')
- assert.equal(room.totals.NATH.rounds,1)
+ assert.deepEqual(clone(room.totals),totals)
 }
-console.log('PASS 7 events and round idempotency')
+// Un blackjack de la banque double les pertes et Banqueroute ajoute ensuite son bonus.
+update('rooms/CODE',r=>({...r,status:'playing',roundNo:30,activeEvent:'bank_bust',
+ dealerPlayed:false,dealerHand:pair('A','K'),shoe:'A'.repeat(312),totals:null,given:null}))
+await wait(0)
+assert.deepEqual(clone(room.receivedSips),{NATH:3,MIA:23,KIM:43})
+assert.deepEqual(clone(room.bonusSips),{NATH:3,MIA:3,KIM:3})
+await advance(3200)
+assert.equal(room.status,'finished')
+assert.equal(room.totals.KIM.drank,43)
+assert.equal(a.run("removePlayers(normalize({players:['A','B','C'],host:'A',status:'distributing',poolToGive:{A:9,B:3},receivedSips:{C:12}}),['B']).poolToGive.A"),9)
+assert.equal(a.run("Object.keys(removePlayers(normalize({players:['A','B'],host:'A',status:'distributing',poolToGive:{A:9}}),['B']).poolToGive).length"),0)
+console.log('PASS 7 events, full totals, repeated distributions, skip, departures and round idempotency')
 assert.equal(errors.length,0)
-console.log('PASS 3 clients: create/join/host transfer, simultaneous betting, 312 cards, rapid taps, election (15s), timeout, reconnect, simultaneous giving, cap, skipped totals, round restart, last player, blackjack bonus')
+console.log('PASS 3 clients: create/join/host transfer, simultaneous betting, 312 cards, rapid taps, election (15s), timeout, reconnect, simultaneous giving, cumulative totals, round restart, last player, blackjack bonus')
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -183,7 +183,7 @@
         @keyframes modalIn { from { opacity: 0; } }
         .m-title { margin: 0; font: 900 clamp(38px, 13vw, 62px)/1 var(--font-d); letter-spacing: -.04em; text-transform: uppercase; }
         .m-title.grad { background: var(--grad-hot); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 26px rgba(255,46,147,.55)); }
-        .big-num { font: 900 clamp(110px, 38vw, 180px)/.9 var(--font-d); margin: 6px 0 0; animation: slam .55s cubic-bezier(.2,1.6,.4,1); }
+        .big-num { font: 900 min(clamp(110px, 38vw, 180px), calc(79vw / var(--digits, 1)))/.9 var(--font-d); margin: 6px 0 0; animation: slam .55s cubic-bezier(.2,1.6,.4,1); }
         .big-num:empty { display: none; }
         @keyframes slam { 0% { transform: scale(3.2); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); } }
         .m-sub { margin: 10px 0 22px; font-size: 13px; font-weight: 800; letter-spacing: .26em; color: #cfcbe6; text-transform: uppercase; white-space: pre-line; }
@@ -526,7 +526,7 @@
             .score { font-size: 43px }
             .act { padding: 14px 4px; font-size: 13px }
             .controls { gap: 6px }
-            .big-num { font-size: 90px }
+            .big-num { font-size: min(90px, calc(79vw / var(--digits, 1))) }
         }
         [hidden] { display:none !important }
         .field::placeholder { color: #aea8c3 }
@@ -1156,9 +1156,9 @@
                 <button id="nav-show-rules" class="btn btn-link"><svg class="line-icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Comment jouer ?</button>
             </div>
             <footer>
-                <p class="hint">Avec ou sans alcool, tu peux toujours passer. <br>3 gorgées maximum par personne et par manche.</p>
+                <p class="hint">Avec ou sans alcool, tu peux toujours passer.</p>
                 <div class="home-options">
-                    <button id="version" class="v-link">V1.3.1 · Nouveautés</button>
+                    <button id="version" class="v-link">V1.3.2 · Nouveautés</button>
                     <button id="home-ambience" class="v-link" aria-haspopup="dialog"><svg class="line-icon music" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Zm12-2a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Z"/></svg> Ambiance</button>
                 </div>
             </footer>
@@ -1251,7 +1251,7 @@
                 <button id="btn-confirm-bet" class="btn btn-main" style="display:none;margin:0;">Valider la mise</button>
                 <div id="bet-accepted-msg" class="status-success" style="display:none;">✓ Mise validée<small>En attente des autres joueurs…</small></div>
             </div>
-            <p class="limit-note">Tu peux toujours refuser de boire. Tu reçois au maximum 3 gorgées par manche, tous effets compris.</p>
+            <p class="limit-note">Les gorgées comptent dans le jeu. Tu peux toujours passer.</p>
             <div id="bet-waiting" class="bet-waiting"></div>
         </div></div>
     </section>
@@ -1365,10 +1365,11 @@
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div class="release"><b>V1.3.2 · Casino Royale</b>L’ardoise compte toutes les gorgées reçues pendant la manche. La mise maximale choisie par l’hôte reste en vigueur.</div>
         <div class="release"><b>V1.3.1 · Casino Royale</b>L’accueil et le salon reprennent les couleurs de la table. Le code s’affiche sur quatre cartes et le jeton de ta mise reste centré quand tu changes de montant.</div>
         <div class="release"><b>V1.3 · Casino Royale</b>Les cartes sortent du sabot, un halo indique qui joue et la banque retourne sa carte en 3D. Ouvre Ambiance pour choisir les sons, la musique et le mode allégé.</div>
         <div class="release"><b>V1.2 · Welcome Party</b>Choisis ton avatar et ta couleur. Invite tes amis par QR code, indique quand tu es prêt et lancez la partie ensemble après le décompte. Retrouve ta table depuis l’accueil.</div>
-        <div class="release"><b>V1.1 · Stability</b>Ouvre 👥 pour voir les connexions ou passer la couronne. Si l’hôte s’absente, la table prend le relais après 15 secondes d’absence détectée. Le chrono est partagé et les doubles appuis sont filtrés. Chaque manche est plafonnée à 3 gorgées par personne, tous effets compris.</div>
+        <div class="release"><b>V1.1 · Stability</b>Ouvre 👥 pour voir les connexions ou passer la couronne. Si l’hôte s’absente, la table prend le relais après 15 secondes d’absence détectée. Le chrono est partagé et les doubles appuis sont filtrés.</div>
         <div class="release"><b>V1.0 · First Night</b>Tables privées par code, blackjack en direct, sept événements et ardoise de la soirée.</div>
     </div>
 </div>
@@ -1389,7 +1390,7 @@
     <p id="distrib-modal-text" class="m-sub"></p>
     <div id="distrib-verdict" class="verdict"></div>
     <div id="distrib-buttons-container"></div>
-    <p class="limit-note">3 maximum par personne, tous effets compris.</p>
+    <p class="limit-note">Tu peux répartir tes gains ou passer ta distribution.</p>
     <button id="skip-mine" class="v-link">Passer ma distribution</button>
     <button id="manage-distrib" class="crown-btn">👥 Voir la table</button>
 </div>
@@ -1434,7 +1435,7 @@
             <li><b>La banque tire jusqu’à 17.</b> Si tu gagnes, tu distribues ta mise. Si tu perds, tu la reçois. En cas d’égalité, personne ne reçoit rien.</li>
             <li><b>Blackjack !</b> Un 21 en deux cartes bat les autres 21 et rapporte ta mise × 1,5, arrondie au-dessus. Un blackjack de la banque double la perte des mains encore en jeu, sauf égalité entre blackjacks.</li>
         </ol>
-        <p class="limit-note">Avec ou sans alcool, tu peux passer. Chacun reçoit au maximum <b>3 gorgées</b> par manche, tous effets compris.</p>
+        <p class="limit-note">Les pertes, les événements et les distributions s’additionnent sur l’ardoise. Chacun peut passer ou jouer sans alcool.</p>
         <h3>Les 7 événements</h3>
         <p class="limit-note">Un événement peut modifier la règle au début de la manche.</p>
         <div id="rules-list"></div>
@@ -1520,7 +1521,7 @@
     let prevStatus = null;
     const SESSION_KEY = 'blackout21-session';
     const MUTE_KEY = 'blackout21-mute';
-    const CAP = 3, GRACE = 15000;
+    const GRACE = 15000;
     const TURN_MS = 25000;                       // durée d'un tour avant "Rester" automatique
     const $ = id => document.getElementById(id);
     const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1876,44 +1877,44 @@
         roulette: {
             emoji: '🔫', name: 'Roulette russe', color: '#ff3b5c',
             short: d => `${d.eventTarget || 'Un joueur'} encaisse les gorgées des gagnants`,
-            rule: 'Un joueur est tiré au sort. Tout ce que les gagnants devraient distribuer, c\'est lui qui le boit. Les perdants boivent normalement.',
-            example: 'Si deux joueurs gagnent 3 et 4 gorgées, la cible reçoit 3 au maximum.'
+            rule: 'Un joueur tiré au sort reçoit tous les gains à distribuer. Les pertes comptent aussi.',
+            example: 'Si deux joueurs gagnent 3 et 4 gorgées, la cible reçoit 7 en plus de sa perte éventuelle.'
         },
         happy_hour: {
             emoji: '🍻', name: 'Happy hour', color: '#ffb020',
             short: () => 'Toutes les mises comptent double',
             rule: 'Toutes les mises sont multipliées par 2 : on gagne double, on perd double.',
-            example: 'Avec une mise de 3, tu distribues jusqu’à 6 si tu gagnes et tu reçois au maximum 3 si tu perds.'
+            example: 'Une mise de 3 compte pour 6 avant les éventuels bonus de blackjack.'
         },
         duel: {
             emoji: '⚔️', name: 'Le duel', color: '#2ee6ff',
             short: () => 'Seul le meilleur score distribue',
-            rule: 'Personne ne distribue ses gains normaux. Seul le meilleur score (sans avoir cramé) distribue : son score moins 15 gorgées, minimum 1. Les perdants boivent normalement.',
+            rule: 'Personne ne distribue ses gains normaux. Seul le meilleur score (sans avoir cramé) distribue : son score moins 15 gorgées, minimum 1. Les perdants reçoivent leur mise.',
             example: 'Un 20 distribue 5 gorgées. En cas d\'égalité de score, chacun distribue.'
         },
         bank_bust: {
             emoji: '💸', name: 'Banqueroute', color: '#2bff9a',
             short: () => 'Banque qui saute : gains ×2 · blackjack banque : +3 pour tous',
-            rule: 'Si la banque saute, les gagnants distribuent le double. Si la banque fait blackjack, tout le monde boit 3 gorgées en plus.',
+            rule: 'Si la banque saute, les gagnants distribuent le double. Si la banque fait blackjack, chaque joueur reçoit 3 gorgées en plus.',
             example: 'Prie pour que la banque tire un 10 sur son 16.'
         },
         tournee: {
             emoji: '🥂', name: 'Tournée générale', color: '#f5d36b',
-            short: () => 'Tout le monde boit 1 gorgée de plus',
-            rule: 'Quoi qu\'il arrive, chaque joueur boit 1 gorgée en plus, gagnant comme perdant.',
-            example: 'Même avec un blackjack, tu trinques.'
+            short: () => 'Tout le monde reçoit 1 gorgée de plus',
+            rule: 'Quoi qu\'il arrive, chaque joueur reçoit 1 gorgée en plus, gagnant comme perdant.',
+            example: 'Même un blackjack ajoute 1 à ton total.'
         },
         sans_pitie: {
             emoji: '💀', name: 'Sans pitié', color: '#ff3b3b',
             short: () => 'Une égalité avec la banque = perdu',
-            rule: 'Contre la banque, une égalité compte comme une défaite : tu bois ta mise. Seul le blackjack contre blackjack reste une égalité.',
-            example: 'Tu fais 18, la banque fait 18 : tu bois ta mise.'
+            rule: 'Contre la banque, une égalité compte comme une défaite : tu reçois ta mise. Seul le blackjack contre blackjack reste une égalité.',
+            example: 'Tu fais 18, la banque fait 18 : tu reçois ta mise.'
         },
         miroir: {
             emoji: '🪞', name: 'Miroir', color: '#b48cff',
-            short: () => 'Ton voisin boit la moitié de tes gorgées',
-            rule: 'Chaque gorgée que tu bois est renvoyée pour moitié (arrondi au-dessus) au joueur suivant dans la liste de la table. Le dernier renvoie au premier. Le plafond de 3 reste valable.',
-            example: 'Une perte de 3 ajoute 2 au voisin, dans la limite de son plafond.'
+            short: () => 'Ton voisin reçoit la moitié de ta perte',
+            rule: 'Le joueur suivant reçoit aussi la moitié de ta perte, arrondie au nombre supérieur. Le dernier renvoie au premier. Les distributions ne sont pas renvoyées.',
+            example: 'Une perte de 5 ajoute 3 au total du joueur suivant.'
         }
     };
     const EVENT_IDS = Object.keys(EVENTS);
@@ -2006,14 +2007,14 @@
             return `<div class="es es-duel"><div class="duel-l"></div><div class="duel-r"></div><div class="duel-line"></div>
             ${sideAvatars(L, 'l')}${sideAvatars(R, 'r')}
             <div class="es-tag">⚔️ Le duel</div><div class="vs">VS</div>
-            <div class="es-sub">Seul le meilleur score distribue. Les autres trinquent.</div></div>`;
+            <div class="es-sub">Seul le meilleur score distribue.</div></div>`;
         },
         bank_bust: () => `<div class="es es-bank"><div class="es-tag">💸 Banqueroute</div>
             <svg class="vault" viewBox="0 0 200 200">${vaultSVG()}</svg>
             <div class="es-sub">Banque qui saute : gains ×2.<br>Blackjack de la banque : +3 pour tous.</div><div class="es-flash" id="es-flash"></div></div>`,
         tournee: () => `<div class="es es-tournee"><div class="es-tag">🥂 Tournée générale</div>
             <div class="clink"><span class="g g1">🍺</span><span class="g g2">🍺</span><span class="spark">✨</span></div>
-            <div class="plus1">+1</div><div class="es-sub">Tout le monde boit une gorgée de plus.</div></div>`,
+            <div class="plus1">+1</div><div class="es-sub">Chaque joueur reçoit une gorgée de plus.</div></div>`,
         sans_pitie: () => `<div class="es es-nomercy"><div class="siren"></div><div class="scan"></div>
             <div class="skull">💀</div><div class="es-tag" style="font-size:clamp(34px,11vw,58px)">Sans pitié</div>
             <div class="nm-title" data-t="Égalité = perdu">Égalité = perdu</div>
@@ -2023,7 +2024,7 @@
             const chain = shown.map((p, i) => `<span style="animation-delay:${.5 + i * .12}s">${avatar(p, 40)}</span>` + (i < shown.length - 1 || ps.length > 1 ? `<span class="lk">½</span>` : '')).join('');
             return `<div class="es es-mirror"><div class="es-tag">🪞 Miroir</div><div class="es-tag refl" aria-hidden="true">🪞 Miroir</div>
             <div class="chain">${chain}${ps.length > 5 ? '<span class="lk">…</span>' : ''}</div>
-            <div class="es-sub">Chaque gorgée que tu bois, ton voisin en boit la moitié.</div></div>`;
+            <div class="es-sub">Ton voisin reçoit la moitié de ta perte.</div></div>`;
         }
     };
 
@@ -2286,9 +2287,11 @@
             patch.activeEvent = null; patch.eventTarget = null;
         }
         if (d.status === 'distributing') {
-            patch.poolToGive = { ...d.poolToGive };
-            for (const p of removed) delete patch.poolToGive[p];
-            trimPools(players, patch.poolToGive, d.receivedSips);
+            // Les gains restants ne peuvent être attribués qu’à un autre joueur de la manche.
+            patch.poolToGive = {};
+            if (players.length > 1) {
+                for (const p of players) patch.poolToGive[p] = d.poolToGive[p] || 0;
+            }
         }
         return patch;
     }
@@ -2593,17 +2596,10 @@
             if (ev === 'tournee') players.forEach(p => { recv[p] += 1; bonus[p] += 1; });
             if (ev === 'miroir' && players.length > 1) {
                 players.forEach((p, i) => {
-                    const nx = players[(i + 1) % players.length], m = Math.ceil(Math.min(CAP,takes[p] || 0) / 2);
+                    const nx = players[(i + 1) % players.length], m = Math.ceil((takes[p] || 0) / 2);
                     if (m > 0) { recv[nx] += m; bonus[nx] += m; res.mirror += m; }
                 });
             }
-            for (const p of players) {
-                recv[p] = Math.min(CAP, recv[p]);
-                bonus[p] = Math.max(0, recv[p] - takes[p]);
-            }
-            if (rouletteOn) res.rouletteSum = bonus[d.eventTarget];
-            if (ev === 'miroir') res.mirror = Object.values(bonus).reduce((a,b) => a+b,0);
-            trimPools(players,pool,recv);
             return {
                 turnStart:null, dealerHand: dHand, deckPos: pos, dealerPlayed: true, dealerPlaying: false,
                 poolToGive: pool, poolInitial: { ...pool }, receivedSips: recv, bonusSips: bonus, eventResult: res, status: "distributing"
@@ -2611,13 +2607,6 @@
         });
     }
 
-    // Les montants devenus impossibles à donner sont annulés, jamais comptés comme donnés.
-    function trimPools(players,pool,recv) {
-        for (const p of players) {
-            const left = players.reduce((n,q) => n + (p === q ? 0 : Math.max(0,CAP-(recv[q]||0))), 0);
-            pool[p] = Math.min(left,pool[p]||0);
-        }
-    }
     function finishRound(rn) {
         return advance('distributing',rn,d => {
             if (Object.values(d.poolToGive).some(v => v>0)) return;
@@ -2696,13 +2685,12 @@
                 if (target === null) pool[myPseudo] = 0;
                 else {
                     if (target === myPseudo || !d.players.includes(target)) return;
-                    const n = Math.min(amount,pool[myPseudo],CAP-(recv[target]||0));
+                    const n = Math.min(amount, pool[myPseudo]);
                     if (!Number.isInteger(n) || n<=0) return;
                     pool[myPseudo] -= n;
                     recv[target] = (recv[target]||0)+n;
                     given[myPseudo] = (given[myPseudo]||0)+n;
                 }
-                trimPools(d.players,pool,recv);
                 return {poolToGive:pool,receivedSips:recv,given};
             });
             if (ok) { sfx.chip(); buzz(15); }
@@ -2833,7 +2821,7 @@
             const cls = ['seat', turn && 'on-turn', stt === 'bust' && 'bust', p === me && 'me', isTarget && 'target', isLeader && 'leader'].filter(Boolean).join(' ');
             const elapsed = turn ? Math.max(0,now() - turnTimer.start) : 0;
             const tbar = turn ? `<div class="tbar on run" style="--dur:${TURN_MS}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
-            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small> · Mise ${bet}${got > 0 ? ` <i>· boit ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
+            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small> · Mise ${bet}${got > 0 ? ` <i>· reçu ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
         }).join('');
         if (turnInfo && turnInfo.fresh) strip.querySelector('.seat.on-turn')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
 
@@ -2917,13 +2905,13 @@
             // Ligne d'explication de l'événement pour moi
             let line = '';
             const nextP = players[(players.indexOf(me) + 1) % players.length];
-            if (evk === 'roulette') line = data.eventTarget === me ? '🎯 Cible de la roulette : tu bois les gains des gagnants' : `🎯 ${data.eventTarget} encaisse les gorgées des gagnants`;
+            if (evk === 'roulette') line = data.eventTarget === me ? '🎯 Cible de la roulette : tu reçois les gains à distribuer' : `🎯 ${data.eventTarget} encaisse les gorgées des gagnants`;
             else if (evk === 'happy_hour') line = '🍻 Happy hour : ta mise compte double';
             else if (evk === 'duel') line = leaders.includes(me) ? `⚔️ Tu mènes le duel avec ${sc}` : leaders.length ? `⚔️ ${leaders.join(' & ')} ${leaders.length > 1 ? 'mènent' : 'mène'} le duel` : '⚔️ Vise le meilleur score : seul lui distribue';
             else if (evk === 'bank_bust') line = '💸 Si la banque saute, les gains sont doublés';
             else if (evk === 'tournee') line = '🥂 Tournée générale : +1 gorgée pour toi, quoi qu\'il arrive';
             else if (evk === 'sans_pitie') line = '💀 Une égalité avec la banque = perdu';
-            else if (evk === 'miroir' && players.length > 1) line = `🪞 ${nextP} boit la moitié de tes gorgées`;
+            else if (evk === 'miroir' && players.length > 1) line = `🪞 ${nextP} reçoit la moitié de ta perte`;
             const el = $('my-evline'); el.textContent = line; el.classList.toggle('on', !!line); if (E) el.style.setProperty('--evc', E.color);
             panel.classList.toggle('target', evk === 'roulette' && data.eventTarget === me);
             panel.classList.toggle('leader', leaders.includes(me));
@@ -2964,14 +2952,14 @@
                     if (distribOpened !== rn) { distribOpened = rn; burst(150); buzz([80, 40, 80, 40, 200]); sfx.win(); }
 
                     const btnContainer = $('distrib-buttons-container'); btnContainer.innerHTML = "";
-                    data.players.filter(p => p !== me && (data.receivedSips[p]||0) < CAP).forEach((p, i) => {
+                    data.players.filter(p => p !== me).forEach((p, i) => {
                         const got = (data.receivedSips && data.receivedSips[p]) || 0;
                         const row = document.createElement('div');
                         row.className = 'distrib-row'; row.style.animationDelay = `${i * 60}ms`;
-                        row.innerHTML = `${avatar(p, 38)}<span class="distrib-name">${esc(p)}${got ? `<span class="got">reçu · ${got}/3</span>` : ''}</span>
+                        row.innerHTML = `${avatar(p, 38)}<span class="distrib-name">${esc(p)}${got ? `<span class="got">reçu · ${got}</span>` : ''}</span>
                             <div>
                                 <button class="btn-give" data-target="${esc(p)}" data-amount="1">+1</button>
-                                <button class="btn-give btn-give-all" data-target="${esc(p)}" data-amount="all">+${Math.min(myAmountToGive,CAP-got)} MAX</button>
+                                <button class="btn-give btn-give-all" data-target="${esc(p)}" data-amount="all">+${myAmountToGive} TOUT</button>
                             </div>`;
                         btnContainer.appendChild(row);
                     });
@@ -3002,6 +2990,7 @@
             drinkModal.dataset.mode = 'hurt';
             $('drink-modal-icon').textContent = myKind === 'bust' ? '💀' : '🥃';
             $('drink-modal-title').textContent = "TON BILAN";
+            $('drink-big').style.setProperty('--digits', String(received).length);
             $('drink-big').textContent = received;
             $('drink-modal-text').textContent = received > 1 ? 'GORGÉES · TU PEUX PASSER' : 'GORGÉE · TU PEUX PASSER';
             buzz([200, 80, 200]); sfx.glug();
@@ -3045,7 +3034,7 @@
         if (rounds >= 2 && rows.length >= 2) {
             const pick = (key) => rows.reduce((best, r) => (r[key] > 0 && (!best || r[key] > best[key])) ? r : best, null);
             let a;
-            if ((a = pick('drank'))) titles.push({ ico: '🍺', t: 'Le soiffard', p: a.p, v: `${sips(a.drank)} bues` });
+            if ((a = pick('drank'))) titles.push({ ico: '🍺', t: 'Le soiffard', p: a.p, v: `${sips(a.drank)} reçue${a.drank > 1 ? 's' : ''}` });
             if ((a = pick('busts'))) titles.push({ ico: '💀', t: 'Le cramé', p: a.p, v: `cramé ${a.busts} fois` });
             if ((a = pick('wins'))) titles.push({ ico: '🍀', t: 'Le chanceux', p: a.p, v: `${a.wins} manche${a.wins > 1 ? 's' : ''} gagnée${a.wins > 1 ? 's' : ''}` });
             if ((a = pick('given'))) titles.push({ ico: '🎁', t: 'Le généreux', p: a.p, v: `${sips(a.given)} distribuées` });
@@ -3138,7 +3127,7 @@
         toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
         const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
         $('msg-wait-host').textContent = isHost && outdated ?
-            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.1.' : isHost ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.2.' : isHost ?
             (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
             (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
         const set = getSettings(data), s1 = $('seg-intensity'), s2 = $('seg-maxbet');
