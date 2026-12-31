@@ -294,7 +294,7 @@
         .tbar { position: absolute; left: 22px; right: 22px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: rgba(255,255,255,.08); overflow: hidden; opacity: 0; transition: opacity .2s; }
         .tbar.on { opacity: 1; }
         .tbar i { display: block; width: 100%; height: 100%; transform-origin: left; background: var(--green); }
-        .tbar.run i { animation: tbarRun var(--dur, 25s) linear forwards; }
+        .tbar.run i { animation: tbarRun var(--dur, 12s) linear forwards; }
         @keyframes tbarRun { 0% { transform: scaleX(1); background: var(--green); } 55% { background: var(--amber); } 80% { background: var(--red); } 100% { transform: scaleX(0); background: var(--red); } }
         .tbar.urgent { animation: urgent .45s ease-in-out infinite alternate; }
         @keyframes urgent { to { filter: brightness(1.9); } }
@@ -1327,7 +1327,7 @@
             <footer>
                 <p class="hint">Avec ou sans alcool, tu peux toujours passer.</p>
                 <div class="home-options">
-                    <button id="version" class="v-link">V1.3.3 · Nouveautés</button>
+                    <button id="version" class="v-link">V1.3.4 · Nouveautés</button>
                     <button id="home-ambience" class="v-link" aria-haspopup="dialog"><svg class="line-icon music" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Zm12-2a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Z"/></svg> Ambiance</button>
                 </div>
             </footer>
@@ -1556,6 +1556,7 @@
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div class="release"><b>V1.3.4 · Mode Express</b>Tu as 12 secondes pour jouer ton tour, même si tu tires plusieurs cartes. À la fin du chrono, tu restes automatiquement.</div>
         <div class="release"><b>V1.3.3 · Réveillon 2027</b>À 16, suivez les mises et le tour de chaque joueur. Toute la table figure sur le récap partagé. Le tapis passe au bleu nuit et or les 31 décembre et 1er janvier.</div>
         <div class="release"><b>V1.3.2 · Casino Royale</b>L’ardoise compte toutes les gorgées reçues pendant la manche. La mise maximale choisie par l’hôte reste en vigueur.</div>
         <div class="release"><b>V1.3.1 · Casino Royale</b>L’accueil et le salon reprennent les couleurs de la table. Le code s’affiche sur quatre cartes et le jeton de ta mise reste centré quand tu changes de montant.</div>
@@ -1623,7 +1624,7 @@
         <ol class="quick">
             <li><b>Rejoins la table</b> avec le QR code ou les 4 lettres. Choisis ton profil et indique que tu es prêt.</li>
             <li><b>Mise, puis vise 21.</b> Bats la banque sans dépasser 21. Les figures valent 10, l’as vaut 1 ou 11.</li>
-            <li><b>À toi de jouer.</b> Tire une carte ou reste. Avec tes deux premières cartes, tu peux doubler ta mise et tirer une seule carte. Après 25 secondes, tu restes automatiquement.</li>
+            <li><b>À toi de jouer.</b> Tu as 12 secondes pour ton tour. Tire une carte ou reste. Avec tes deux premières cartes, tu peux doubler ta mise et tirer une seule carte. À la fin du chrono, tu restes automatiquement.</li>
             <li><b>La banque tire jusqu’à 17.</b> Si tu gagnes, tu distribues ta mise. Si tu perds, tu la reçois. En cas d’égalité, personne ne reçoit rien.</li>
             <li><b>Blackjack !</b> Un 21 en deux cartes bat les autres 21 et rapporte ta mise × 1,5, arrondie au-dessus. Un blackjack de la banque double la perte des mains encore en jeu, sauf égalité entre blackjacks.</li>
         </ol>
@@ -1731,7 +1732,7 @@
     const SESSION_KEY = 'blackout21-session';
     const MUTE_KEY = 'blackout21-mute';
     const GRACE = 15000;
-    const TURN_MS = 25000;                       // durée d'un tour avant "Rester" automatique
+    const TURN_MS = 12000;                       // durée d'un tour avant "Rester" automatique
     const $ = id => document.getElementById(id);
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const MUSIC_KEY='blackout21-music', LITE_KEY='blackout21-lite';
@@ -2860,7 +2861,7 @@
                 const natural = calculateScore(hand) === 21, expired = now() >= d.turnStart + TURN_MS;
                 if (auto ? (p !== myPseudo && d.host !== myPseudo) || (!natural && !expired) :
                     p !== myPseudo || expired || natural) return;
-                const patch = { turnStart:stamp() };
+                const patch = {};
                 let done = true, state = 'stand';
                 if (action === 'hit' || action === 'double') {
                     if (action === 'double' && hand.length !== 2) return;
@@ -2874,6 +2875,8 @@
                     done = action === 'double' || score>=21;
                 }
                 if (done) {
+                    // Seul le joueur suivant reçoit un nouveau chrono.
+                    patch.turnStart = stamp();
                     patch.playerStates = {...d.playerStates,[p]:state};
                     patch.currentTurnIndex = d.currentTurnIndex+1;
                 }
@@ -3372,7 +3375,7 @@
         toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
         const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
         $('msg-wait-host').textContent = isHost && outdated ?
-            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.3.' : isHost ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.4.' : isHost ?
             (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
             (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
         if (isHost && !outdated && largeTable(data) && count<data.players.length) {
