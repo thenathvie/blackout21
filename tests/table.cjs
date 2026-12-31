@@ -238,7 +238,10 @@ async function checkSixteen(){
  assert(names.every(p=>room.playerHands[p].length===2))
  // Des résultats déterministes permettent de tester les quinze destinataires et le bilan.
  const pair=(a,b)=>[a,b].map(value=>({value,suit:'♣'}))
- update('rooms/CODE',r=>({...r,activeEvent:null,dealerHand:pair('10','8'),
+ // Un nouveau départ de chrono remplace aussi celui d'un éventuel 21 initial.
+ await advance(1)
+ const firstTurn=simTime
+ update('rooms/CODE',r=>({...r,turnStart:firstTurn,activeEvent:null,dealerHand:pair('10','8'),
   playerHands:Object.fromEntries(names.map((p,i)=>[p,pair('10',i===15?'7':'9')]))}))
  await wait(0)
  const rows=[]
@@ -249,8 +252,16 @@ async function checkSixteen(){
   assert.equal(client.nodes['turn-position'].textContent,(i+1)+'/16')
   assert.equal(client.nodes['mobile-controls'].style.display,'grid')
   assert.equal((client.nodes['table-strip'].innerHTML.match(/class="seat[ "]/g)||[]).length,16)
-  await client.run('stand()');await wait(0)
+  assert.equal(room.turnStart,firstTurn+i*12000)
+  assert.equal(client.nodes['turn-indicator'].textContent,'À toi · 12 s')
+  assert(host.nodes['table-strip'].innerHTML.includes('--dur:12000ms'))
+  await advance(11999)
+  assert.equal(room.currentTurnIndex,i)
+  assert.equal(client.nodes['turn-indicator'].textContent,'À toi · 1 s')
+  await advance(1)
+  assert.equal(room.playerStates[p],'stand')
  }
+ assert.equal(simTime-firstTurn,192000)
  assert.equal(room.status,'distributing')
  await advance(3400)
  assert.equal(rows.length,15)
@@ -277,7 +288,7 @@ async function checkSixteen(){
  assert.equal(room.players.length,16)
  assert.equal(room.status,'betting')
  assert.equal(errors.length,0)
- console.log('PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 turns, distribution, recap with all names and restart')
+ console.log('PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 timeouts at 12s, distribution, recap with all names and restart')
 }
 ;(async()=>{
 checkRoyale()
@@ -362,7 +373,11 @@ assert.equal(room.status,'playing');assert.equal(room.shoe.length,312)
 const pair=(...vals)=>vals.map(value=>({value,suit:'♦'}))
 update('rooms/CODE',r=>({...r,playerHands:{NATH:pair('2','3'),LOU:pair('10','9'),LEO:pair('10','10')},dealerHand:pair('10','7'),shoe:'A'.repeat(312)}))
 await wait(0)
+const started=room.turnStart
+await advance(4000)
 await a.run("Promise.all([hit(),hit()])");assert.equal(room.deckPos,9)
+assert.equal(room.turnStart,started)
+assert.equal(a.nodes['turn-indicator'].textContent,'À toi · 8 s')
 await advance(550);await a.run('stand()');assert.equal(room.currentTurnIndex,1)
 b.drop();await wait(0);await advance(14999);assert.equal(room.host,'LOU')
 await advance(1);assert.equal(room.host,'NATH');await advance(10500);assert.equal(room.currentTurnIndex,2)
