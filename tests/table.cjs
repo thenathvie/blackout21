@@ -416,16 +416,32 @@ assert.equal(room.totals.LEO.given+room.totals.LOU.given,4)
 await a.run('startGame()');assert.equal(room.roundNo,2)
 await b.run('leaveRoom()');await c.run('leaveRoom()');await wait(0);assert.equal(room.status,'waiting')
 assert.equal(room.players.length,1)
-assert.equal(a.run("judge({bets:{NATH:2},playerHands:{NATH:[{value:'A'},{value:'K'}]},activeEvent:'bank_bust'},'NATH',[{value:'10'},{value:'10'},{value:'5'}]).give"),6)
+const judge=a.run('judge')
+const score=(bet,hand,bank,activeEvent=null)=>judge({bets:{NATH:bet},playerHands:{NATH:hand},activeEvent},'NATH',bank)
+const natural=pair('A','K'), twentyOne=pair('10','4','7'), nineteen=pair('10','9')
+for(let bet=1;bet<=10;bet++){
+ const result=score(bet,natural,nineteen)
+ assert.equal(result.kind,'bj')
+ assert.equal(result.give,2*bet)
+ assert.equal(result.take,0)
+ assert.equal(score(bet,natural,twentyOne).give,2*bet)
+ assert.equal(score(bet,twentyOne,nineteen).give,bet)
+}
+const tie=score(3,natural,pair('Q','A'))
+assert.equal(tie.kind,'push')
+assert.equal(tie.give+tie.take,0)
+assert.equal(score(3,twentyOne,natural).take,6)
+assert.equal(score(2,natural,pair('10','10','5'),'bank_bust').give,8)
+console.log('PASS natural blackjack ×2, bets 1–10, three-card 21, dealer blackjack and tie')
 // Nombre à distribuer par NATH, puis valeurs reçues par NATH, MIA et KIM.
 // NATH a un blackjack, MIA est à égalité et KIM a doublé sa mise.
 const scenarios={
- happy_hour:[30,0,0,40],
- bank_bust:[15,0,0,20],
- miroir:[15,10,0,20],
- sans_pitie:[15,0,10,20],
- tournee:[15,1,1,21],
- roulette:[0,0,0,35],
+ happy_hour:[40,0,0,40],
+ bank_bust:[20,0,0,20],
+ miroir:[20,10,0,20],
+ sans_pitie:[20,0,10,20],
+ tournee:[20,1,1,21],
+ roulette:[0,0,0,40],
  duel:[6,0,0,20]
 }
 const rendered=[]
@@ -443,28 +459,28 @@ for(const [i,ev] of Object.keys(scenarios).entries()){
  assert.deepEqual(clone(room.receivedSips),{NATH:nath,MIA:mia,KIM:kim},ev)
  assert.deepEqual(clone(room.poolToGive),{NATH:give,MIA:0,KIM:0},ev)
  if(ev==='roulette'){
-  assert.equal(room.eventResult.rouletteSum,15)
-  assert.equal(room.bonusSips.KIM,15)
+  assert.equal(room.eventResult.rouletteSum,20)
+  assert.equal(room.bonusSips.KIM,20)
  }
  if(ev==='miroir')assert.equal(room.eventResult.mirror,10)
  await advance(3200)
  if(ev==='happy_hour'){
-  assert(rendered.some(row=>row.includes('data-target="KIM"') && row.includes('reçu · 40') && row.includes('+30 TOUT')))
+  assert(rendered.some(row=>row.includes('data-target="KIM"') && row.includes('reçu · 40') && row.includes('+40 TOUT')))
   await a.run("giveSipTo('NATH',1)")
   await advance(301)
-  assert.equal(room.poolToGive.NATH,30)
+  assert.equal(room.poolToGive.NATH,40)
   await a.run("giveSipTo('KIM',1)")
   await advance(301)
   assert.equal(room.receivedSips.KIM,41)
-  assert.equal(room.poolToGive.NATH,29)
+  assert.equal(room.poolToGive.NATH,39)
   // Même en cas de requête périmée, le solde de l’expéditeur reste la seule limite.
-  await a.run("giveSipTo('KIM',30)")
+  await a.run("giveSipTo('KIM',40)")
  }else if(ev==='miroir'){
   await a.run("$('skip-mine').onclick()")
  }else if(room.status==='distributing')await a.run('hostForce()')
  await wait(0);assert.equal(room.status,'finished')
- assert.equal(room.totals.NATH.given,ev==='happy_hour'?30:0)
- assert.equal(room.totals.KIM.drank,ev==='happy_hour'?70:kim)
+ assert.equal(room.totals.NATH.given,ev==='happy_hour'?40:0)
+ assert.equal(room.totals.KIM.drank,ev==='happy_hour'?80:kim)
  assert.equal(room.totals.NATH.rounds,1)
  const totals=clone(room.totals)
  await a.run('finishRound('+rn+')')
