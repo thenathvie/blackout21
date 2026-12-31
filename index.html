@@ -11,9 +11,14 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="BLACKOUT 21">
+    <meta name="apple-mobile-web-app-title" content="Blackout21">
  
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text fill=%22%23eac782%22 x=%2211%22 y=%22.86em%22 font-size=%22103%22>♠</text></svg>">
+    <link rel="apple-touch-icon" sizes="152x152" href="./icons/blackout-152.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="./icons/blackout-167.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="./icons/blackout-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/blackout-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
@@ -1622,6 +1627,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div id="v103-history" class="release" hidden><b>V1.0.3 · Icône Blackout21</b>Ajoute Blackout21 à ton écran d’accueil pour retrouver le jeu sous le pique doré.</div>
         <div id="v102-history" class="release" hidden><b>V1.0.2 · Classeur</b>Touche « Équiper les plus rares » pour choisir en une fois le skin le plus rare que tu possèdes pour chaque carte. Ton dos de carte et ton jeton restent en place.</div>
         <div id="v101-history" class="release" hidden><b>V1.0.1 · Blackjack ×2</b>Un blackjack gagnant rapporte désormais le double de ta mise. Avec une mise de 3, tu distribues 6 en manche classique.</div>
         <div id="v1-history" class="release" hidden><b>V1.0 officielle · Monte Carlo</b>Le pass, le classeur et les packs rejoignent Blackout 21. Les cartes équipées sont visibles à la révélation. La banque garde ses cartes classiques. Le mode invité reste disponible.</div>
@@ -3802,7 +3808,8 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
         }
         if(bootPhase==='v1'){
             document.body.classList.add('official');
-            $('version').textContent='V1.0.2 · Nouveautés';
+            $('version').textContent='V1.0.3 · Nouveautés';
+            $('v103-history').hidden=false;
             $('v102-history').hidden=false;
             $('v101-history').hidden=false;
             $('v1-history').hidden=false;
