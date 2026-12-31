@@ -1129,6 +1129,7 @@
             }
         }
 </style>
+    <link rel="stylesheet" href="./club/edition.css">
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -1184,6 +1185,68 @@
 <div id="net-pill" class="net-pill" role="status"><span id="net-status">Reconnexion…</span><button id="retry">Réessayer</button></div>
 <div id="sr-live" class="sr" aria-live="polite"></div>
 
+<style>
+#launch-break{display:none}
+html[data-phase="pause"] body>:not(#launch-break){display:none!important}
+html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#1d4271,#0a1c36 65%,#030f22);color:#fff3dd;font-family:Georgia,serif;text-align:center;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+#launch-break article{max-width:415px;width:100%;border:1px solid #efcc89;outline:1px solid #efcc8954;outline-offset:-8px;border-radius:28px;padding:clamp(28px,6svh,64px) 18px;box-shadow:0 12px 50px #01061388,inset 0 0 50px #0004}
+#launch-break .lights{display:flex;align-items:center;justify-content:center;gap:4px;color:#ffdd98}
+#launch-break svg{width:24%;height:auto}
+#launch-break b{font:bold 12px var(--font-b);letter-spacing:.23em;color:#ffdb91;text-transform:uppercase}
+#launch-break strong{font:bold 45px/1 Georgia;color:#ffda8b}
+#launch-break h1{font:normal clamp(27px,8vw,40px)/1.08 Georgia;margin:20px auto}
+#launch-break p{font:16px/1.5 var(--font-b);color:#e0e9fb;max-width:275px;text-align:center;width:100%;margin:14px auto}
+#launch-break time{display:block;font:700 clamp(62px,19vw,90px)/1.26 var(--font-b);font-variant-numeric:tabular-nums;color:#ffdfa1;text-shadow:0 3px #906231}
+#launch-break progress{display:block;accent-color:#ffda8b;height:6px;width:75%;margin:12px auto 28px;border:none;background:#14213a}
+#launch-break progress::-webkit-progress-bar{background:#071731}
+#launch-break progress::-webkit-progress-value{background:linear-gradient(90deg,#bd8e48,#ffedc1)}
+</style>
+<aside id="launch-break" aria-label="Maintenance de Blackout 21">
+ <article>
+  <div class="lights"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#burst"/></svg><strong>♠︎ 21</strong><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#burst"/></svg></div>
+  <b>Réveillon 2027</b>
+  <h1>Maintenance en cours</h1>
+  <p>Les tables sont fermées pendant l’installation de la V1 officielle.</p>
+  <time id="break-clock" role="timer" aria-label="Temps avant la réouverture">15:00</time>
+  <progress id="break-bar" max="900" value="0" aria-label="Maintenance"></progress>
+  <b>Ouverture à 21 h · Paris</b>
+  <p>Garde cette page ouverte, le jeu redémarrera automatiquement.</p>
+ </article>
+</aside>
+<script id="release-clock">
+(() => {
+    const stop=Date.parse('2026-12-31T20:45:00+01:00'), start=Date.parse('2026-12-31T21:00:00+01:00');
+    const phase=t=>t<stop?'eve':t<start?'pause':'v1';
+    let delta=0, timer, prev;
+    try {const saved=JSON.parse(sessionStorage.getItem('b21-clock')); if(saved && Math.abs(Date.now()-saved.at)<3600000 && Number.isFinite(saved.delta))delta=saved.delta} catch {}
+    const time=()=>Date.now()+delta;
+    const gate=window.B21Gate={phase, time, sync(value){
+        if(!Number.isFinite(value)) return;
+        delta=value;
+        try { sessionStorage.setItem('b21-clock',JSON.stringify({delta,at:Date.now()})) } catch {}
+        tick();
+    }};
+    function tick(){
+        clearTimeout(timer);
+        const t=time(), state=phase(t), old=prev;
+        prev=state;
+        document.documentElement.dataset.phase=state;
+        if(state==='pause'){
+            const left=Math.ceil((start-t)/1000);
+            document.getElementById('break-clock').textContent=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':');
+            document.getElementById('break-bar').value=900-left;
+        }
+        if(old && old!==state){
+            if(state==='pause') gate.halt?.();
+            else {location.reload();return}
+        }
+        if(state!=='v1')timer=setTimeout(tick,state==='pause'?(start-t-1)%1000+1:Math.min(30000,stop-t));
+    }
+    tick();
+    addEventListener('pageshow',tick);
+    document.addEventListener('visibilitychange',tick);
+})();
+</script>
 <header id="topbar">
     <button id="btn-players" class="tb-btn" aria-label="Joueurs et hôte"><svg class="line-icon crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5zM6 20h12"/></svg><svg class="line-icon players" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 7m1 3a5 5 0 0 1 5 5"/></svg><span id="player-total"></span></button>
     <button id="room-pill" class="room-pill" title="Copier le lien d'invitation"><span>TABLE</span><b id="topbar-code"></b></button>
@@ -1199,6 +1262,7 @@
     <!-- ACCUEIL -->
     <section id="screen-home" class="screen active">
         <div class="wrap casino-frame">
+            <div id="club-profile" hidden></div>
             <div class="brand">
                 <svg class="royal-crest" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                     <defs>
@@ -1322,6 +1386,7 @@
                 <button id="nav-resume" class="btn" hidden><svg class="line-icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span>Reprendre ma partie<small id="resume-info"></small></span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
                 <button id="nav-show-create" class="btn btn-main"><svg class="line-icon plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>Créer une table</span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
                 <button id="nav-show-join" class="btn btn-ghost"><svg class="line-icon join" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg><span>Rejoindre une table</span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                <div id="club-banner" hidden></div>
                 <button id="nav-show-rules" class="btn btn-link"><svg class="line-icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Comment jouer ?</button>
             </div>
             <footer>
@@ -1334,6 +1399,7 @@
         </div>
     </section>
 
+    <section class="screen" id="screen-club"></section>
     <!-- CRÉER UNE TABLE -->
     <section id="screen-create" class="screen">
         <div class="wrap"><div class="panel casino-frame">
@@ -1556,6 +1622,7 @@
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div id="v1-history" class="release" hidden><b>V1.0 officielle · Monte Carlo</b>Le pass, le classeur et les packs rejoignent Blackout 21. Les cartes équipées sont visibles à la révélation. La banque garde ses cartes classiques. Le mode invité reste disponible.</div>
         <div class="release"><b>V1.3.4 · Mode Express</b>Tu as 12 secondes pour jouer ton tour, même si tu tires plusieurs cartes. À la fin du chrono, tu restes automatiquement.</div>
         <div class="release"><b>V1.3.3 · Réveillon 2027</b>À 16, suivez les mises et le tour de chaque joueur. Toute la table figure sur le récap partagé. Le tapis passe au bleu nuit et or les 31 décembre et 1er janvier.</div>
         <div class="release"><b>V1.3.2 · Casino Royale</b>L’ardoise compte toutes les gorgées reçues pendant la manche. La mise maximale choisie par l’hôte reste en vigueur.</div>
@@ -1595,6 +1662,7 @@
     <div id="drink-big" class="big-num"></div>
     <p id="drink-modal-text" class="m-sub"></p>
     <div id="drink-verdict" class="verdict"></div>
+    <div id="club-xp" hidden></div>
     <div id="drink-recap" class="recap"></div>
     <div class="m-actions">
         <button id="btn-close-drink" class="btn btn-main">Continuer</button>
@@ -1654,7 +1722,12 @@
 
     import * as rt from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
     const rdb = rt.getDatabase(app);
-    const roomRef = code => rt.ref(rdb, 'rooms/' + (code || currentRoomCode));
+    const gate=window.B21Gate;
+    const phase=()=>gate ? gate.phase(gate.time()) : 'eve';
+    const bootPhase=phase();
+    const available=()=>phase()!=='pause' && phase()===bootPhase;
+    let club=null;
+    const roomRef = code => rt.ref(rdb, (bootPhase==='v1'?'roomsV1/':'rooms/') + (code || currentRoomCode));
     const asArr = x => Object.values(x || {}).filter(v => v != null);
     const maps = ['profiles','ready','bets','poolToGive','poolInitial','receivedSips','bonusSips','doubled','playerHands','playerStates','totals','settings','given'];
     const suits = ['♠','♥','♣','♦'], values = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -1674,10 +1747,10 @@
     }
     const dbGet = async code => normalize((await rt.get(roomRef(code))).val());
     let offset = 0, connected = false, watching = false;
-    const now = () => Date.now() + offset;
-    // Décor du 31 décembre et du 1er janvier, heure de Paris, sans modifier la partie.
+    const now = () => gate ? gate.time() : Date.now() + offset;
+    // Le Réveillon cède sa place à la V1 dès la réouverture.
     const eveOpens=Date.parse('2026-12-31T00:00:00+01:00');
-    const eveCloses=Date.parse('2027-01-02T00:00:00+01:00');
+    const eveCloses=Date.parse('2026-12-31T21:00:00+01:00');
     const isReveillon=at=>at>=eveOpens && at<eveCloses;
     let celebrating=false, editionTimer;
     function syncEdition() {
@@ -1695,7 +1768,9 @@
     const stamp = () => rt.serverTimestamp();
     // Un retour vide refuse la décision. Firebase réexécute le calcul en cas de concurrence.
     async function change(decide, ref = roomRef()) {
+        if(!available())return false;
         const result = await rt.runTransaction(ref, raw => {
+            if(!available())return;
             if (!raw) return null; // cache froid : Firebase renverra la valeur distante
             const patch = decide(normalize(raw));
             if (!patch) return;
@@ -1729,7 +1804,7 @@
     let betConfirmed = false;
     let busy = false, wasMyTurn = false, wasBust = false;
     let prevStatus = null;
-    const SESSION_KEY = 'blackout21-session';
+    const SESSION_KEY = bootPhase==='v1' ? 'b21-v1-session' : 'blackout21-session';
     const MUTE_KEY = 'blackout21-mute';
     const GRACE = 15000;
     const TURN_MS = 12000;                       // durée d'un tour avant "Rester" automatique
@@ -1942,6 +2017,7 @@
     });
     function avatar(name, size = 34) {
         const s = localRoomData?.profiles?.[name];
+        if(club && validStyle(s) && s.deck) return club.avatar(s,size);
         if (!validStyle(s)) return `<span class="av" style="--s:${size}px;--h:${hue(name)}">${esc([...name][0] || '?')}</span>`;
         return `<span class="av custom" aria-hidden="true" style="--s:${size}px;--h:${colours[s.colour]}">${icons[s.icon]}</span>`;
     }
@@ -2053,7 +2129,9 @@
             const hidden=i===hideIdx, flip=i<old && el._hid===i && !hidden;
             if (flip) sfx.flip();
             const step=Math.min(5,24/Math.max(1,n-1));
-            return cardHTML(card,{hidden,flip,angle:((i-mid)*step).toFixed(2),lift:Math.min(7,Math.abs(i-mid)*4)});
+            const look=el===$('mobile-my-cards') && club?.face(card,localRoomData?.profiles?.[myPseudo]?.deck);
+            const html=cardHTML(card,{hidden,flip,angle:((i-mid)*step).toFixed(2),lift:Math.min(7,Math.abs(i-mid)*4)});
+            return look && !hidden ? html.replace('<div class="card-side card-front">','<div class="card-side card-front dressed">'+look) : html;
         }).join('');
         Object.assign(el,{_key:key,_rn:rn,_ids:ids,_hid:hideIdx});
         if (n<=old) return;
@@ -2068,6 +2146,7 @@
 
     const IN_ROOM = ['screen-mobile-lobby', 'screen-betting', 'screen-mobile-game', 'screen-spectate'];
     const showScreen = (screenId) => {
+        club?.screen(screenId);
         if ($(screenId).classList.contains('active')) return;
         document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
         const s = $(screenId); s.classList.add('active'); s.scrollTop = 0;
@@ -2329,15 +2408,17 @@
     // ============================================================
     let entering = false, leaving = false, presenceRef, generation = 0;
     async function enter(create) {
+        if(!available())return;
         if (navigator.onLine === false) { setNet(false); return; }
-        if (entering || watching) return;
+        if (!available() || entering || watching) return;
         const name = norm($(create ? 'input-pseudo-create' : 'input-pseudo-join').value);
         const code = $('input-room').value.trim().toUpperCase();
         if (!name || name.length > 12) return toast('Choisis un pseudo de 1 à 12 caractères.');
         if (!create && !/^[A-Z]{4}$/.test(code)) return toast('Le code contient 4 lettres.');
         const button = $(create ? 'action-create-room' : 'action-join-room'), label = button.textContent;
         entering = true; button.disabled = true; button.textContent = 'Connexion…';
-        const profile = { ...styleChoice, seat: Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-') };
+        if(club && !club.canEnter(name)) { entering=false; button.disabled=false; button.textContent=label; return; }
+        const profile = { ...styleChoice, ...(club?.publicStyle()||{}), seat: Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-') };
         const slow = setTimeout(() => setNet(false), 10000);
         try {
             if (create) {
@@ -2403,7 +2484,7 @@
         presenceRef = null;
         $('net-status').textContent = 'Reconnexion…';
         setNet(ok);
-        if (!ok || leaving) return;
+        if (!ok || leaving || !available()) return;
         try {
             // Une clé par connexion évite que la fermeture d'un onglet efface les autres.
             const link = rt.push(rt.child(roomRef(), 'links/' + myPseudo));
@@ -2424,6 +2505,7 @@
     });
     addEventListener('pageshow', e => { if (e.persisted) { publishPresence(); refresh(); } });
     function listenToRoom() {
+        if(!available())return;
         watching = true;
         music.sync();
         if (location.search && location.href) {
@@ -2433,7 +2515,7 @@
         }
         saveSession(); keepAwake(); setRoomCode(currentRoomCode);
         showScreen('screen-mobile-lobby');
-        rt.onValue(rt.ref(rdb,'.info/serverTimeOffset'), s => { offset = s.val() || 0; syncEdition(); refresh(); });
+
         rt.onValue(roomRef(), snap => {
             if (leaving) return;
             const data = normalize(snap.val());
@@ -2545,7 +2627,7 @@
             const can = isHost && p !== myPseudo && d.players.includes(p) && presence(d,p) === 'on';
             const removable = isHost && d.status==='waiting' && !d.launchAt && p!==myPseudo;
             return `<div class="roster">${avatar(p)}<div><b>${esc(p)} ${p === d.host ? '👑':''}</b>
-                <small>${signal(d,p)}${states[presence(d,p)]}${d.queue.includes(p) ? ' · En attente':''}</small></div>
+                <small>${signal(d,p)}${states[presence(d,p)]}${club?.title(d.profiles[p])?' · '+club.title(d.profiles[p]):''}${d.queue.includes(p) ? ' · En attente':''}</small></div>
                 ${can || removable ? `<div class="roster-actions">
                     ${can ? `<button class="crown-btn" data-crown="${esc(p)}">${transfer===p?'Confirmer 👑':'Passer 👑'}</button>` : ''}
                     ${removable ? `<button class="crown-btn remove-btn" data-remove="${esc(p)}">${removing===p?'Confirmer ?':'Retirer'}</button>` : ''}
@@ -2603,6 +2685,7 @@
     let chipFlight;
     function displayChip(amount,target) {
         const chip=$('bet-chip');
+        club?.token(chip,localRoomData?.profiles?.[myPseudo]);
         chipFlight?.cancel();
         chipFlight=null;
         $('bet-preview-num').textContent=amount || '–';
@@ -3016,6 +3099,7 @@
         const revealing = showResult && reveal.round === rn;
         const dealerHidden = st === 'playing' || (revealing && !reveal.holeUp);
         const stampsOn = showResult && (!revealing || reveal.stamps);
+        club?.table(data);
         const dh = data.dealerHand || [];
         const dShown = revealing ? dh.slice(0, reveal.shown) : dh;
         const evk = data.activeEvent, E = EVENTS[evk];
@@ -3049,7 +3133,7 @@
             const cls = ['seat', turn && 'on-turn', stt === 'bust' && 'bust', p === me && 'me', isTarget && 'target', isLeader && 'leader'].filter(Boolean).join(' ');
             const elapsed = turn ? Math.max(0,now() - turnTimer.start) : 0;
             const tbar = turn ? `<div class="tbar on run" style="--dur:${TURN_MS}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
-            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small> · Mise ${bet}${got > 0 ? ` <i>· reçu ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
+            return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small> · Mise ${bet}${got > 0 ? ` <i>· reçu ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${club?.mini(data,p,stampsOn)||''}${tbar}</div>`;
         }).join('');
         if (turnInfo?.fresh) {
             const seat=strip.querySelector('.seat.on-turn');
@@ -3088,6 +3172,7 @@
             const baseBet = (data.bets && data.bets[me]) || 0;
             const effective = baseBet * (data.doubled && data.doubled[me] ? 2 : 1) * (evk === 'happy_hour' ? 2 : 1);
             const wager=$('mobile-my-bet'),token=$('my-token');
+            if(club)club.token(token,data.profiles[me]);
             if (wager.textContent!==String(effective)) {
                 wager.textContent=effective;
                 token.style.setProperty('--c',chipColour(effective));
@@ -3249,7 +3334,7 @@
         const rows = [...data.players].sort((a, b) => ((data.receivedSips && data.receivedSips[b]) || 0) - ((data.receivedSips && data.receivedSips[a]) || 0));
         $('drink-recap').innerHTML = rows.map(p => {
             const k = (judge(data, p, data.dealerHand) || {}).kind, n = (data.receivedSips && data.receivedSips[p]) || 0, b = (data.bonusSips && data.bonusSips[p]) || 0;
-            return `<div class="rrow${p === me ? ' me' : ''}">${avatar(p, 30)}<span class="nm">${esc(p)}${b > 0 ? `<small>dont ${b} (${label})</small>` : ''}</span><span class="oc ${k}">${OUTCOME_LABEL[k] || ''}</span><span class="sp">${n}</span></div>`;
+            return `<div class="rrow${p === me ? ' me' : ''}">${avatar(p, 30)}<span class="nm">${esc(p)}${b > 0 ? `<small>dont ${b} (${label})</small>` : ''}${club?.recards(data,p)||''}</span><span class="oc ${k}">${OUTCOME_LABEL[k] || ''}</span><span class="sp">${n}</span></div>`;
         }).join('');
         $('btn-drink-next').style.display = isHost ? 'block' : 'none';
     }
@@ -3375,7 +3460,7 @@
         toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
         const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
         $('msg-wait-host').textContent = isHost && outdated ?
-            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.4.' : isHost ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour obtenir la dernière version.' : isHost ?
             (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
             (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
         if (isHost && !outdated && largeTable(data) && count<data.players.length) {
@@ -3450,6 +3535,7 @@
     }
 
     function handleStateChange(data) {
+        if(!available())return;
         const queue = data.queue || [], inQueue = queue.includes(myPseudo);
         isHost = data.host === myPseudo;
         document.body.classList.toggle('large-table',largeTable(data));
@@ -3494,6 +3580,10 @@
             showScreen('screen-mobile-game');
             updateGameUI(data);
             handleEndGameModals(data);
+        }
+        if (club && st==='finished' && data.playerHands[myPseudo] && !inQueue) {
+            const j=judge(data,myPseudo,data.dealerHand);
+            if(j) club.finish(currentRoomCode, data, myPseudo, j.kind);
         }
         prevStatus = st;
     }
@@ -3675,7 +3765,7 @@
         b.hidden = false;
         $('resume-info').textContent = saved.room + ' · ' + saved.pseudo;
         b.onclick = async () => {
-            if (entering || watching) return;
+            if (!available() || entering || watching) return;
             entering = true;
             b.disabled = true;
             const slow = setTimeout(() => setNet(false),10000);
@@ -3695,6 +3785,36 @@
         };
         if (invited ? code === saved.room : globalThis.performance?.getEntriesByType?.('navigation')[0]?.type === 'reload') b.onclick();
     }
-    offerResume();
+    async function boot(){
+        if(gate){
+            gate.halt=()=>{
+                leaving=true; connected=false; clearTurnTimer(); music.sync();
+                rt.goOffline(rdb);
+            };
+            rt.onValue(rt.ref(rdb,'.info/serverTimeOffset'), s=>{
+                if(s.val()==null)return;
+                offset=s.val()||0; gate.sync(offset); syncEdition();
+                if(available()) refresh();
+            });
+            if(!available())return;
+        }
+        if(bootPhase==='v1'){
+            document.body.classList.add('official');
+            $('version').textContent='V1.0 · Nouveautés';
+            $('v1-history').hidden=false;
+            document.querySelectorAll('#v1-history ~ .release b').forEach(el=>{el.textContent='Bêta '+el.textContent});
+            try {
+                const {mount}=await import('./club/edition.js');
+                club=mount({app,rdb,rt,now,showScreen,$,esc,toast,icons,colours,style:()=>styleChoice,
+                    changeStyle:v=>{if(validStyle(v)){styleChoice=v;renderChoices()}},
+                    active:()=>watching || entering, quiet:()=>reduced, sound:sfx, buzz, burst});
+            } catch(error) {
+                console.error('Collection indisponible',error);
+                toast('Collection indisponible. Recharge la page ou joue en invité.');
+            }
+        }
+        if(available()) offerResume();
+    }
+    boot();
 </script>
 </body></html>

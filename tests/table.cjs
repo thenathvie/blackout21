@@ -167,29 +167,42 @@ async function checkReveillon(){
  await advance(1)
  assert.equal(clock.run('celebrating'),true)
  assert(clock.nodes['table-inscription'].textContent.includes('2027'))
- assert(clock.run("isReveillon(Date.parse('2026-12-31T23:00:00Z'))"))
- assert(clock.run("isReveillon(Date.parse('2027-01-01T22:59:59.999Z'))"))
- simTime=Date.parse('2027-01-01T22:59:59.999Z')
+ assert(clock.run("isReveillon(Date.parse('2026-12-31T19:45:00Z'))"))
+ assert(clock.run("isReveillon(Date.parse('2026-12-31T19:59:59.999Z'))"))
+ simTime=Date.parse('2026-12-31T19:59:59.999Z')
  clock.run('syncEdition()')
  await advance(1)
  assert.equal(clock.run('celebrating'),false)
  assert(clock.nodes['table-inscription'].textContent.includes('BLACKOUT 21'))
  simTime=resetTime
  pending=[]
- console.log('PASS Paris time: New Year theme opens, stays on through midnight and resets automatically')
+ console.log('PASS Paris time: New Year theme opens, stays on through maintenance and resets automatically')
 }
 
 // Seize téléphones sur la même table, dont un rejoignant depuis son lien.
-async function checkSixteen(){
+async function checkSixteen(equipped=false){
+ const art=await import('../club/art.js'), economy=await import('../club/economy.js')
+ function equip(d,i){
+  if(!equipped)return
+  const p=economy.create(),k=i%5
+  p.owned[k]='1'.repeat(52)
+  for(const key of ['set','back','chip','badge','title'])economy.equip(p,key,k)
+  d.run('fn=>club=fn')( {
+   screen:nop,table:nop,finish:nop,canEnter:()=>true,publicStyle:()=>({deck:economy.cosmetics(p)}),
+   avatar:(s,size)=>art.portrait(s,size,['♠'],[40]),mini:art.mini,face:art.face,token:art.token,
+   title:s=>art.titleOf(s?.deck),recards:(r,name)=>art.mini(r,name,true)
+  })
+ }
  room=null;subs=[];pending=[];errors=[]
  const names=Array.from({length:16},(_,i)=>'PARTICIPANT'+String.fromCharCode(65+i))
  const sizes=[[320,568],[360,740],[393,852],[402,874]]
- const host=device(402,874)
+ const host=device(402,874);equip(host,0)
  host.nodes['input-pseudo-create'].value=names[0]
  await host.run('createRoom()');await wait(0)
  const code=host.run('currentRoomCode')
  const all=[host,...names.slice(1).map((name,i)=>{
   const d=device(...sizes[i%4],null,i===0?'?room='+code:'')
+  equip(d,i+1)
   if(i) d.nodes['input-room'].value=code
   d.nodes['input-pseudo-join'].value=name
   return d
@@ -236,6 +249,11 @@ async function checkSixteen(){
  assert.equal(room.deckPos,34)
  assert.equal(room.shoe.length,312)
  assert(names.every(p=>room.playerHands[p].length===2))
+ if(equipped)for(const d of all){
+  assert.equal((d.nodes['mobile-my-cards'].innerHTML.match(/card-front dressed/g)||[]).length,2)
+  assert(!d.nodes['mobile-bank-cards'].innerHTML.includes('dressed'))
+  assert.equal((d.nodes['table-strip'].innerHTML.match(/other-cards covered/g)||[]).length,16)
+ }
  // Des résultats déterministes permettent de tester les quinze destinataires et le bilan.
  const pair=(a,b)=>[a,b].map(value=>({value,suit:'♣'}))
  // Un nouveau départ de chrono remplace aussi celui d'un éventuel 21 initial.
@@ -272,6 +290,10 @@ async function checkSixteen(){
  assert.equal(Object.keys(room.totals).length,16)
  assert(names.every(p=>room.totals[p].rounds===1))
  assert.equal((all[15].nodes['drink-recap'].innerHTML.match(/class="rrow/g)||[]).length,16)
+ if(equipped)for(const d of all){
+  assert.equal((d.nodes['drink-recap'].innerHTML.match(/card-print skin/g)||[]).length,32)
+  assert(!d.nodes['drink-recap'].innerHTML.includes('other-cards covered'))
+ }
  // Enregistre les textes du canevas sans déclencher le partage.
  await host.run(`
   const printed=[]
@@ -288,7 +310,7 @@ async function checkSixteen(){
  assert.equal(room.players.length,16)
  assert.equal(room.status,'betting')
  assert.equal(errors.length,0)
- console.log('PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 timeouts at 12s, distribution, recap with all names and restart')
+ console.log(equipped?'PASS 16 clients with V1 skins, custom backs and reveals':'PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 timeouts at 12s, distribution, recap with all names and restart')
 }
 ;(async()=>{
 checkRoyale()
@@ -464,4 +486,5 @@ assert.equal(errors.length,0)
 console.log('PASS 3 clients: create/join/host transfer, simultaneous betting, 312 cards, rapid taps, election (15s), timeout, reconnect, simultaneous giving, cumulative totals, round restart, last player, blackjack bonus')
 await checkReveillon()
 await checkSixteen()
+await checkSixteen(true)
 })().catch(e=>{console.error(e);process.exitCode=1})
