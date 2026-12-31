@@ -998,6 +998,136 @@
             #btn-players .line-icon { width:16px; margin-right:2px }
             .sheet .v-title { font-size:23px; margin-inline:15px }
         }
+        /* Une longue liste défile indépendamment des commandes de la table. */
+        .large-table { --list-max:clamp(145px,26svh,254px) }
+        .large-table :is(#lobby-players,.bet-waiting,#distrib-buttons-container,#drink-recap) {
+            min-height:0; max-height:var(--list-max); overflow:auto; overflow-x:hidden;
+            scrollbar-width:thin; scrollbar-color:#f6d89c88 transparent; overflow-anchor:none
+        }
+        .large-table #lobby-players, .large-table .bet-waiting {
+            display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px;
+            padding:0 2px 6px; align-content:start; text-align:left
+        }
+        .large-table #screen-mobile-lobby .casino-frame { padding-top:21px }
+        .large-table #display-room-code { max-width:225px; margin-block:11px 17px }
+        .large-table .squad { padding-inline:9px }
+        .large-table .squad-head { padding-inline:3px }
+        .large-table .who {
+            min-width:0; display:grid; grid-template-columns:28px minmax(0,1fr); align-content:center;
+            gap:3px 8px; padding:8px 0; min-height:56px; line-height:1.15
+        }
+        .large-table .who .av { grid-row:1/3; --s:28px !important }
+        .large-table .who b { font-size:13px; overflow-wrap:anywhere; letter-spacing:0 }
+        .large-table .who .signal { display:none }
+        .large-table .who small { grid-column:2; justify-self:start; font-size:11px; font-weight:600; padding:0; background:none }
+        .large-table .who small:not(.ready) { color:#ffdda0 }
+        .large-table .who .crown svg { width:13px; height:13px }
+        .large-table .who.mine b { color:#ffe09e }
+        .large-table .invite { margin-bottom:10px }
+        .large-table .lobby-actions, .large-table #lobby-settings { margin-top:10px }
+        .large-table #msg-wait-host { margin-top:10px }
+        .large-table #screen-betting .panel { padding-block:16px }
+        .large-table .bet-waiting { gap:5px; max-height:clamp(90px,16svh,165px); margin-top:7px }
+        .large-table .mini { min-width:0; font-size:12px; padding:4px; gap:4px }
+        .large-table .mini .signal { width:6px; height:6px; flex:none; margin:0 }
+        .large-table .mini b { overflow-wrap:anywhere; flex:1; min-width:0 }
+        .large-table .mini.ok { color:#94f3d9 }
+        #bet-progress { font-size:13px; font-weight:700; color:var(--brass); margin:7px auto 0 }
+        #bet-progress:empty { display:none }
+        .large-table .strip { max-width:100%; min-width:0; overflow-anchor:none }
+        .large-table .seat b { max-width:114px }
+        #turn-position {
+            position:absolute; left:3%; top:1px; min-width:48px; color:#ffe7b0;
+            font-weight:700; font-size:13px; line-height:1; font-variant-numeric:tabular-nums
+        }
+        #turn-position::before { content:'Tour'; display:block; font-size:9px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:4px }
+        .large-table #distrib-buttons-container { max-height:clamp(164px,34svh,370px); padding:3px }
+        .large-table .distrib-row { gap:7px; padding:6px 7px; margin-bottom:6px; animation:none; border-radius:14px }
+        .large-table .distrib-row .av { --s:29px !important }
+        .large-table .distrib-row > div { flex:none; display:flex; gap:5px }
+        .large-table .distrib-name { white-space:normal; overflow-wrap:anywhere; font-size:14px }
+        .large-table .btn-give { padding-inline:8px; min-width:44px; margin:0; font-size:13px }
+        .large-table #drink-recap { max-height:clamp(158px,32svh,366px); align-content:start; padding:2px }
+        .large-table .rrow { gap:7px; padding:5px 8px; animation:none }
+        .large-table .rrow .nm { font-size:13px; white-space:normal; overflow-wrap:anywhere }
+        .large-table .rrow .nm small { line-height:1.25 }
+        .large-table .m-title { font-size:clamp(25px,8.4vw,36px); max-width:100%; overflow-wrap:anywhere }
+        .large-table .m-sub { max-width:360px; font-size:12px; margin-block:10px 12px; letter-spacing:.1em; overflow-wrap:anywhere }
+        .large-table .big-num { font-size:min(96px,14svh,calc(78vw / var(--digits,1))) }
+        .large-table .m-actions { margin-top:10px }
+        .large-table .m-actions .btn { padding:14px 6px; min-height:46px; font-size:13px; letter-spacing:.09em }
+        .large-table #btn-close-drink { margin:5px auto; max-width:100% }
+        .large-table #drink-modal-icon { font-size:44px; margin-bottom:6px }
+        .large-table #toast { width:max-content; max-width:90%; overflow-wrap:anywhere; font-size:13px }
+        .large-table .verdict, .large-table .evline { overflow-wrap:anywhere }
+        .large-table .arow .nm { white-space:normal; overflow-wrap:anywhere }
+        @media (max-width:359px) {
+            .large-table .who { grid-template-columns:22px minmax(0,1fr); gap:3px 6px }
+            .large-table .who .av { --s:22px !important }
+            .large-table #lobby-players { gap:0 7px }
+            .large-table .who b { font-size:12px }
+            .large-table .mini .signal { display:none }
+            .large-table .mini { font-size:11px }
+            #turn-position { left:0; font-size:12px; min-width:40px }
+        }
+        @media (max-height:680px) {
+            .large-table .bet-preview { --diameter:66px; margin:9px auto 20px }
+            .large-table #lobby-players { max-height:139px }
+            .large-table .squad-head, .large-table #btn-manage { min-height:44px }
+            .large-table #display-room-code { max-width:203px }
+        }
+        /* Réveillon 2027 · saphir et or champagne */
+        .night-only, .nye .ordinary { display:none }
+        body.nye {
+            --brass:#ffde9d;
+            --baize:radial-gradient(ellipse at 50% 34%,#254879,#122e56 47%,#091c39 76%,#060f25);
+            --lattice:repeating-linear-gradient(45deg,transparent 0 5px,#dfbd7e60 5.2px 6px),repeating-linear-gradient(-45deg,transparent 0 5px,#dfbd7e60 5.2px 6px),linear-gradient(130deg,#142c53,#224974 55%,#0b1c3e);
+            --night-sky:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22420%22%20viewBox%3D%220%200%20360%20420%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23ffe2a0%22%3E%3Cpath%20d%3D%22M27%2029l1.5%207%205%201-5%201-1.5%207-1.5-7-5-1%205-1zM306%2022l1%205%205%201-5%201-1%205-1-5-5-1%205-1zM325%20202l1.5%207%205%201-5%201-1.5%207-1.5-7-5-1%205-1zM28%20257l1%205%205%201-5%201-1%205-1-5-5-1%205-1zM245%2028l1%204%203%201-3%201-1%204-1-4-3-1%203-1z%22/%3E%3Cpath%20d%3D%22M82%2034l2%206%203-1-3-6zM28%20183l7%203-1%202-7-2zM303%20151l3-6%202%202-4%205zM341%2079l-6%201%201%203%205-2zM64%20202l2%205%202-2-2-5zM145%2018l4%204%202-2-5-3zM303%20264l6%201v2l-7-1z%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23e1efff%22%20opacity%3D%22.85%22%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2221%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%2270%22%20r%3D%221%22/%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%2224%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%22287%22%20cy%3D%2257%22%20r%3D%221.25%22/%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%2268%22%20r%3D%22.8%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2268%22%20r%3D%22.95%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%22136%22%20r%3D%221.25%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%22204%22%20r%3D%22.9%22/%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22172%22%20r%3D%22.8%22/%3E%3Ccircle%20cx%3D%22303%22%20cy%3D%22242%22%20r%3D%221.25%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%22297%22%20r%3D%22.95%22/%3E%3Ccircle%20cx%3D%22341%22%20cy%3D%22315%22%20r%3D%22.9%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%22351%22%20r%3D%221.1%22/%3E%3C/g%3E%3C/svg%3E");
+            background:#040b19
+        }
+        .nye .night-only { display:inline }
+        .nye #screen-home .casino-frame::after {
+            content:""; position:absolute; inset:6px; border-radius:inherit; pointer-events:none; z-index:-1;
+            background:var(--night-sky) center top / 100% 67% no-repeat
+        }
+        .nye .tagline { color:#ffe3a2; font-size:clamp(12px,3.8vw,17px); letter-spacing:.19em; text-shadow:0 2px 5px #051128 }
+        .nye .tagline::before, .nye .tagline::after { box-shadow:0 0 9px #ffcf79; width:6px; height:6px }
+        .nye .royal-name { filter:drop-shadow(0 3px 4px #010619c9) }
+        .nye .fireworks { position:absolute; pointer-events:none; top:12px; left:3%; width:94%; color:var(--brass); z-index:-1 }
+        .nye #screen-betting .panel { isolation:isolate }
+        .nye .royal-caption::before, .nye .royal-caption::after { width:21px }
+        .nye #screen-betting .fireworks { top:9px; opacity:.72 }
+        .nye #launch .fireworks { top:50%; transform:translate(-50%,-55%); width:min(94%,440px); left:50% }
+        .nye #launch { isolation:isolate; background:var(--night-sky) center / min(100%,470px) auto no-repeat, var(--baize) }
+        .nye .cloth-print { color:#ffdc95; opacity:.92 }
+        .nye .cloth::after {
+            content:""; position:absolute; inset:7px; z-index:-1; border-radius:inherit;
+            background:var(--night-sky) center / 100% 100% no-repeat; opacity:.42; pointer-events:none
+        }
+        .nye :is(.casino-frame,.sheet) .btn-ghost, .nye .sheet .sheet-x, .nye .casino-frame .field, .nye #nav-resume,
+        .nye .squad, .nye #lobby-settings, .nye #screen-betting .mini, .nye .score-badge, .nye .me-head, .nye .evline {
+            background:#06142ad9; box-shadow:inset 0 1px 5px #01091966
+        }
+        .nye .me-panel[data-state=me] .me-head { background:linear-gradient(120deg,#223d64,#0d1932) }
+        .nye #btn-start-game:disabled { background:#10233c; color:#d5e0f3 }
+        .nye .casino-frame .lead, .nye #screen-home .hint, .nye #msg-wait-host, .nye #btn-manage,
+        .nye #screen-betting .lead, .nye #screen-betting .limit-note, .nye #screen-betting .mini:not(.ok) { color:#d4e5ff }
+        .nye .sheet .sheet-box, .nye #mobile-distrib-modal, .nye #mobile-drink-modal { background:var(--baize) }
+        .nye .fullscreen-modal.sheet { background:#020817db }
+        .nye #mobile-distrib-modal .m-title.grad { color:#ffe4ae; background:none; filter:none }
+        .nye #topbar:has(.room-pill.on) { background:linear-gradient(#050e20 40%,#050e20e8 85%,transparent) }
+        .nye .seat:not(.on-turn), .nye #topbar button:not(.armed) { background-color:#101e35 }
+        .nye .action-dock { background:#050e20 }
+        .nye.lite .casino-frame, .nye.lite .cloth, .nye.lite #screen-betting .panel { background:#0d2345 }
+        @media (prefers-reduced-motion:no-preference) {
+            .nye:not(.lite) .bloom { transform-origin:0 0; animation:burst-open .95s cubic-bezier(.15,.65,.25,1) .18s both }
+            .nye:not(.lite) .bloom.delayed { animation-delay:.48s }
+            @keyframes burst-open {
+                from { transform:scale(.12); opacity:0 }
+                42% { opacity:1 }
+                to { transform:scale(1); opacity:.92 }
+            }
+        }
 </style>
 </head>
 <body>
@@ -1008,6 +1138,35 @@
             <stop offset=".46" stop-color="#fff" stop-opacity="0"/>
             <stop offset="1" stop-color="#101525" stop-opacity=".26"/>
         </linearGradient>
+        <radialGradient id="flash">
+            <stop stop-color="#fffadf" stop-opacity=".85"/>
+            <stop offset=".19" stop-color="#ffce76" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#ffc16c" stop-opacity="0"/>
+        </radialGradient>
+        <g id="spark-trail">
+            <g stroke="currentColor" stroke-linecap="round" fill="none">
+                <path d="M0 -7 Q-2 -26 0 -43 M0 -47 L1 -50" stroke-width="1.25"/>
+                <path d="M2 -5 Q6 -13 7 -27 M9 -32 L10 -35" stroke-width=".85" opacity=".8"/>
+                <path d="M4 -9 Q13 -22 18 -38" stroke-width="1.45" stroke-dasharray="14 3 6 4 2"/>
+            </g>
+            <circle cy="-52" r="1.4" fill="#ffefbf"/>
+            <path d="M14 -33l1 -4 1 4 3 1 -3 1 -1 4 -1 -4 -3 -1z" fill="#fff9dc"/>
+            <circle cx="7" cy="-41" r=".95" fill="#fff6d5"/>
+        </g>
+        <g id="burst">
+            <circle r="49" fill="url(#flash)"/>
+            <use href="#spark-trail"/>
+            <use href="#spark-trail" transform="rotate(36) scale(.8)"/>
+            <use href="#spark-trail" transform="rotate(72)"/>
+            <use href="#spark-trail" transform="rotate(108) scale(.86)"/>
+            <use href="#spark-trail" transform="rotate(144)"/>
+            <use href="#spark-trail" transform="rotate(180) scale(.87)"/>
+            <use href="#spark-trail" transform="rotate(216)"/>
+            <use href="#spark-trail" transform="rotate(252) scale(.85)"/>
+            <use href="#spark-trail" transform="rotate(288)"/>
+            <use href="#spark-trail" transform="rotate(324) scale(.78)"/>
+            <path d="M0 -14Q1 -1 11 0Q1 1 0 14Q-1 1 -11 0Q-1 -1 0 -14" fill="#fff9d8"/>
+        </g>
         <g id="chip-art">
             <circle cx="50" cy="50" r="49.6" fill="currentColor"/>
             <circle cx="50" cy="50" r="44.5" stroke="#fff1d2" stroke-width="9.6" stroke-dasharray="9.3 14" stroke-dashoffset="4.65" fill="none"/>
@@ -1092,10 +1251,20 @@
                             <path d="M29 115l-20-6 20 2M42 129l-24 2 22-6M52 139l-14 6 12-10" fill="#edc16e" stroke="none"/>
                         </g>
                     </defs>
+                    <g class="night-only" color="#ffda8b">
+                        <g transform="translate(52 62) rotate(10)"><g class="bloom"><use href="#burst"/></g></g>
+                        <g transform="translate(306 53) scale(.9)"><g class="bloom delayed"><use href="#burst"/></g></g>
+                        <g color="#b4dbff" opacity=".8">
+                            <g transform="translate(37 127) scale(.41)"><g class="bloom delayed"><use href="#burst"/></g></g>
+                            <g transform="translate(326 121) scale(.48)"><g class="bloom"><use href="#burst"/></g></g>
+                        </g>
+                    </g>
+                    <g class="ordinary">
                     <g opacity=".8"><use href="#flourish"/><use href="#flourish" transform="translate(360) scale(-1 1)"/></g>
                     <use href="#glint" transform="translate(45 46) scale(.75)"/>
                     <use href="#glint" transform="translate(290 38)"/>
                     <use href="#glint" transform="translate(320 56) scale(.45)"/>
+                    </g>
                     <ellipse cx="180" cy="169" rx="156" ry="29" fill="url(#table-shadow)"/>
                     <g class="fan-left">
                         <g transform="translate(85 23) rotate(-15 50 71)">
@@ -1147,7 +1316,7 @@
                         <use href="#wing"/><use href="#wing" transform="translate(333) scale(-1 1)"/>
                     </svg>
                 </h1>
-                <div class="tagline">Blackjack entre amis</div>
+                <div class="tagline"><span class="ordinary">Blackjack entre amis</span><span class="night-only">Réveillon 2027</span></div>
             </div>
             <div class="welcome-actions">
                 <button id="nav-resume" class="btn" hidden><svg class="line-icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span>Reprendre ma partie<small id="resume-info"></small></span><svg class="line-icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
@@ -1158,7 +1327,7 @@
             <footer>
                 <p class="hint">Avec ou sans alcool, tu peux toujours passer.</p>
                 <div class="home-options">
-                    <button id="version" class="v-link">V1.3.2 · Nouveautés</button>
+                    <button id="version" class="v-link">V1.3.3 · Nouveautés</button>
                     <button id="home-ambience" class="v-link" aria-haspopup="dialog"><svg class="line-icon music" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-3v13M9 9l12-3M9 17a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Zm12-2a3.5 3 0 1 1-7 1 3.5 3 0 0 1 7-1Z"/></svg> Ambiance</button>
                 </div>
             </footer>
@@ -1168,7 +1337,11 @@
     <!-- CRÉER UNE TABLE -->
     <section id="screen-create" class="screen">
         <div class="wrap"><div class="panel casino-frame">
-            <div class="royal-caption">Blackout 21</div>
+            <svg class="fireworks night-only" viewBox="0 0 360 110" aria-hidden="true">
+                <g transform="translate(42 46) scale(.74)"><g class="bloom"><use href="#burst"/></g></g>
+                <g transform="translate(318 46) scale(.74)"><g class="bloom delayed"><use href="#burst"/></g></g>
+            </svg>
+            <div class="royal-caption"><span class="ordinary">Blackout 21</span><span class="night-only">Réveillon 2027</span></div>
             <h2>Créer une table</h2>
             <p class="lead">Tu seras l’hôte de la table.</p>
             <div class="profile" id="profile-create">
@@ -1185,7 +1358,11 @@
     <!-- REJOINDRE -->
     <section id="screen-join" class="screen">
         <div class="wrap"><div class="panel casino-frame">
-            <div class="royal-caption">Blackout 21</div>
+            <svg class="fireworks night-only" viewBox="0 0 360 110" aria-hidden="true">
+                <g transform="translate(42 46) scale(.74)"><g class="bloom"><use href="#burst"/></g></g>
+                <g transform="translate(318 46) scale(.74)"><g class="bloom delayed"><use href="#burst"/></g></g>
+            </svg>
+            <div class="royal-caption"><span class="ordinary">Blackout 21</span><span class="night-only">Réveillon 2027</span></div>
             <h2>Rejoindre une table</h2>
             <p class="lead">Entre ton pseudo et le code à 4 lettres.</p>
             <div class="profile" id="profile-join">
@@ -1204,6 +1381,10 @@
     <!-- LOBBY D'ATTENTE -->
     <section id="screen-mobile-lobby" class="screen">
         <div class="wrap"><div class="panel casino-frame">
+            <svg class="fireworks night-only" viewBox="0 0 360 110" aria-hidden="true">
+                <g transform="translate(42 46) scale(.74)"><g class="bloom"><use href="#burst"/></g></g>
+                <g transform="translate(318 46) scale(.74)"><g class="bloom delayed"><use href="#burst"/></g></g>
+            </svg>
             <div class="royal-caption">Code de la table</div>
             <div id="display-room-code" role="img"></div>
             <div class="invite">
@@ -1241,6 +1422,10 @@
     <section id="screen-betting" class="screen">
         <div class="wrap"><div class="panel">
             <div id="bet-event"></div>
+            <svg class="fireworks night-only" viewBox="0 0 360 110" aria-hidden="true">
+                <g transform="translate(42 46) scale(.74)"><g class="bloom"><use href="#burst"/></g></g>
+                <g transform="translate(318 46) scale(.74)"><g class="bloom delayed"><use href="#burst"/></g></g>
+            </svg>
             <div class="royal-caption" id="bet-round"></div>
             <h2>Place ta mise</h2>
             <p class="lead" style="margin-bottom:0;">En gorgées <span id="bet-max-note"></span></p>
@@ -1252,6 +1437,7 @@
                 <div id="bet-accepted-msg" class="status-success" style="display:none;">✓ Mise validée<small>En attente des autres joueurs…</small></div>
             </div>
             <p class="limit-note">Les gorgées comptent dans le jeu. Tu peux toujours passer.</p>
+            <p id="bet-progress" role="status"></p>
             <div id="bet-waiting" class="bet-waiting"></div>
         </div></div>
     </section>
@@ -1275,6 +1461,7 @@
             <div class="rail">
                 <div class="cloth">
                     <div class="felt" id="felt">
+                        <span id="turn-position" hidden></span>
                         <div class="dealer-heading">
                             <svg viewBox="0 0 42 42" width="32" height="32" aria-hidden="true">
                                 <circle cx="21" cy="21" r="20" fill="#07211e" stroke="currentColor"/>
@@ -1298,7 +1485,7 @@
                             <path d="M0 31 Q180 101 360 31" stroke-dasharray="2 4"/>
                         </g>
                         <path d="M174 25l6-8 6 8-6 8zM159 24l3-4 3 4-3 4zm36 0 3-4 3 4-3 4z" fill="currentColor"/>
-                        <text text-anchor="middle" fill="currentColor" letter-spacing="3.2" font-size="12" font-weight="700"><textPath href="#letter-arc" startOffset="50%" dy="0">♠  BLACKOUT 21  ♠</textPath></text>
+                        <text text-anchor="middle" fill="currentColor" letter-spacing="3.2" font-size="12" font-weight="700"><textPath id="table-inscription" href="#letter-arc" startOffset="50%" dy="0">♠  BLACKOUT 21  ♠</textPath></text>
                     </svg>
                     <div id="spec-note" class="spec-note" style="display:none;">Tu regardes cette manche. Tu joues dès la prochaine.</div>
                     <div id="me-panel" class="me-panel" data-state="wait">
@@ -1345,7 +1532,11 @@
     </div>
 </div>
 <div id="launch" class="fullscreen-modal" role="dialog" aria-modal="true" aria-label="Début de partie">
-    <div class="eyebrow">Début de partie</div>
+    <div class="eyebrow"><span class="ordinary">Début de partie</span><span class="night-only">Réveillon 2027</span></div>
+            <svg class="fireworks night-only" viewBox="0 0 360 110" aria-hidden="true">
+                <g transform="translate(42 46) scale(.74)"><g class="bloom"><use href="#burst"/></g></g>
+                <g transform="translate(318 46) scale(.74)"><g class="bloom delayed"><use href="#burst"/></g></g>
+            </svg>
     <div id="launch-digit" aria-live="assertive"></div>
     <button id="cancel-launch" class="btn btn-ghost">Annuler le départ</button>
 </div>
@@ -1365,6 +1556,7 @@
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div class="release"><b>V1.3.3 · Réveillon 2027</b>À 16, suivez les mises et le tour de chaque joueur. Toute la table figure sur le récap partagé. Le tapis passe au bleu nuit et or les 31 décembre et 1er janvier.</div>
         <div class="release"><b>V1.3.2 · Casino Royale</b>L’ardoise compte toutes les gorgées reçues pendant la manche. La mise maximale choisie par l’hôte reste en vigueur.</div>
         <div class="release"><b>V1.3.1 · Casino Royale</b>L’accueil et le salon reprennent les couleurs de la table. Le code s’affiche sur quatre cartes et le jeton de ta mise reste centré quand tu changes de montant.</div>
         <div class="release"><b>V1.3 · Casino Royale</b>Les cartes sortent du sabot, un halo indique qui joue et la banque retourne sa carte en 3D. Ouvre Ambiance pour choisir les sons, la musique et le mode allégé.</div>
@@ -1482,6 +1674,23 @@
     const dbGet = async code => normalize((await rt.get(roomRef(code))).val());
     let offset = 0, connected = false, watching = false;
     const now = () => Date.now() + offset;
+    // Décor du 31 décembre et du 1er janvier, heure de Paris, sans modifier la partie.
+    const eveOpens=Date.parse('2026-12-31T00:00:00+01:00');
+    const eveCloses=Date.parse('2027-01-02T00:00:00+01:00');
+    const isReveillon=at=>at>=eveOpens && at<eveCloses;
+    let celebrating=false, editionTimer;
+    function syncEdition() {
+        clearTimeout(editionTimer);
+        const at=now();
+        celebrating=isReveillon(at);
+        document.body.classList.toggle('nye',celebrating);
+        document.getElementById('table-inscription').textContent=celebrating ? '✦ RÉVEILLON 2027 ✦' : '♠  BLACKOUT 21  ♠';
+        const next=at<eveOpens ? eveOpens : eveCloses;
+        if (at<next) editionTimer=setTimeout(syncEdition,Math.min(next-at,86400000));
+    }
+    syncEdition();
+    document.addEventListener('visibilitychange',syncEdition);
+    addEventListener('pageshow',syncEdition);
     const stamp = () => rt.serverTimestamp();
     // Un retour vide refuse la décision. Firebase réexécute le calcul en cas de concurrence.
     async function change(decide, ref = roomRef()) {
@@ -2141,12 +2350,19 @@
                 if (!currentRoomCode) return toast('Aucun code disponible. Réessaie.');
             } else {
                 if (!await dbGet(code)) return toast('Table introuvable.');
-                const ok = await change(d => {
+                const join = () => change(d => {
                     if (members(d).includes(name) || !d.players.length) return;
                     const key = ['waiting','finished'].includes(d.status) ? 'players' : 'queue';
                     return { [key]: [...d[key],name], profiles:{...d.profiles, [name]:profile},
                         ready:{...d.ready,[name]:null}, launchAt:null };
                 }, roomRef(code));
+                // Si les arrivées concurrentes ont épuisé les tentatives de Firebase,
+                // réessayer une seule fois après un décalage. Ne pas rejouer une erreur réseau.
+                const ok = await join().catch(async error => {
+                    if (error?.message!=='maxretry' && error?.code!=='MAXRETRY') throw error;
+                    await new Promise(resolve=>setTimeout(resolve,150+Math.random()*350));
+                    return join();
+                });
                 if (!ok) return toast('Pseudo déjà pris ou table fermée.');
                 currentRoomCode = code;
             }
@@ -2159,6 +2375,8 @@
     }
     const createRoom = () => enter(true), joinRoom = () => enter(false);
     const members = d => [...d.players, ...d.queue];
+    // Seuil de présentation uniquement. Toute la table joue avec les mêmes règles.
+    const largeTable = d => d.players.length > 6;
     const presence = (d,p) => {
         const links = Object.values(d.links?.[p] || {});
         return links.includes('on') ? 'on' : links.length ? 'away' : 'off';
@@ -2214,7 +2432,7 @@
         }
         saveSession(); keepAwake(); setRoomCode(currentRoomCode);
         showScreen('screen-mobile-lobby');
-        rt.onValue(rt.ref(rdb,'.info/serverTimeOffset'), s => { offset = s.val() || 0; refresh(); });
+        rt.onValue(rt.ref(rdb,'.info/serverTimeOffset'), s => { offset = s.val() || 0; syncEdition(); refresh(); });
         rt.onValue(roomRef(), snap => {
             if (leaving) return;
             const data = normalize(snap.val());
@@ -2241,7 +2459,7 @@
                 messages.push(p + ' est de retour');
         }
         if (old.host !== d.host) messages.push(d.host === myPseudo ? '👑 Tu es l’hôte' : '👑 ' + d.host + ' reprend la table');
-        if (messages.length) toast(messages.join(' · '));
+        if (messages.length) toast(messages.length>3 ? `${after.length} joueurs à table` : messages.join(' · '));
     }
     let missingHost = '', missingSince = 0, election, electing = false;
     const candidate = d => d.players.find(p => presence(d,p) === 'on');
@@ -2312,7 +2530,7 @@
         else if (d.status === 'distributing' && Object.values(d.poolToGive).some(v => v>0))
             return {label:'Terminer les distributions'};
     }
-    function updateHostBar(d) {
+    function updateHostBar(d, opening=false) {
         $('btn-players').dataset.host=String(isHost);
         $('player-total').textContent=d.players.length;
         $('btn-players').setAttribute('aria-label',`Joueurs et hôte · ${d.players.length} à table`);
@@ -2321,6 +2539,7 @@
         b.style.display = info ? 'block' : 'none';
         if (!info || hostArmed !== info.label) hostArmed = false;
         if (info) b.textContent = hostArmed ? 'Confirmer · ' + info.label : info.label;
+        if (!opening && $('players-modal').style.display!=='flex') return;
         $('roster').innerHTML = members(d).map(p => {
             const can = isHost && p !== myPseudo && d.players.includes(p) && presence(d,p) === 'on';
             const removable = isHost && d.status==='waiting' && !d.launchAt && p!==myPseudo;
@@ -2336,7 +2555,7 @@
     }
     $('btn-manage').onclick = $('btn-players').onclick = $('manage-distrib').onclick = () => {
         if (!localRoomData) return;
-        removing = transfer = ''; hostArmed = false; updateHostBar(localRoomData); openModal('players-modal');
+        removing = transfer = ''; hostArmed = false; updateHostBar(localRoomData,true); openModal('players-modal');
     };
     $('roster').onclick = async e => {
         const button = e.target.closest('[data-crown],[data-remove]');
@@ -2804,6 +3023,12 @@
         const kindOf = p => stampsOn ? ((judge(data, p, dh) || {}).kind || null) : null;
 
         // --- Joueurs à la table ---
+        const position=$('turn-position');
+        position.hidden=!(largeTable(data) && st==='playing' && players[data.currentTurnIndex]);
+        if (!position.hidden) {
+            position.textContent=(data.currentTurnIndex+1)+'/'+players.length;
+            position.setAttribute('aria-label',`Tour ${data.currentTurnIndex+1} sur ${players.length}`);
+        }
         const strip = $('table-strip');
         strip.innerHTML = players.map((p, i) => {
             const stt = data.playerStates && data.playerStates[p], turn = st === 'playing' && i === data.currentTurnIndex;
@@ -2823,7 +3048,14 @@
             const tbar = turn ? `<div class="tbar on run" style="--dur:${TURN_MS}ms"><i style="animation-delay:-${elapsed}ms"></i></div>` : '';
             return `<div class="${cls}"${E ? ` style="--evc:${E.color}"` : ''}>${kind ? `<span class="seat-tag ${kind}">${OUTCOME_LABEL[kind]}</span>` : ''}${avatar(p, 36)}<div><b>${signal(data,p)}${esc(p)}</b><span class="sc">${icon} ${sc}</span><small> · Mise ${bet}${got > 0 ? ` <i>· reçu ${got}</i>` : ''}</small>${badge ? `<span class="sb">${badge}</span>` : ''}</div>${tbar}</div>`;
         }).join('');
-        if (turnInfo && turnInfo.fresh) strip.querySelector('.seat.on-turn')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+        if (turnInfo?.fresh) {
+            const seat=strip.querySelector('.seat.on-turn');
+            if (seat && strip.scrollWidth>strip.clientWidth) {
+                // Seule la rangée de joueurs se déplace. Les boutons restent à portée du pouce.
+                const a=seat.getBoundingClientRect(), b=strip.getBoundingClientRect();
+                strip.scrollTo({left:strip.scrollLeft+a.left-b.left+(a.width-b.width)/2,behavior:reduced?'auto':'smooth'});
+            }
+        }
 
         // --- Événement : bannière, ambiance, tapis ---
         renderEventBanner($('active-event-banner'), data);
@@ -2907,7 +3139,7 @@
             const nextP = players[(players.indexOf(me) + 1) % players.length];
             if (evk === 'roulette') line = data.eventTarget === me ? '🎯 Cible de la roulette : tu reçois les gains à distribuer' : `🎯 ${data.eventTarget} encaisse les gorgées des gagnants`;
             else if (evk === 'happy_hour') line = '🍻 Happy hour : ta mise compte double';
-            else if (evk === 'duel') line = leaders.includes(me) ? `⚔️ Tu mènes le duel avec ${sc}` : leaders.length ? `⚔️ ${leaders.join(' & ')} ${leaders.length > 1 ? 'mènent' : 'mène'} le duel` : '⚔️ Vise le meilleur score : seul lui distribue';
+            else if (evk === 'duel') line = leaders.includes(me) ? `⚔️ Tu mènes le duel avec ${sc}` : leaders.length>3 ? `⚔️ ${leaders.length} joueurs en tête à ${calculateScore(data.playerHands[leaders[0]])}` : leaders.length ? `⚔️ ${leaders.join(' & ')} ${leaders.length > 1 ? 'mènent' : 'mène'} le duel` : '⚔️ Vise le meilleur score : seul lui distribue';
             else if (evk === 'bank_bust') line = '💸 Si la banque saute, les gains sont doublés';
             else if (evk === 'tournee') line = '🥂 Tournée générale : +1 gorgée pour toi, quoi qu\'il arrive';
             else if (evk === 'sans_pitie') line = '💀 Une égalité avec la banque = perdu';
@@ -2949,9 +3181,12 @@
                     $('distrib-modal-title').textContent = isDuelWinner ? 'VAINQUEUR DU DUEL ⚔️' : 'BINGO 🎉';
                     $('distrib-big').textContent = myAmountToGive;
                     $('distrib-modal-text').textContent = myAmountToGive > 1 ? 'GORGÉES À DONNER' : 'GORGÉE À DONNER';
-                    if (distribOpened !== rn) { distribOpened = rn; burst(150); buzz([80, 40, 80, 40, 200]); sfx.win(); }
+                    if (distribOpened !== rn) { distribModal.scrollTop=0; distribOpened = rn; burst(150); buzz([80, 40, 80, 40, 200]); sfx.win(); }
 
-                    const btnContainer = $('distrib-buttons-container'); btnContainer.innerHTML = "";
+                    const btnContainer = $('distrib-buttons-container');
+                    const scroll=btnContainer.dataset.round===String(rn) ? btnContainer.scrollTop : 0;
+                    btnContainer.dataset.round=String(rn);
+                    btnContainer.innerHTML = "";
                     data.players.filter(p => p !== me).forEach((p, i) => {
                         const got = (data.receivedSips && data.receivedSips[p]) || 0;
                         const row = document.createElement('div');
@@ -2963,11 +3198,12 @@
                             </div>`;
                         btnContainer.appendChild(row);
                     });
+                    btnContainer.scrollTop=scroll;
                 } else {
                     $('distrib-modal-title').textContent = "PAUSE ⏳";
                     $('distrib-big').textContent = "";
                     const waitingOn = Object.entries(data.poolToGive || {}).filter(([, v]) => v > 0).map(([p, v]) => `${p} (${v})`);
-                    $('distrib-modal-text').textContent = `${waitingOn.join(', ')} distribue${waitingOn.length > 1 ? 'nt' : ''}…`;
+                    $('distrib-modal-text').textContent = waitingOn.length>3 ? `${waitingOn.length} joueurs distribuent encore` : `${waitingOn.join(', ')} distribue${waitingOn.length > 1 ? 'nt' : ''}…`;
                     $('distrib-buttons-container').innerHTML = "";
                 }
             } else if (isHost) {
@@ -3005,6 +3241,8 @@
         renderVerdict($('drink-verdict'), data);
 
         const label = BONUS_LABEL[data.activeEvent] || 'bonus';
+        $('drink-recap').scrollTop=0;
+        drinkModal.scrollTop=0;
         const rows = [...data.players].sort((a, b) => ((data.receivedSips && data.receivedSips[b]) || 0) - ((data.receivedSips && data.receivedSips[a]) || 0));
         $('drink-recap').innerHTML = rows.map(p => {
             const k = (judge(data, p, data.dealerHand) || {}).kind, n = (data.receivedSips && data.receivedSips[p]) || 0, b = (data.bonusSips && data.bonusSips[p]) || 0;
@@ -3057,37 +3295,44 @@
     async function shareRecap() {
         const d = localRoomData; if (!d) return;
         const { rows, rounds, titles } = ardoiseData(d);
-        const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+        const step=rows.length>6 ? 92 : 124;
+        const W = 1080, H = Math.max(1350, 290 + rows.length*step + 291), c = document.createElement('canvas'); c.width = W; c.height = H;
         const g = c.getContext('2d');
         try { await Promise.race([Promise.all([document.fonts.load('900 80px Unbounded'), document.fonts.load('800 36px Outfit')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
-        const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#1b0c36'); bg.addColorStop(1, '#06050c');
+        const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, celebrating?'#183a6b':'#1b0c36'); bg.addColorStop(1, celebrating?'#061329':'#06050c');
         g.fillStyle = bg; g.fillRect(0, 0, W, H);
-        [[160, 120, 620, 'rgba(255,46,147,.45)'], [940, 1220, 680, 'rgba(139,92,255,.5)']].forEach(([x, y, r, col]) => {
+        [[160, 120, 620, celebrating?'#517cb85c':'rgba(255,46,147,.45)'], [940, H-130, 680, celebrating?'#dba75632':'rgba(139,92,255,.5)']].forEach(([x, y, r, col]) => {
             const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
         });
         g.textAlign = 'center'; g.fillStyle = '#fff';
-        g.font = '900 96px Unbounded, system-ui, sans-serif'; g.fillText('BLACKOUT 21', W / 2, 150);
-        g.font = '800 34px Outfit, system-ui, sans-serif'; g.fillStyle = '#b8b4d6';
+        if (celebrating) {
+            g.strokeStyle='#e3bd78'; g.lineWidth=3;
+            g.beginPath(); g.roundRect(24,22,W-48,H-44,32); g.stroke();
+            g.font='bold 30px Georgia, serif'; g.fillStyle='#ffdc99';
+            g.fillText('✦  RÉVEILLON 2027  ✦', W/2, 60);
+        }
+        g.font = '900 96px Unbounded, system-ui, sans-serif'; g.fillText('BLACKOUT 21', W / 2, 155, W - 150);
+        g.font = '800 34px Outfit, system-ui, sans-serif'; g.fillStyle = celebrating?'#d4e5ff':'#b8b4d6';
         g.fillText(`L'ARDOISE · ${rounds} MANCHE${rounds > 1 ? 'S' : ''} · TABLE ${currentRoomCode}`, W / 2, 210);
         let y = 290;
-        rows.slice(0, 6).forEach((r, i) => {
-            g.fillStyle = i === 0 ? 'rgba(255,46,147,.18)' : 'rgba(255,255,255,.05)';
-            g.beginPath(); g.roundRect(70, y - 50, W - 140, 104, 26); g.fill();
-            g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '800 44px Outfit, system-ui, sans-serif'; g.fillText(r.p, 110, y + 14);
+        rows.forEach((r, i) => {
+            g.fillStyle = i === 0 ? (celebrating?'#ffde9d33':'rgba(255,46,147,.18)') : 'rgba(255,255,255,.05)';
+            g.beginPath(); g.roundRect(70, y - step*.41, W - 140, step*.84, 22); g.fill();
+            g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = '800 44px Outfit, system-ui, sans-serif'; g.fillText(r.p, 110, y + 14, 375);
             // bâtons
             g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round';
-            let x = 420; const grp = Math.min(Math.floor(r.drank / 5), 5), rest = r.drank % 5;
-            for (let k = 0; k < grp; k++) { for (let l = 0; l < 4; l++) { g.beginPath(); g.moveTo(x + l * 12, y - 24); g.lineTo(x + l * 12, y + 26); g.stroke(); } g.beginPath(); g.moveTo(x - 6, y + 18); g.lineTo(x + 46, y - 14); g.stroke(); x += 74; }
+            let x = 518; const grp = Math.min(Math.floor(r.drank / 5), 5), rest = r.drank % 5;
+            for (let k = 0; k < grp; k++) { for (let l = 0; l < 4; l++) { g.beginPath(); g.moveTo(x + l * 12, y - 24); g.lineTo(x + l * 12, y + 26); g.stroke(); } g.beginPath(); g.moveTo(x - 6, y + 18); g.lineTo(x + 46, y - 14); g.stroke(); x += 58; }
             if (grp < 5) for (let l = 0; l < rest; l++) { g.beginPath(); g.moveTo(x + l * 12, y - 24); g.lineTo(x + l * 12, y + 26); g.stroke(); }
-            g.textAlign = 'right'; g.font = '900 54px Unbounded, system-ui, sans-serif'; g.fillStyle = i === 0 ? '#ffb020' : '#fff'; g.fillText(String(r.drank), W - 110, y + 20);
-            y += 124;
+            g.textAlign = 'right'; g.font = '900 54px Unbounded, system-ui, sans-serif'; g.fillStyle = i === 0 ? '#ffb020' : '#fff'; g.fillText(String(r.drank), W - 110, y + 20, 158);
+            y += step;
         });
         g.textAlign = 'center'; y = Math.max(y + 30, 1020);
         titles.slice(0, 3).forEach((t, i) => {
             g.font = '800 38px Outfit, system-ui, sans-serif'; g.fillStyle = '#fff';
-            g.fillText(`${t.ico} ${t.t} : ${t.p}`, W / 2, y + i * 62);
+            g.fillText(`${t.ico} ${t.t} · ${t.p}`, W / 2, y + i * 62, W - 140);
         });
-        g.font = '700 28px Outfit, system-ui, sans-serif'; g.fillStyle = '#8d8aa3'; g.fillText('Bois avec modération.', W / 2, H - 50);
+        g.font = '700 28px Outfit, system-ui, sans-serif'; g.fillStyle = celebrating?'#c5d6ef':'#8d8aa3'; g.fillText('Bois avec modération.', W / 2, H - 50);
         c.toBlob(async blob => {
             if (!blob) return;
             const file = new File([blob], 'blackout21-recap.png', { type: 'image/png' });
@@ -3109,7 +3354,7 @@
         $('lobby-players').innerHTML = data.players.map(p => {
             const ok = ready(data,p), online = presence(data,p)==='on';
             const label = !online ? states[presence(data,p)] : ok ? '✓ Prêt' : 'En attente';
-            return `<div class="who${previousSeats.has(joined(p)) || !online ? '' : ' arrival'}">${avatar(p,36)}
+            return `<div class="who${p===myPseudo?' mine':''}${previousSeats.has(joined(p)) || !online ? '' : ' arrival'}">${avatar(p,36)}
                 <b>${signal(data,p)}${esc(p)}${p===myPseudo?' · toi':''}
                 ${p===data.host?'<em class="crown" role="img" aria-label="Hôte"><svg class="line-icon crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5zM6 20h12"/></svg></em>':''}</b>
                 <small class="${ok?'ready':''}">${label}</small></div>`;
@@ -3127,9 +3372,14 @@
         toggle.textContent = data.ready[myPseudo] ? '✓ Prêt · Annuler' : 'Je suis prêt';
         const outdated = data.players.some(p => p!==data.host && !data.profiles[p] && !data.ready[p]);
         $('msg-wait-host').textContent = isHost && outdated ?
-            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.2.' : isHost ?
+            'Si le bouton « Je suis prêt » manque, rechargez la page pour passer en V1.3.3.' : isHost ?
             (data.players.length<2 ? 'Invite un ami pour commencer.' : canLaunch(data) ? 'Tout le monde est prêt !' : 'Chaque joueur doit être en ligne et prêt.') :
             (data.ready[myPseudo] ? data.host + ' lancera la partie.' : 'Indique quand tu es prêt à jouer.');
+        if (isHost && !outdated && largeTable(data) && count<data.players.length) {
+            const missing=data.players.filter(p=>!ready(data,p));
+            const rest=missing.length>2 ? ` et ${missing.length-2} autre${missing.length>3?'s':''}` : '';
+            $('msg-wait-host').textContent='En attente de '+missing.slice(0,2).join(', ')+rest+'.';
+        }
         const set = getSettings(data), s1 = $('seg-intensity'), s2 = $('seg-maxbet');
         $('settings-summary').textContent = `${({chill:'Chill',soiree:'Soirée',chaos:'Chaos'})[set.intensity]} · Mise max ${set.maxBet}`;
         [...s1.children,...s2.children].forEach(b => b.disabled = !isHost);
@@ -3137,6 +3387,27 @@
         [...s2.children].forEach(b => b.classList.toggle('on', b.dataset.v === String(set.maxBet)));
         s1.classList.toggle('ro', !isHost); s2.classList.toggle('ro', !isHost);
         $('set-hint').textContent = INTENSITY[set.intensity].hint;
+    }
+
+    // Le compteur inclut les participants à cette manche. Les spectateurs jouent à la suivante.
+    function showBets(data, spectating=false) {
+        const players=data.players, paid=p=>!!data.bets[p];
+        const waiting=players.filter(p=>!paid(p));
+        const count=players.length-waiting.length;
+        const progress=`${count}/${players.length} mise${count!==1?'s':''} validée${count!==1?'s':''}`;
+        const large=largeTable(data);
+        if (spectating) $('spec-status').textContent=large?progress:'Les joueurs posent leurs mises…';
+        else $('bet-progress').textContent=large?progress:'';
+        const list=$(spectating?'spec-bet-waiting':'bet-waiting');
+        const order=large?[...waiting,...players.filter(paid)]:players;
+        list.innerHTML=order.map(p=>{
+            const ok=paid(p);
+            return `<span class="mini${ok?' ok':''}">${avatar(p,22)}${signal(data,p)}<b>${esc(p)}</b> ${ok?'✓':'…'}</span>`;
+        }).join('');
+        if (list.dataset.round!==String(data.roundNo)) {
+            list.dataset.round=String(data.roundNo);
+            list.scrollTop=0;
+        }
     }
 
     function renderBetting(data, rn) {
@@ -3148,10 +3419,7 @@
         if (!betConfirmed) chips().forEach((b, i) => { b.disabled = i + 1 > max; });
         $('bet-max-note').textContent = max < 10 ? `(max ${max})` : '';
         renderEventBanner($('bet-event'), data);
-        $('bet-waiting').innerHTML = data.players.map(p => {
-            const ok = !!(data.bets && data.bets[p]);
-            return `<span class="mini${ok ? ' ok' : ''}">${avatar(p, 22)}${signal(data,p)}${esc(p)} ${ok ? '✓' : '…'}</span>`;
-        }).join('');
+        showBets(data);
         if (isHost && data.players.length && data.players.every(p => data.bets && data.bets[p])) dealCards(rn);
     }
 
@@ -3181,6 +3449,7 @@
     function handleStateChange(data) {
         const queue = data.queue || [], inQueue = queue.includes(myPseudo);
         isHost = data.host === myPseudo;
+        document.body.classList.toggle('large-table',largeTable(data));
         const st = data.status, rn = data.roundNo;
         if (st!==prevStatus && st!=='waiting') closeModal('ambience-modal');
         elect(data);
@@ -3206,8 +3475,7 @@
         } else if (st === "betting") {
             if (inQueue) {
                 showScreen('screen-spectate');
-                $('spec-status').textContent = 'Les joueurs posent leurs mises…';
-                $('spec-bet-waiting').innerHTML = data.players.map(p => `<span class="mini${data.bets && data.bets[p] ? ' ok' : ''}">${avatar(p, 22)}${signal(data,p)}${esc(p)} ${data.bets && data.bets[p] ? '✓' : '…'}</span>`).join('');
+                showBets(data,true);
             } else renderBetting(data, rn);
             maybePlayStage(data, rn);
         } else if (st === "playing") {

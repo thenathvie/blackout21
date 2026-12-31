@@ -158,6 +158,127 @@ function checkWager(){
  assert.equal(nodes['bet-prompt'].hidden,false)
  console.log('PASS wager 1–10, rapid selections, confirmation, reduced motion, reset')
 }
+async function checkReveillon(){
+ const resetTime=simTime
+ pending=[]
+ simTime=Date.parse('2026-12-30T22:59:59.999Z')
+ const clock=device(393,852)
+ assert.equal(clock.run('celebrating'),false)
+ await advance(1)
+ assert.equal(clock.run('celebrating'),true)
+ assert(clock.nodes['table-inscription'].textContent.includes('2027'))
+ assert(clock.run("isReveillon(Date.parse('2026-12-31T23:00:00Z'))"))
+ assert(clock.run("isReveillon(Date.parse('2027-01-01T22:59:59.999Z'))"))
+ simTime=Date.parse('2027-01-01T22:59:59.999Z')
+ clock.run('syncEdition()')
+ await advance(1)
+ assert.equal(clock.run('celebrating'),false)
+ assert(clock.nodes['table-inscription'].textContent.includes('BLACKOUT 21'))
+ simTime=resetTime
+ pending=[]
+ console.log('PASS Paris time: New Year theme opens, stays on through midnight and resets automatically')
+}
+
+// Seize téléphones sur la même table, dont un rejoignant depuis son lien.
+async function checkSixteen(){
+ room=null;subs=[];pending=[];errors=[]
+ const names=Array.from({length:16},(_,i)=>'PARTICIPANT'+String.fromCharCode(65+i))
+ const sizes=[[320,568],[360,740],[393,852],[402,874]]
+ const host=device(402,874)
+ host.nodes['input-pseudo-create'].value=names[0]
+ await host.run('createRoom()');await wait(0)
+ const code=host.run('currentRoomCode')
+ const all=[host,...names.slice(1).map((name,i)=>{
+  const d=device(...sizes[i%4],null,i===0?'?room='+code:'')
+  if(i) d.nodes['input-room'].value=code
+  d.nodes['input-pseudo-join'].value=name
+  return d
+ })]
+ // Le dernier invité épuise les tentatives de transaction à sa première arrivée.
+ all[15].run(`
+  const joinTransaction=rt.runTransaction
+  rt.runTransaction=async(...args)=>{
+   rt.runTransaction=joinTransaction
+   throw new Error('maxretry')
+  }
+ `)
+ const joins=Promise.all(all.slice(1).map(d=>d.run('joinRoom()')))
+ await wait(0)
+ assert.equal(room.players.length,15)
+ await advance(501)
+ await joins
+ await wait(0)
+ assert.equal(room.players.length,16)
+ assert.equal(new Set(room.players).size,16)
+ assert.equal(Object.keys(room.links).length,16)
+ assert.equal(host.nodes['lobby-count'].textContent,'1/16 prêt')
+ assert(host.nodes['btn-start-game'].disabled)
+ await Promise.all(all.slice(1).map(d=>d.run("$('btn-ready').onclick()")))
+ await wait(0)
+ all[15].drop();await wait(0)
+ assert(host.nodes['btn-start-game'].disabled)
+ all[15].back();await wait(0)
+ assert.equal(host.nodes['lobby-count'].textContent,'16/16 prêts')
+ assert(!host.nodes['btn-start-game'].disabled)
+ host.run("$('btn-manage').onclick()")
+ assert.equal((host.nodes.roster.innerHTML.match(/class="roster"/g)||[]).length,16)
+ await host.run('startGame()')
+ await advance(3000)
+ assert.equal(room.status,'betting')
+ assert.equal(all[15].nodes['bet-progress'].textContent,'0/16 mises validées')
+ await Promise.all(all.slice(0,15).map(d=>d.run('mySelectedBet=1;confirmBet()')))
+ await wait(0)
+ assert.equal(room.status,'betting')
+ assert.equal(host.nodes['bet-progress'].textContent,'15/16 mises validées')
+ assert(host.nodes['bet-waiting'].innerHTML.indexOf(names[15])<host.nodes['bet-waiting'].innerHTML.indexOf(names[0]))
+ await all[15].run('mySelectedBet=1;confirmBet()');await wait(0)
+ assert.equal(room.status,'playing')
+ assert.equal(room.deckPos,34)
+ assert.equal(room.shoe.length,312)
+ assert(names.every(p=>room.playerHands[p].length===2))
+ // Des résultats déterministes permettent de tester les quinze destinataires et le bilan.
+ const pair=(a,b)=>[a,b].map(value=>({value,suit:'♣'}))
+ update('rooms/CODE',r=>({...r,activeEvent:null,dealerHand:pair('10','8'),
+  playerHands:Object.fromEntries(names.map((p,i)=>[p,pair('10',i===15?'7':'9')]))}))
+ await wait(0)
+ const rows=[]
+ host.nodes['distrib-buttons-container'].appendChild=row=>rows.push(row.innerHTML)
+ for (let i=0;i<16;i++){
+  const p=room.players[i], client=all[names.indexOf(p)]
+  assert.equal(room.currentTurnIndex,i)
+  assert.equal(client.nodes['turn-position'].textContent,(i+1)+'/16')
+  assert.equal(client.nodes['mobile-controls'].style.display,'grid')
+  assert.equal((client.nodes['table-strip'].innerHTML.match(/class="seat[ "]/g)||[]).length,16)
+  await client.run('stand()');await wait(0)
+ }
+ assert.equal(room.status,'distributing')
+ await advance(3400)
+ assert.equal(rows.length,15)
+ assert(rows.some(s=>s.includes('data-target="'+names[15]+'"')))
+ await Promise.all(all.slice(0,15).map(d=>d.run("$('skip-mine').onclick()")))
+ await wait(0)
+ assert.equal(room.status,'finished')
+ assert.equal(Object.keys(room.totals).length,16)
+ assert(names.every(p=>room.totals[p].rounds===1))
+ assert.equal((all[15].nodes['drink-recap'].innerHTML.match(/class="rrow/g)||[]).length,16)
+ // Enregistre les textes du canevas sans déclencher le partage.
+ await host.run(`
+  const printed=[]
+  const context=new Proxy({fillText:(name,x,y)=>printed.push({name,x,y})},{get:(obj,key)=>obj[key]||(()=>({addColorStop(){}}))})
+  const canvas={getContext:()=>context,toBlob(){}}
+  const createElement=document.createElement
+  document.createElement=()=>canvas
+  document.fonts={load:()=>Promise.resolve()}
+  shareRecap().finally(()=>document.createElement=createElement)
+ `)
+ assert(names.every(p=>host.run('printed.some(t=>t.name==="'+p+'" && t.y<canvas.height-200)')))
+ await host.run('startGame()');await wait(0)
+ assert.equal(room.roundNo,2)
+ assert.equal(room.players.length,16)
+ assert.equal(room.status,'betting')
+ assert.equal(errors.length,0)
+ console.log('PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 turns, distribution, recap with all names and restart')
+}
 ;(async()=>{
 checkRoyale()
 checkWager()
@@ -326,4 +447,6 @@ assert.equal(a.run("Object.keys(removePlayers(normalize({players:['A','B'],host:
 console.log('PASS 7 events, full totals, repeated distributions, skip, departures and round idempotency')
 assert.equal(errors.length,0)
 console.log('PASS 3 clients: create/join/host transfer, simultaneous betting, 312 cards, rapid taps, election (15s), timeout, reconnect, simultaneous giving, cumulative totals, round restart, last player, blackjack bonus')
+await checkReveillon()
+await checkSixteen()
 })().catch(e=>{console.error(e);process.exitCode=1})
