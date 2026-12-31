@@ -109,7 +109,17 @@ export function expire(p,now){
  for(let i=0;i<5;i++)while(p.bag[i])open(p,i)
  p.closed={xp:p.xp,packs:p.opened-n,cards:size(p)-last,coins:p.coins-coins}
 }
+// Un emplacement par valeur et par couleur. Les collections vont de
+// commune à mythique, puis la collection secrète couvre tout le jeu.
+export function rarestFaces(p){
+ if(total(p,5)===52)return '6'.repeat(52)
+ return Array.from({length:52},(_,j)=>{
+  for(let i=p.owned.length-1;i>=0;i--)if(has(p,i,j))return String(i+1)
+  return '0'
+ }).join('')
+}
 export function equip(p,key,i,j){
+ if(key==='rarest'){p.faces=rarestFaces(p);return}
  if(key==='reset'){p.faces='0'.repeat(52);p.back=0;p.chip=0;return}
  if(key==='chip'&&i===7&&p.claimed===50){p.chip=7;return}
  if(key==='title'&&i===-1){p.title=0;return}

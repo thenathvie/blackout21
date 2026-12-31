@@ -51,6 +51,35 @@ assert(!A.face(c));assert(A.face(c,E.cosmetics(q)).includes('Classic Club'))
 const d={playerHands:{M:[c]},profiles:{M:{deck:E.cosmetics(q)}}}
 assert(!A.mini(d,'M',false).includes('Classic Club'))
 assert(A.mini(d,'M',true).includes('Classic Club'))
+// Un même rang dans deux couleurs correspond à deux emplacements différents.
+const mixed=E.create()
+E.equip(mixed,'rarest')
+assert.equal(mixed.faces,'0'.repeat(52))
+for(const [i,j] of [[0,0],[1,0],[4,0],[1,13],[3,13],[2,26],[1,50],[0,51]]){
+ mixed.owned[i]=E.at(mixed.owned[i],j,'1')
+}
+Object.assign(mixed,{back:2,chip:7,badge:3,title:1,foil:false})
+E.equip(mixed,'set',0)
+const prior=structuredClone(mixed)
+const expected='5'+'0'.repeat(12)+'4'+'0'.repeat(12)+'3'+'0'.repeat(23)+'21'
+assert.equal(E.rarestFaces(mixed),expected)
+assert.deepEqual(mixed,prior)
+for(let n=0;n<2;n++){
+ E.equip(mixed,'rarest')
+ assert.deepEqual(mixed,{...prior,faces:expected})
+}
+assert(A.face(c,E.cosmetics(mixed)).includes('Black Diamond'))
+E.equip(mixed,'card',1,0)
+assert.equal(mixed.faces[0],'2')
+mixed.owned[4]=E.at(mixed.owned[4],51,'1')
+E.equip(mixed,'rarest')
+assert.equal(mixed.faces,E.at(expected,51,'5'))
+mixed.owned.fill('1'.repeat(52))
+mixed.owned[0]=E.at(mixed.owned[0],8,'0')
+E.equip(mixed,'rarest');assert.equal(mixed.faces,'5'.repeat(52))
+mixed.owned[0]='1'.repeat(52)
+E.equip(mixed,'rarest');assert.equal(mixed.faces,'6'.repeat(52))
+console.log('PASS rarest skin per card, empty slots, manual overrides, secret unlock and unchanged accessories')
 for(let i=0;i<5;i++){
  q.bag[i]=1;const list=E.open(q,i,()=>.99)
  assert.equal(list.length,E.counts[i])

@@ -1,4 +1,4 @@
-import * as E from './economy.js'
+import * as E from './economy.js?v=1.0.2'
 import * as Art from './art.js'
 import {accounts} from './account.js'
 
@@ -112,12 +112,16 @@ export function mount(ctx){
 
  function albumPage(){
   const p=a.p||E.create(),size=E.size(p),mine=E.total(p,set)
+  const best=E.rarestFaces(p),alreadyEquipped=size>0&&p.faces===best
+  const covered=best.replaceAll('0','').length
+  const autoLabel=alreadyEquipped?'✓ Les plus rares équipées':'Équiper les plus rares'
   const tabs=E.names.slice(0,size===260?6:5).map((name,i)=>act('set-'+i,Art.cardback(i)+`<span class="sr-only">${name}</span>`,set===i?'chosen':'')).join('')
   const entries=E.ranks.map((rank,i)=>{
    const j=suit*13+i,got=E.has(p,set,j)
    return act('preview-'+j,got?Art.faceArt(set,j,mine===52&&p.foil)+(p.faces[j]==set+1?'<span class="equipped">✓</span>':''):`<span class="missing">${rank}<small>${E.suits[suit]}︎</small></span>`,'folio',!got)
   }).join('')
   return `<h2>Mon classeur</h2><div class="duo">Monte Carlo <span>${size} / 260</span></div>${bar(size,260)}
+   ${a.p?act('rarest',autoLabel,'gold-action',!size||alreadyEquipped)+'<p>'+(size?covered+'/52 cartes · Toutes collections confondues':'Ouvre un pack pour obtenir tes premières cartes.')+'</p>':''}
    <div class="v-tabs">${tabs}</div>
    <div class="duo"><em>${E.names[set]}</em><span>${mine} / 52</span></div>
    <div class="v-suits">${E.suits.map((s,i)=>act('suit-'+i,s+'︎',i===suit?'chosen':'')).join('')}</div>
@@ -262,12 +266,12 @@ export function mount(ctx){
    if(op==='avatar'){
     await a.edit(p=>{p.style.icon=i;p.badge=0});ctx.changeStyle(a.p.style);update();return
    }
-   const apply={classic:['reset',0],equip:[key,set],choose:['card',set,i],remove:['remove',set,i],s1chip:['chip',7],rookie:['title',-1]}[op]
+   const apply={rarest:['rarest'],classic:['reset',0],equip:[key,set],choose:['card',set,i],remove:['remove',set,i],s1chip:['chip',7],rookie:['title',-1]}[op]
    if(apply){
     await a.edit(p=>E.equip(p,...apply))
     update();sound.chip()
     if(['equip','s1chip','rookie'].includes(op)&&key!=='set')prizes()
-    else{dlg.close();toast('Équipement enregistré.')}
+    else{dlg.close();toast(op==='rarest'?'Cartes les plus rares équipées !':'Équipement enregistré.')}
    }
   })
  })
