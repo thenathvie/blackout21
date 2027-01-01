@@ -1,6 +1,6 @@
-import * as E from './economy.js?v=1.1'
-import * as Art from './art.js?v=1.1'
-import {serial,mine,prints,isCreator,validInk,recipients,giftBatch,ticketId,availableGifts} from './registry.js?v=1.1'
+import * as E from './economy.js?v=1.1-r2'
+import * as Art from './art.js?v=1.1-r2'
+import {serial,mine,prints,isCreator,validInk,recipients,giftBatch,ticketId,availableGifts} from './registry.js?v=1.1-r2'
 const pretty=at=>new Date(at).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'})
 const title=j=>['As','2','3','4','5','6','7','8','9','10','Valet','Dame','Roi'][j%13]+' de '+['pique','cœur','carreau','trèfle'][Math.floor(j/13)]
 const signed=ink=>validInk(ink)?`<div class="ink"><svg viewBox="90 685 1040 1410" role="img" aria-label="Signature du Créateur"><path pathLength="1" d="${ink}"/></svg><span>Offerte par Le Créateur</span></div>`:''

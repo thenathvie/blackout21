@@ -3,12 +3,12 @@ export const serial=n=>'#'+String(n).padStart(4,'0')
 export const ticketId=()=>crypto.randomUUID().replaceAll('-','')
 export function drawSeed(){
  const x=new Uint32Array(1)
- do crypto.getRandomValues(x);while(x[0]>=Math.floor(2**32/260000)*260000)
- return x[0]%260000
+ do crypto.getRandomValues(x);while(x[0]>=Math.floor(2**32/52000)*52000)
+ return x[0]%52000
 }
 export function outcome(draw){
  if(!draw||!Number.isSafeInteger(draw.at)||!Number.isInteger(draw.seed))throw Error('Ticket incomplet')
- const slot=(draw.seed+draw.at)%260000
+ const slot=(draw.seed+draw.at)%52000
  return slot<52?slot:-1
 }
 export const prints=(world,j)=>Object.values(world?.['c'+j]?.prints||{}).sort((a,b)=>a.number-b.number)

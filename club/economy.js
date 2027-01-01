@@ -4,13 +4,13 @@ export const names=['Classic Club','Blue Velvet','Red District','Golden Empire',
 export const rarities=['Commune','Rare','Épique','Légendaire','Mythique','Secrète','Secrète · Genesis']
 export const packs=['Bronze','Argent','Or','Diamant','Blackout']
 export const prices=[100,250,500,1000,2000], counts=[3,5,7,10,15], refunds=[5,15,40,100,250]
-export const odds=[[80,17,2.8,.19,.01],[67,28,4.55,.43,.02],[55,35,9,.95,.05],[42,40,16,1.9,.1],[30,44,22,3.8,.2]]
-export const guarantees=[[],[1],[1,1],[2],[2,2]]
+export const odds=[[70,22,6,1.8,.2],[50,35,11,3.5,.5],[30,40,22,7,1],[15,30,35,17,3],[5,20,35,30,10]]
+export const guarantees=[[],[1],[2],[3],[4]]
 export function packText(i){
  const fixed=guarantees[i],n=fixed.length,s=n>1?'s':''
  return counts[i]+' cartes'+(n?' · '+n+' '+rarities[fixed[0]].toLowerCase()+s+' garantie'+s:'')
 }
-export const chances=(i,r)=>100*(1-(1-odds[i][r]/100)**(counts[i]-guarantees[i].length))
+export const chances=(i,r)=>guarantees[i].includes(r)?100:100*(1-(1-odds[i][r]/100)**(counts[i]-guarantees[i].length))
 export const prestige=['Bronze','Argent','Or','Platine','Diamant','Émeraude','Rubis','Améthyste','Obsidienne','Holographique','Blackout']
 export const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'], suits=['♠','♥','♦','♣']
 export const cardId=c=>13*suits.indexOf(c.suit)+ranks.indexOf(c.value)
@@ -88,7 +88,7 @@ export function open(p,i,random=roll){
  p.bag[i]--;p.opened++
  const out=[]
  for(let k=0;k<counts[i];k++){
-  // Aucun pack ne garantit une légendaire ou une mythique.
+  // Comme en V1, seule la première carte des packs supérieurs est garantie.
   let r=guarantees[i][k]
   if(r===undefined){
    let x=random()*100
