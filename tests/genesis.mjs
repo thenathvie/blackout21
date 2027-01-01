@@ -118,3 +118,29 @@ for(let j=0;j<52;j++){
 assert.equal(unique.size,52)
 assert.doesNotMatch(Art.mini(room,'LOU',true),/genesis/i)
 console.log('PASS personal unlock and 52 distinct, unnamed faces')
+
+// L’avatar est personnel. Une préférence envoyée par la table ne prouve pas l’identité.
+const creator=E.create({icon:0,colour:0})
+creator.creatorInk=ink
+creator.xp=250*41
+const ordinary=E.cosmetics(creator)
+const royal=E.cosmetics(creator,true)
+const render=(deck,verified)=>Art.portrait({deck,icon:0,colour:0},38,['🦊'],[38],verified)
+assert(!E.wearsKing(null,true))
+assert(!E.wearsKing(creator,false))
+assert(E.wearsKing(creator,true))
+assert.equal(ordinary.king,undefined)
+assert.equal(royal.king,true)
+assert(!JSON.stringify(royal).includes(ink))
+assert.doesNotMatch(render(royal,false),/royal-face|Le Créateur|founder|seal/)
+assert.match(render(royal,true),/Le Créateur · Roi de pique · Niveau 42, 2 étoiles/)
+assert.match(render(royal,true),/v-face royal-face/)
+assert.doesNotMatch(render(royal,true),/🦊/)
+assert.equal(render(royal,true).match(/<span aria-hidden="true" class="cut ring-art"[^>]+>/)[0],
+ render(ordinary,false).match(/<span aria-hidden="true" class="cut ring-art"[^>]+>/)[0])
+creator.creatorFace=false
+const previous=render(E.cosmetics(creator,true),true)
+assert.match(previous,/Le Créateur/)
+assert.match(previous,/🦊/)
+assert.doesNotMatch(previous,/royal-face/)
+console.log('PASS exclusive portrait, verified role, normal level frame, stars and previous avatar')

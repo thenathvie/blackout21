@@ -80,8 +80,30 @@
 .official .gift-in h3{margin:5px 0}
 .official #screen-club .gift-in button.gold-action{font-size:17px;margin:8px auto 0}
 .creator-zone input{font-size:16px;border-radius:12px;padding:12px;background:#080e11;color:white;border:1px solid #ffdc8599;width:100%}
-.official .av.founder{overflow:visible;isolation:isolate;outline:1px solid #ffe6af;box-shadow:0 0 12px #f4db946e}
-.official .founder .ring-art{filter:saturate(.07) brightness(1.7)}
+/* Même cadre de niveau pour tous. Seul le portrait change. */
+.official .royal-face{display:block;background:#06382a url('./king.webp') center/cover no-repeat}
+.official .leveled .v-face.royal-face{width:69%;height:69%;border-radius:50%}
+.official :is(#screen-club,.casino-frame) button.royal-picker{
+ width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:10px;
+ background:linear-gradient(115deg,#10322b,#0a1717 80%);color:#fff3dd;cursor:pointer;
+ border:1px solid #dcc29061;border-radius:17px;font:inherit;min-height:60px
+}
+.official :is(#screen-club,.casino-frame) button.royal-picker[aria-pressed=true]{border-color:#f6cb83;background:linear-gradient(110deg,#12483a,#0c211f 74%)}
+.royal-picker .royal-face{flex:none;width:clamp(54px,15vw,72px);aspect-ratio:1;border-radius:12px}
+.royal-picker>span:nth-child(2){flex:1;display:grid;gap:5px}
+.official .royal-picker small{font:700 9px/1.2 var(--font-b);letter-spacing:.13em;color:#edce8f}
+.royal-picker strong{font:bold clamp(17px,4.9vw,22px)/1.08 Georgia,serif}
+.royal-picker .royal-action{font:700 13px var(--font-b);padding:10px;border-radius:10px;background:var(--foil);color:#23180b}
+.royal-picker[aria-pressed=true] .royal-action{background:#031b18;color:#ffe1a3;border:1px solid #f3cf8777}
+:is(#royal-create,#royal-join){margin:12px auto;width:min(100%,310px)}
+.official #screen-club .creator-zone{padding:10px}
+.official #screen-club .creator-zone p{margin:12px auto;max-width:37ch;font-size:14px}
+@media(max-width:365px){
+ .official :is(#screen-club,.casino-frame) button.royal-picker{gap:7px;padding:7px}
+ .royal-picker .royal-action{padding:9px 7px;font-size:12px}
+ .royal-picker .royal-face{width:48px}
+ .official .royal-picker small{font-size:8px;letter-spacing:.06em}
+}
 .founder .seal{position:absolute;z-index:4;right:-7%;bottom:3%;border-radius:50%;background:var(--foil);color:#231813;font:bold max(10px,calc(var(--s)*.19))/1 var(--font-b);width:34%;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 0 1px #100e05}
 .creator-title{display:block;font:italic 600 12px Georgia;text-transform:none;letter-spacing:.01em;color:#ffda8b}
 .large-table .creator-title{font-size:10px}

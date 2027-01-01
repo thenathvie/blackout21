@@ -1,6 +1,6 @@
-import * as E from './economy.js?v=1.1-r3'
-import * as Art from './art.js?v=1.1-r3'
-import {serial,mine,prints,isCreator,validInk,recipients,giftBatch,ticketId,availableGifts} from './registry.js?v=1.1-r3'
+import * as E from './economy.js?v=1.1-r4'
+import * as Art from './art.js?v=1.1-r4'
+import {serial,mine,prints,isCreator,validInk,recipients,giftBatch,ticketId,availableGifts} from './registry.js?v=1.1-r4'
 const pretty=at=>new Date(at).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'})
 export const cardTitle=j=>['As','2','3','4','5','6','7','8','9','10','Valet','Dame','Roi'][j%13]+' de '+['pique','cœur','carreau','trèfle'][Math.floor(j/13)]
 const signed=ink=>validInk(ink)?`<div class="ink"><svg viewBox="90 685 1040 1410" role="img" aria-label="Signature du Créateur"><path pathLength="1" d="${ink}"/></svg><span>Offerte par Le Créateur</span></div>`:''
@@ -91,9 +91,19 @@ export function genesis(ctx,a,update){
   },()=>{})
   sync()
  }
+ function royalPicker(){
+  if(!admin())return ''
+  const active=E.wearsKing(a.p,true)
+  return `<button type="button" class="royal-picker" data-club="king" aria-pressed="${active}">
+   <span class="royal-face" aria-hidden="true"></span>
+   <span><small>AVATAR EXCLUSIF</small><strong>Roi de pique</strong></span>
+   <span class="royal-action">${active?'Retirer':'Équiper'}</span>
+  </button>`
+ }
  function creatorPanel(){
   if(!admin())return ''
-  return `<section class="creator-zone"><small>◆　LE CRÉATEUR　◆</small><p>Ton cadre et ton badge sont actifs. Offre un pack depuis le salon de ta table.</p>
+  return `<section class="creator-zone">${royalPicker()}
+   <p>Ton titre et ton badge restent actifs avec tous tes avatars. Tu peux offrir un pack signé depuis le salon.</p>
    ${prepared()?signed(a.p.creatorInk):'<p>Active ta signature avec ton lien personnel ou colle ton code ci-dessous.</p><input id="ink-code" aria-label="Code de signature" placeholder="Code de signature" autocomplete="off">'+button('save','Enregistrer ma signature','v-line')}</section>`
  }
  function give(){
@@ -168,7 +178,7 @@ export function genesis(ctx,a,update){
   if(p.closed)return ''
   return list().map(([id,t])=>`<section class="gift-in"><div>${Art.artPack(t.tier)}</div><div><small>CADEAU DE LA MAISON</small><h3>Pack ${E.packs[t.tier]}</h3><span>Offert par Le Créateur</span><button class="gold-action" data-club="present-${id}">Ouvrir mon cadeau</button></div></section>`).join('')
  }
- return Object.assign(g,{start,sync,admin,verify,join,creatorPanel,list,gifts,record,signed,firstLine,
+ return Object.assign(g,{start,sync,admin,verify,join,royalPicker,creatorPanel,list,gifts,record,signed,firstLine,
   fireworks:data=>fireworks(ctx,data),cinematic:card=>cinematic(ctx,card)})
 }
 

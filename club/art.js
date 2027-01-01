@@ -1,4 +1,4 @@
-import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1-r3'
+import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1-r4'
 const dim={court:[500,300],boosters:[1536,1024],decks:[1536,1024],frames:[1122,1402],club:[852,1846],palace:[852,1846]}
 export function sprite(pic,x,y,w,h,cl=''){
  const [W,H]=dim[pic]
@@ -46,9 +46,12 @@ export function portrait(s,size,icons,colours,creator=false){
  const f=t===0?0:t+1
  const x=[207,562,918][f%3], y=[300,620,930,1240][Math.floor(f/3)]
  const fArt=sprite('frames',x-154,y-133,308,268,'ring-art')
+ // Le choix publié à la table ne vaut pas preuve du rôle.
+ const royal=creator===true&&d?.king===true
  const badge=Number(d?.badge)
  const sym=badge>0&&badge<=6&&Number.isInteger(badge)?['♣︎','⚓︎','♦︎','♛','◆','♠︎'][badge-1]:icons[s.icon]||'♠︎'
- return `<span class="av leveled${creator?' founder':''}" style="--s:${size}px;--h:${Number(colours[s.colour]||34)}" role="img" aria-label="${creator?'Le Créateur · ':''}Niveau ${lv}, ${n} étoiles">${fArt}<span class="v-face">${sym}</span><span class="v-stars">${'★'.repeat(n)}<i>${'☆'.repeat(5-n)}</i></span><b class="v-level">${lv}</b>${creator?'<span class="seal">✓</span>':''}</span>`
+ const face=royal?'<span class="v-face royal-face"></span>':'<span class="v-face">'+sym+'</span>'
+ return `<span class="av leveled${creator?' founder':''}" style="--s:${size}px;--h:${Number(colours[s.colour]||34)}" role="img" aria-label="${creator?'Le Créateur · ':''}${royal?'Roi de pique · ':''}Niveau ${lv}, ${n} étoiles">${fArt}${face}<span class="v-stars">${'★'.repeat(n)}<i>${'☆'.repeat(5-n)}</i></span><b class="v-level">${lv}</b>${creator?'<span class="seal">✓</span>':''}</span>`
 }
 export function mini(d,p,open){
  const deck=d.profiles?.[p]?.deck, hand=d.playerHands[p]
