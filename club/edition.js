@@ -1,8 +1,8 @@
-import * as E from './economy.js?v=1.1-r3'
-import * as Art from './art.js?v=1.1-r3'
-import {accounts} from './account.js?v=1.1-r3'
-import {genesis,cardTitle} from './genesis.js?v=1.1-r3'
-import {prints,serial} from './registry.js?v=1.1-r3'
+import * as E from './economy.js?v=1.1-r4'
+import * as Art from './art.js?v=1.1-r4'
+import {accounts} from './account.js?v=1.1-r4'
+import {genesis,cardTitle} from './genesis.js?v=1.1-r4'
+import {prints,serial} from './registry.js?v=1.1-r4'
 
 const fmt=n=>n.toLocaleString('fr-FR')
 const act=(id,txt,cls='',off=false)=>`<button type="button" class="${cls}" data-club="${id}" ${off?'disabled':''}>${txt}</button>`
@@ -26,6 +26,8 @@ export function mount(ctx){
  const logo=document.querySelector('#screen-home .brand')
  logo.querySelector('.royal-crest').insertAdjacentHTML('beforebegin',Art.sprite('club',20,174,812,512,'v-crest'))
  const avatar=(s,size,name)=>Art.portrait(s,size,icons,colours,name?g.verify(name,s):g.admin())
+ const myDeck=()=>E.cosmetics(a.p,g.admin())
+ const wearsKing=()=>E.wearsKing(a.p,g.admin())
  const active=()=>a.p||a.guest
  const show=(html)=>{
   dlg.innerHTML=act('close','×','pop-x')+html
@@ -38,9 +40,13 @@ export function mount(ctx){
  const guestNote=()=>a.p?'':`<div class="v-slab">En invité, ton XP reste sur cet appareil. Connecte-toi pour la récupérer et ouvrir tes packs.${accountCTA()}</div>`
  function header(){
   const p=active(),lvl=E.level(p.xp),q=E.pass(E.seasonXP(p))
-  profile.innerHTML=act('profile',`${a.p?avatar({...p.style,deck:E.cosmetics(p)},54):'<span class="guest-spade">♠︎</span>'}<span><b>${a.p?esc(a.name):'Invité'}</b>${a.p?bar(p.xp%250,250):'<small>Mon compte ›</small>'}</span>`,'profile-card')+(a.p?cash(p.coins):act('profile',a.user?'Mon compte':'Connexion','v-line'))
+  profile.innerHTML=act('profile',`${a.p?avatar({...p.style,deck:myDeck()},54):'<span class="guest-spade">♠︎</span>'}<span><b>${a.p?esc(a.name):'Invité'}</b>${a.p?bar(p.xp%250,250):'<small>Mon compte ›</small>'}</span>`,'profile-card')+(a.p?cash(p.coins):act('profile',a.user?'Mon compte':'Connexion','v-line'))
   banner.innerHTML=act('pass',`${Art.sprite('palace',0,95,852,372,'riviera')}<small>SAISON 01</small><strong>Monte Carlo</strong><span>Pass · Niveau ${q.n} ${E.ready(p)&&a.p?'✦':''}</span>${bar(q.progress,q.step)}`)
   for(const id of ['create','join']){
+   const picker=$('royal-'+id)
+   picker.hidden=!g.admin()
+   picker.innerHTML=g.royalPicker()
+   $('profile-'+id).hidden=wearsKing()
    const field=$('input-pseudo-'+id)
    if(a.p)field.value=a.name
    if(!a.p&&field.readOnly)field.value=''
@@ -67,12 +73,12 @@ export function mount(ctx){
   if(a.pending)return '<p>Connexion en cours…</p>'+act('home','Retour à l’accueil','v-line')
   if(p){
    const lvl=E.level(p.xp),stat=(n,s)=>`<div><b>${n}</b><small>${s}</small></div>`
-   return `<div class="identity">${avatar({...p.style,deck:E.cosmetics(p)},92)}
+   return `<div class="identity">${avatar({...p.style,deck:myDeck()},wearsKing()?116:92)}
     <h2>${esc(a.name)}</h2><p>${g.admin()?'Le Créateur':Art.titles[p.title]} · ${E.prestige[E.tier(lvl)]}</p></div>
     <div class="duo">Niveau permanent ${lvl}<span>${p.xp%250} / 250 XP</span></div>${bar(p.xp%250,250)}
     <p>Une étoile tous les 20 niveaux et un nouveau cadre tous les 120 niveaux jusqu’au cadre Blackout.</p>
     <div class="v-stats">${stat(p.rounds,'Manches')}${stat(p.wins,'Victoires')}${stat(Math.round(100*p.wins/Math.max(1,p.rounds))+' %','Réussite')}${stat(p.bj,'Blackjacks')}${stat(p.best,'Série record')}${stat(p.busts,'Dépassements')}${stat(p.opened,'Packs ouverts')}${stat(E.size(p),'Cartes S1')}${stat(p.owned.filter((_,i)=>E.total(p,i)===52).length+'/5','Collections')}</div>
-    ${g.creatorPanel()}<h3>Mon avatar</h3><div class="v-avatars">${icons.map((c,i)=>act('avatar-'+i,c,!p.badge&&i===p.style.icon?'chosen':'')).join('')}</div>
+    ${g.creatorPanel()}<h3>Mon avatar</h3><div class="v-avatars">${icons.map((c,i)=>act('avatar-'+i,c,!wearsKing()&&!p.badge&&i===p.style.icon?'chosen':'')).join('')}</div>
     <p>Le niveau du compte reste acquis après la saison. À la table, les autres joueurs voient ton pseudo, ton prestige et tes cosmétiques équipés. Ton pseudo peut aussi figurer dans leurs classeurs.</p>
     ${act('prizes','Mes équipements','v-line')}${act('logout','Se déconnecter','v-line')}`
   }
@@ -146,7 +152,7 @@ export function mount(ctx){
   show(`<h2>Équipements</h2><p>Choisis une collection pour voir ses récompenses. Touche un objet débloqué pour l’équiper.</p><div class="v-tabs">${E.names.slice(0,E.size(p)===260?6:5).map((n,i)=>act('prize-'+i,Art.cardback(i)+`<span class="sr-only">${n}</span>`,set===i?'chosen':'')).join('')}</div>
    <h3>${E.names[set]} · ${E.total(p,set)}/52</h3>
    ${['badge','back','chip','title','foil'].map((k,i)=>{
-    const threshold=[13,26,39,52,52][i],ok=E.total(p,set)>=threshold,yes=k==='foil'?p.foil:p[k]===set+1
+    const threshold=[13,26,39,52,52][i],ok=E.total(p,set)>=threshold,yes=k==='foil'?p.foil:p[k]===set+1&&!(k==='badge'&&wearsKing())
     return act('equip-'+k,['Avatar','Dos de carte','Jeton','Titre « '+Art.titles[set+1]+' »','Reflets animés'][i]+(ok?(yes?' ✓':''):' · '+threshold+' cartes'),'v-line',!ok)
    }).join('')}
    ${act('s1chip','Jeton Monte Carlo · Niv. 50'+(p.chip===7?' ✓':''),'v-line',p.claimed!==50)}
@@ -301,12 +307,22 @@ export function mount(ctx){
    if(op==='claim'){
     await a.edit(E.claim);update();sound.win();burst(65);toast('Récompenses récupérées !');return
    }
+   if(op==='king'&&g.admin()){
+    const equip=!wearsKing()
+    await a.edit(p=>{p.creatorFace=equip})
+    update();sound.chip();toast(equip?'Roi de pique équipé.':'Avatar précédent rétabli.');return
+   }
    if(op==='avatar'){
-    await a.edit(p=>{p.style.icon=i;p.badge=0});ctx.changeStyle(a.p.style);update();return
+    if(!Number.isInteger(i)||!icons[i])return
+    await a.edit(p=>{p.style.icon=i;p.badge=0;if(g.admin())p.creatorFace=false})
+    ctx.changeStyle(a.p.style);update();return
    }
    const apply={rarest:['rarest'],classic:['reset',0],equip:[key,set],choose:['card',set,i],remove:['remove',set,i],s1chip:['chip',7],rookie:['title',-1]}[op]
    if(apply){
-    await a.edit(p=>E.equip(p,...apply))
+    await a.edit(p=>{
+     E.equip(p,...apply)
+     if(apply[0]==='badge'&&p.badge===apply[1]+1&&g.admin())p.creatorFace=false
+    })
     update();sound.chip()
     if(['equip','s1chip','rookie'].includes(op)&&key!=='set')prizes()
     else{dlg.close();toast(op==='rarest'?'Cartes les plus rares équipées !':'Équipement enregistré.')}
@@ -326,9 +342,10 @@ export function mount(ctx){
   if(!a.p)return {}
   const v=style()
   if(a.p.style.icon!==v.icon||a.p.style.colour!==v.colour)a.edit(p=>{p.style={...v}}).catch(()=>{})
-  return {deck:E.cosmetics(a.p)}
+  return {deck:myDeck()}
  }
  function canEnter(name){
+  if(g.admin()&&busy){toast('Enregistrement en cours…');return false}
   if(a.p&&a.name!==name){toast('Utilise ton pseudo de compte.');return false}
   return true
  }

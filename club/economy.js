@@ -175,8 +175,11 @@ export function equip(p,key,i,j){
  if(key==='foil'&&n===52)p.foil=!p.foil
  if(key==='title'&&n===52)p.title=i+1
 }
-export function cosmetics(p){
+// L’avatar est activé par défaut pour le compte vérifié. Le choix précédent reste disponible.
+export const wearsKing=(p,creator)=>creator===true&&!!p&&p.creatorFace!==false
+export function cosmetics(p,creator=false){
  return {faces:p.faces,back:p.back,chip:p.chip,title:p.title,badge:p.badge,lvl:level(p.xp),
+  ...(wearsKing(p,creator)?{king:true}:{}),
   serials:Array.from(p.faces,(v,k)=>v==='7'&&p.genesis?.[k]||0).join(','),
   foil:names.map((_,i)=>p.foil&&total(p,i)===52?'1':'0').join('')}
 }
