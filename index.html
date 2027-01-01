@@ -1135,6 +1135,7 @@
         }
 </style>
     <link rel="stylesheet" href="./club/edition.css">
+    <link rel="stylesheet" href="./club/genesis.css?v=1.1">
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -1466,6 +1467,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
                 <div class="squad-head"><span><svg class="line-icon players" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a6 6 0 0 1 12 0M16 5a3.5 3.5 0 0 1 0 7m1 3a5 5 0 0 1 5 5"/></svg><span id="lobby-count" aria-live="polite"></span></span><button id="btn-manage">Gérer</button></div>
                 <div id="lobby-players"></div>
             </div>
+            <button id="creator-gift" data-gen="give" type="button" class="btn" hidden>♛　Offrir un pack à la table</button>
             <div class="lobby-actions">
                 <button id="btn-ready" class="btn btn-main" hidden>Je suis prêt</button>
                 <button id="btn-start-game" class="btn btn-main" hidden>Lancer la partie</button>
@@ -1627,6 +1629,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
+        <div id="v11-history" class="release" hidden><b>V1.1 · Genesis</b>Découvre 52 cartes secrètes numérotées. Les légendaires et les mythiques sont plus rares et ne sont plus garanties. Le premier exemplaire de chaque carte révèle son découvreur à tous. Retrouve les cadeaux signés du Créateur dans tes packs et les animations de blackjack à la table.</div>
         <div id="v103-history" class="release" hidden><b>V1.0.3 · Icône Blackout21</b>Ajoute Blackout21 à ton écran d’accueil pour retrouver le jeu sous le pique doré.</div>
         <div id="v102-history" class="release" hidden><b>V1.0.2 · Classeur</b>Touche « Équiper les plus rares » pour choisir en une fois le skin le plus rare que tu possèdes pour chaque carte. Ton dos de carte et ton jeton restent en place.</div>
         <div id="v101-history" class="release" hidden><b>V1.0.1 · Blackjack ×2</b>Un blackjack gagnant rapporte désormais le double de ta mise. Avec une mise de 3, tu distribues 6 en manche classique.</div>
@@ -1930,6 +1933,8 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
                 noise(.28,.11,{g:.20,f:3700,f2:850});
                 tone(195,.32,.11,{g:.1,f2:65});
             }),
+            fracture: play(()=>{noise(0,.35,{g:.17,f:3900,q:.6,f2:350});tone(95,.03,1.15,{g:.14,f2:28})}),
+            eclipse: play(()=>{tone(95,0,.7,{g:.3,f2:35});noise(.01,.74,{g:.15,f:450,q:2,f2:5200});tone(1860,.1,.76,{g:.04,f2:1880})}),
             chip: play(() => {
                 [2150,1620,1170].forEach((f,i)=>tone(f,i*.018,.055,{g:.085,type:'triangle'}));
                 noise(.025,.045,{g:.1,f:850});
@@ -2025,7 +2030,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
     });
     function avatar(name, size = 34) {
         const s = localRoomData?.profiles?.[name];
-        if(club && validStyle(s) && s.deck) return club.avatar(s,size);
+        if(club && validStyle(s) && s.deck) return club.avatar(s,size,name);
         if (!validStyle(s)) return `<span class="av" style="--s:${size}px;--h:${hue(name)}">${esc([...name][0] || '?')}</span>`;
         return `<span class="av custom" aria-hidden="true" style="--s:${size}px;--h:${colours[s.colour]}">${icons[s.icon]}</span>`;
     }
@@ -2522,6 +2527,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
             history.replaceState(null,'',url);
         }
         saveSession(); keepAwake(); setRoomCode(currentRoomCode);
+        club?.join?.(currentRoomCode,mySeat);
         showScreen('screen-mobile-lobby');
 
         rt.onValue(roomRef(), snap => {
@@ -2635,7 +2641,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
             const can = isHost && p !== myPseudo && d.players.includes(p) && presence(d,p) === 'on';
             const removable = isHost && d.status==='waiting' && !d.launchAt && p!==myPseudo;
             return `<div class="roster">${avatar(p)}<div><b>${esc(p)} ${p === d.host ? '👑':''}</b>
-                <small>${signal(d,p)}${states[presence(d,p)]}${club?.title(d.profiles[p])?' · '+club.title(d.profiles[p]):''}${d.queue.includes(p) ? ' · En attente':''}</small></div>
+                <small>${signal(d,p)}${states[presence(d,p)]}${club?.title(d.profiles[p],p)?' · '+club.title(d.profiles[p],p):''}${d.queue.includes(p) ? ' · En attente':''}</small></div>
                 ${can || removable ? `<div class="roster-actions">
                     ${can ? `<button class="crown-btn" data-crown="${esc(p)}">${transfer===p?'Confirmer 👑':'Passer 👑'}</button>` : ''}
                     ${removable ? `<button class="crown-btn remove-btn" data-remove="${esc(p)}">${removing===p?'Confirmer ?':'Retirer'}</button>` : ''}
@@ -3062,6 +3068,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
         for (let i = 3; i <= n; i++) { await wait(reduced?120:850); if (stale()) return; reveal.shown = i; rerender(); }
         await wait(reduced?250:800); if (stale()) return;
         reveal.stamps = true; rerender(); playOutcomeSound(localRoomData);
+        club?.fireworks?.(localRoomData);
         await wait(reduced?950:1300); if (stale()) return;
         reveal.modals = true; rerender();
         if (localRoomData) handleEndGameModals(localRoomData);
@@ -3451,7 +3458,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
             const ok = ready(data,p), online = presence(data,p)==='on';
             const label = !online ? states[presence(data,p)] : ok ? '✓ Prêt' : 'En attente';
             return `<div class="who${p===myPseudo?' mine':''}${previousSeats.has(joined(p)) || !online ? '' : ' arrival'}">${avatar(p,36)}
-                <b>${signal(data,p)}${esc(p)}${p===myPseudo?' · toi':''}
+                <b>${signal(data,p)}${esc(p)}${p===myPseudo?' · toi':''}${club?.creator?.(p,data.profiles[p])?'<span class="creator-title">Le Créateur</span>':''}
                 ${p===data.host?'<em class="crown" role="img" aria-label="Hôte"><svg class="line-icon crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 4 4-7 4 7 5-4-2 11H5zM6 20h12"/></svg></em>':''}</b>
                 <small class="${ok?'ready':''}">${label}</small></div>`;
         }).join('');
@@ -3651,6 +3658,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
     $('btn-ardoise').addEventListener('click', openArdoise);
     $('btn-share-recap').addEventListener('click', shareRecap);
     // Petite boucle originale de piano électrique. L'audio ne démarre qu'après un geste.
+    let inEclipse=false;
     const music = (() => {
         let volume, timer, start=0, step=0;
         const chords=[[45,52,55,60,64],[38,50,53,60,64],[43,50,53,59,64],[40,50,56,59,63]];
@@ -3684,7 +3692,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
         }
         function sync() {
             const ctx=sfx.context;
-            if (!ctx || !musicOn || document.hidden || !watching || leaving) {
+            if (!ctx || inEclipse || !musicOn || document.hidden || !watching || leaving) {
                 clearTimeout(timer);
                 if (volume) { volume.disconnect(); volume=null; }
                 return;
@@ -3808,16 +3816,19 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
         }
         if(bootPhase==='v1'){
             document.body.classList.add('official');
-            $('version').textContent='V1.0.3 · Nouveautés';
+            $('version').textContent='V1.1 · Genesis';
+            $('v11-history').hidden=false;
             $('v103-history').hidden=false;
             $('v102-history').hidden=false;
             $('v101-history').hidden=false;
             $('v1-history').hidden=false;
             document.querySelectorAll('#v1-history ~ .release b').forEach(el=>{el.textContent='Bêta '+el.textContent});
             try {
-                const {mount}=await import('./club/edition.js?v=1.0.2');
+                const {mount}=await import('./club/edition.js?v=1.1');
                 club=mount({app,rdb,rt,now,showScreen,$,esc,toast,icons,colours,style:()=>styleChoice,
                     changeStyle:v=>{if(validStyle(v)){styleChoice=v;renderChoices()}},
+                    room:()=>({me:myPseudo,data:localRoomData}),refresh,
+                    silence:v=>{inEclipse=v;music.sync()},
                     active:()=>watching || entering, quiet:()=>reduced, sound:sfx, buzz, burst});
             } catch(error) {
                 console.error('Collection indisponible',error);

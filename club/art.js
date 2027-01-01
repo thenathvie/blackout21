@@ -1,4 +1,4 @@
-import {names,ranks,suits,stars,tier,cardId} from './economy.js'
+import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1'
 const dim={court:[500,300],boosters:[1536,1024],decks:[1536,1024],frames:[1122,1402],club:[852,1846],palace:[852,1846]}
 export function sprite(pic,x,y,w,h,cl=''){
  const [W,H]=dim[pic]
@@ -20,8 +20,12 @@ export function token(el,profile){
   el.classList.toggle('monte-token',i===7)
  }
 }
-export function faceArt(i,j,foil=false){
+export function faceArt(i,j,foil=false,number=0){
  const rank=ranks[j%13],s=suits[Math.floor(j/13)]
+ if(i===6){
+  const copy=Number.isSafeInteger(number)&&number>0?'#'+String(number).padStart(4,'0'):'GENESIS'
+  return `<span role="img" aria-label="${rank} ${s} · Genesis ${copy}" class="card-print skin6 ${j>=13&&j<39?'red-suit':''}"><span class="cindex">${rank}<em>${s}︎</em></span><span class="orb-suit">${s}︎</span><span class="edition-no">${copy}</span><span class="cindex inv">${rank}<em>${s}︎</em></span></span>`
+ }
  const artCell= i>=0 && j%13>=10 ? sprite('court',Math.min(i,4)*100+1,(12-j%13)*100+1,98,98,'portrait-art') : ''
  const center=j===0 && i>=0 && i<5?art(i,true):`<span class="cindex">${rank}<em>${s}︎</em></span>
  ${artCell||'<span class="cglyph">'+s+'︎</span>'}<span class="cindex inv">${rank}<em>${s}︎</em></span>`
@@ -29,10 +33,10 @@ export function faceArt(i,j,foil=false){
 }
 export function face(card,deck){
  const j=cardId(card),i=Number(deck?.faces?.[j])-1
- if(!Number.isInteger(i)||i<0||i>5)return ''
- return faceArt(i,j,decor(deck,i))
+ if(!Number.isInteger(i)||i<0||i>6)return ''
+ return faceArt(i,j,decor(deck,i),Number(String(deck?.serials||'').split(',')[j]))
 }
-export function portrait(s,size,icons,colours){
+export function portrait(s,size,icons,colours,creator=false){
  const d=s.deck,lv=Number.isSafeInteger(d?.lvl)&&d.lvl>0?d.lvl:1
  const t=tier(lv),n=stars(lv)
  const f=t===0?0:t+1
@@ -40,7 +44,7 @@ export function portrait(s,size,icons,colours){
  const fArt=sprite('frames',x-154,y-133,308,268,'ring-art')
  const badge=Number(d?.badge)
  const sym=badge>0&&badge<=6&&Number.isInteger(badge)?['♣︎','⚓︎','♦︎','♛','◆','♠︎'][badge-1]:icons[s.icon]||'♠︎'
- return `<span class="av leveled" style="--s:${size}px;--h:${Number(colours[s.colour]||34)}" role="img" aria-label="Niveau ${lv}, ${n} étoiles">${fArt}<span class="v-face">${sym}</span><span class="v-stars">${'★'.repeat(n)}<i>${'☆'.repeat(5-n)}</i></span><b class="v-level">${lv}</b></span>`
+ return `<span class="av leveled${creator?' founder':''}" style="--s:${size}px;--h:${Number(colours[s.colour]||34)}" role="img" aria-label="${creator?'Le Créateur · ':''}Niveau ${lv}, ${n} étoiles">${fArt}<span class="v-face">${sym}</span><span class="v-stars">${'★'.repeat(n)}<i>${'☆'.repeat(5-n)}</i></span><b class="v-level">${lv}</b>${creator?'<span class="seal">✓</span>':''}</span>`
 }
 export function mini(d,p,open){
  const deck=d.profiles?.[p]?.deck, hand=d.playerHands[p]

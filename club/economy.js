@@ -1,10 +1,16 @@
 // Saison 1, heures civiles à Paris. Les gains sont entiers et indépendants de la mise.
 export const START=Date.parse('2026-12-31T21:00:00+01:00'), END=Date.parse('2027-03-31T21:00:00+02:00')
-export const names=['Classic Club','Blue Velvet','Red District','Golden Empire','Black Diamond','Blackout 00/00']
-export const rarities=['Commune','Rare','Épique','Légendaire','Mythique','Secrète']
+export const names=['Classic Club','Blue Velvet','Red District','Golden Empire','Black Diamond','Blackout 00/00','Genesis']
+export const rarities=['Commune','Rare','Épique','Légendaire','Mythique','Secrète','Secrète · Genesis']
 export const packs=['Bronze','Argent','Or','Diamant','Blackout']
 export const prices=[100,250,500,1000,2000], counts=[3,5,7,10,15], refunds=[5,15,40,100,250]
-export const odds=[[70,22,6,1.8,.2],[50,35,11,3.5,.5],[30,40,22,7,1],[15,30,35,17,3],[5,20,35,30,10]]
+export const odds=[[80,17,2.8,.19,.01],[67,28,4.55,.43,.02],[55,35,9,.95,.05],[42,40,16,1.9,.1],[30,44,22,3.8,.2]]
+export const guarantees=[[],[1],[1,1],[2],[2,2]]
+export function packText(i){
+ const fixed=guarantees[i],n=fixed.length,s=n>1?'s':''
+ return counts[i]+' cartes'+(n?' · '+n+' '+rarities[fixed[0]].toLowerCase()+s+' garantie'+s:'')
+}
+export const chances=(i,r)=>100*(1-(1-odds[i][r]/100)**(counts[i]-guarantees[i].length))
 export const prestige=['Bronze','Argent','Or','Platine','Diamant','Émeraude','Rubis','Améthyste','Obsidienne','Holographique','Blackout']
 export const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'], suits=['♠','♥','♦','♣']
 export const cardId=c=>13*suits.indexOf(c.suit)+ranks.indexOf(c.value)
@@ -29,9 +35,9 @@ export const label=r=>typeof r==='number'?r+' BC':(r.length>1?r.length+' packs '
 export const empty=()=>({xp:0,rounds:0,wins:0,bj:0,busts:0,run:0,best:0,seen:{}})
 export const create=(style={icon:0,colour:0})=>({...empty(),style,coins:250,opened:0,claimed:0,extra:0,
  bag:[3,1,0,0,0],owned:Array(5).fill('0'.repeat(52)),dupes:[0,0,0,0,0],faces:'0'.repeat(52),back:0,chip:0,title:0,badge:0,foil:true})
-export const total=(p,i)=>i===5?(size(p)===260?52:0):p.owned[i].split('1').length-1
+export const total=(p,i)=>i===6?Object.keys(p.genesis||{}).length:i===5?(size(p)===260?52:0):p.owned[i].split('1').length-1
 export const size=p=>p.owned.reduce((n,_,i)=>n+total(p,i),0)
-export const has=(p,i,j)=>i===5?size(p)===260:p.owned[i]?.[j]==='1'
+export const has=(p,i,j)=>i===6?!!p.genesis?.[j]:i===5?size(p)===260:p.owned[i]?.[j]==='1'
 export const at=(s,j,c)=>s.slice(0,j)+c+s.slice(j+1)
 export function award(p,r){
  if(typeof r==='number')p.coins+=r
@@ -82,9 +88,9 @@ export function open(p,i,random=roll){
  p.bag[i]--;p.opened++
  const out=[]
  for(let k=0;k<counts[i];k++){
-  // La première carte des packs supérieurs a la rareté garantie.
-  let r=i
-  if(k||!i){
+  // Aucun pack ne garantit une légendaire ou une mythique.
+  let r=guarantees[i][k]
+  if(r===undefined){
    let x=random()*100
    r=0
    while(r<4 && x>=odds[i][r])x-=odds[i][r++]
@@ -108,12 +114,44 @@ export function expire(p,now){
  const coins=p.coins,last=size(p),n=p.opened
  for(let i=0;i<5;i++)while(p.bag[i])open(p,i)
  p.closed={xp:p.xp,packs:p.opened-n,cards:size(p)-last,coins:p.coins-coins}
+ p.autoDraws=p.closed.packs
+}
+export function startPack(p,i,id,giftId='',gift=null){
+ if(p.pendingPack||p.closed)return null
+ if(giftId){
+  if(!gift||gift.tier!==i||p.usedGifts?.[giftId]||!counts[i])return null
+  p.bag[i]++
+ }
+ const cards=open(p,i)
+ if(!cards)return null
+ if(giftId){
+  p.usedGifts??={};p.usedGifts[giftId]=true
+  p.dedications??={};p.autograph=gift.ink
+  for(const c of cards)p.dedications[c.r+'-'+c.j]=gift.at
+ }
+ return p.pendingPack={id,cards,tier:i,gift:giftId?gift.at:0}
+}
+export function settlePack(p,id,bonus){
+ const current=p.pendingPack
+ if(!current||current.id!==id)return null
+ if(bonus){
+  p.genesis??={};p.genesis[bonus.j]??=bonus.number
+  if(current.gift){
+   p.dedications['6-'+bonus.j]=current.gift
+   p.signedPrints??={};p.signedPrints[bonus.j+'-'+bonus.number]=current.gift
+  }
+  current.cards.push(bonus)
+ }
+ delete p.pendingPack
+ return current
 }
 // Un emplacement par valeur et par couleur. Les collections vont de
 // commune à mythique, puis la collection secrète couvre tout le jeu.
 export function rarestFaces(p){
- if(total(p,5)===52)return '6'.repeat(52)
+ const secret=total(p,5)===52
  return Array.from({length:52},(_,j)=>{
+  if(has(p,6,j))return '7'
+  if(secret)return '6'
   for(let i=p.owned.length-1;i>=0;i--)if(has(p,i,j))return String(i+1)
   return '0'
  }).join('')
@@ -123,11 +161,12 @@ export function equip(p,key,i,j){
  if(key==='reset'){p.faces='0'.repeat(52);p.back=0;p.chip=0;return}
  if(key==='chip'&&i===7&&p.claimed===50){p.chip=7;return}
  if(key==='title'&&i===-1){p.title=0;return}
- if(!Number.isInteger(i)||i<0||i>5)return
+ if(!Number.isInteger(i)||i<0||i>6)return
  const n=total(p,i)
  if(key==='card'&&Number.isInteger(j)&&j>=0&&j<52&&has(p,i,j))p.faces=at(p.faces,j,String(i+1))
  if(key==='remove'&&Number.isInteger(j)&&j>=0&&j<52)p.faces=at(p.faces,j,'0')
  if(key==='set')p.faces=Array.from(p.faces,(v,k)=>has(p,i,k)?String(i+1):v).join('')
+ if(i===6)return
  if(key==='badge'&&n>=13)p.badge=i+1
  if(key==='back'&&n>=26)p.back=i+1
  if(key==='chip'&&n>=39)p.chip=i+1
@@ -136,5 +175,6 @@ export function equip(p,key,i,j){
 }
 export function cosmetics(p){
  return {faces:p.faces,back:p.back,chip:p.chip,title:p.title,badge:p.badge,lvl:level(p.xp),
+  serials:Array.from(p.faces,(v,k)=>v==='7'&&p.genesis?.[k]||0).join(','),
   foil:names.map((_,i)=>p.foil&&total(p,i)===52?'1':'0').join('')}
 }

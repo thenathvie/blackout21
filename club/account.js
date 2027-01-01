@@ -1,4 +1,5 @@
-import * as E from './economy.js'
+import * as E from './economy.js?v=1.1'
+import {ticketId,drawSeed,register,validInk} from './registry.js?v=1.1'
 const read=(key,d)=>{try{return JSON.parse(localStorage.getItem(key))??d}catch{return d}}
 const write=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 const guestKey='b21-guest-1'
@@ -42,7 +43,7 @@ export function accounts({app,rdb,rt,now,style,changeStyle,toast},refresh){
   try{await rt.get(db('b21PrivateGuard'));lockError()}
   catch(e){if(!/permission[_ ]denied/i.test(e.message||e.code||''))throw e}
  }
- async function mutate(fn,first=''){
+ async function mutate(fn,first='',ticket=null){
   const dest=ref
   if(!dest||!a.user?.emailVerified||!live||(!first&&!a.p))lockError()
   let out
@@ -52,13 +53,45 @@ export function accounts({app,rdb,rt,now,style,changeStyle,toast},refresh){
    const p=row?JSON.parse(row.state):E.create(style())
    E.expire(p,now())
    out=fn(p)
-   return {name:row?.name||first,state:JSON.stringify(p)}
+   const next={...row,name:row?.name||first,state:JSON.stringify(p)}
+   if(ticket&&out?.id===ticket.id)next.draw={...ticket,at:rt.serverTimestamp()}
+   return next
   },{applyLocally:false})
   if(!result.committed||dest!==ref)lockError()
   apply(result.snapshot)
   return out
  }
  a.edit=mutate
+ // Réserver le contenu avant la révélation. Après une coupure, reprendre
+ // le même tirage et ne jamais consommer une seconde fois le pack.
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ let nextDraw=0
+ a.unpack=async(tier,giftId='',gift=null,auto=false)=>{
+  const dest=ref,owner=a.name
+  if(!a.p||!live||!dest||(giftId&&!validInk(gift?.ink)))lockError()
+  if(!a.p.pendingPack){
+   if(nextDraw>Date.now())await delay(nextDraw-Date.now())
+   if(ref!==dest)lockError()
+   const t={id:ticketId(),seed:drawSeed()}
+   const pending=await mutate(p=>{
+    if(p.pendingPack)return p.pendingPack
+    if(!auto)return E.startPack(p,tier,t.id,giftId,gift)
+    if(!p.autoDraws)return null
+    p.autoDraws--
+    return p.pendingPack={id:t.id,tier:0,gift:0,cards:[],auto:true}
+   },'',t)
+   if(!pending)return null
+   nextDraw=Date.now()+500
+  }
+  // Relire la date validée par Firebase, jamais l'estimation locale de serverTimestamp.
+  const row=(await rt.get(dest)).val()
+  if(ref!==dest||!row?.draw)lockError()
+  const draw=row.draw,pending=JSON.parse(row.state).pendingPack
+  if(!pending||pending.id!==draw.id)return null
+  const bonus=await register(rt,rdb,owner,draw)
+  if(ref!==dest)lockError()
+  return mutate(p=>E.settlePack(p,draw.id,bonus))
+ }
  // Garder le profil en cache dès la première lecture, y compris pendant
  // la réservation du pseudo et la reprise immédiate de l’XP invité.
  function watch(dest){
