@@ -1,7 +1,7 @@
 // Saison 1, heures civiles à Paris. Les gains sont entiers et indépendants de la mise.
 export const START=Date.parse('2026-12-31T21:00:00+01:00'), END=Date.parse('2027-03-31T21:00:00+02:00')
-export const names=['Classic Club','Blue Velvet','Red District','Golden Empire','Black Diamond','Blackout 00/00','Genesis']
-export const rarities=['Commune','Rare','Épique','Légendaire','Mythique','Secrète','Secrète · Genesis']
+export const names=['Classic Club','Blue Velvet','Red District','Golden Empire','Black Diamond','Blackout 00/00','✦']
+export const rarities=['Commune','Rare','Épique','Légendaire','Mythique','Secrète','Numérotée']
 export const packs=['Bronze','Argent','Or','Diamant','Blackout']
 export const prices=[100,250,500,1000,2000], counts=[3,5,7,10,15], refunds=[5,15,40,100,250]
 export const odds=[[70,22,6,1.8,.2],[50,35,11,3.5,.5],[30,40,22,7,1],[15,30,35,17,3],[5,20,35,30,10]]
@@ -36,6 +36,8 @@ export const empty=()=>({xp:0,rounds:0,wins:0,bj:0,busts:0,run:0,best:0,seen:{}}
 export const create=(style={icon:0,colour:0})=>({...empty(),style,coins:250,opened:0,claimed:0,extra:0,
  bag:[3,1,0,0,0],owned:Array(5).fill('0'.repeat(52)),dupes:[0,0,0,0,0],faces:'0'.repeat(52),back:0,chip:0,title:0,badge:0,foil:true})
 export const total=(p,i)=>i===6?Object.keys(p.genesis||{}).length:i===5?(size(p)===260?52:0):p.owned[i].split('1').length-1
+// Le déblocage suit le compte, jamais les découvertes des autres joueurs.
+export const hasPrint=p=>!!p&&total(p,6)>0
 export const size=p=>p.owned.reduce((n,_,i)=>n+total(p,i),0)
 export const has=(p,i,j)=>i===6?!!p.genesis?.[j]:i===5?size(p)===260:p.owned[i]?.[j]==='1'
 export const at=(s,j,c)=>s.slice(0,j)+c+s.slice(j+1)

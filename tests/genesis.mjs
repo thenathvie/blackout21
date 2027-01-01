@@ -96,3 +96,25 @@ const room={profiles:{LOU:{deck}},playerHands:{LOU:hand}}
 assert.doesNotMatch(Art.mini(room,'LOU',false),/Genesis|#0001|#0042/)
 assert.match(Art.mini(room,'LOU',true),/#0001.*#0042/s)
 console.log('PASS Genesis equipment, hidden hands, bank, single and double eclipse')
+
+// Seul un tirage personnel ouvre le nouvel onglet. Un classeur ordinaire complet
+// et une découverte enregistrée par un autre joueur ne doivent pas le révéler.
+assert(!E.hasPrint(null))
+assert(!E.hasPrint({...E.create(),owned:Array(5).fill('1'.repeat(52))}))
+assert(!E.hasPrint({...E.create(),genesis:{}}))
+assert(E.hasPrint(JSON.parse(JSON.stringify(p))))
+assert.equal(E.hasPrint({...E.create(),genesis:{51:1}}),true)
+assert.doesNotMatch([...E.names,...E.rarities].join(' '),/genesis/i)
+const unique=new Set()
+for(let j=0;j<52;j++){
+ const print=Art.faceArt(6,j,false,1)
+ assert.doesNotMatch(print,/genesis|cindex|edition-no/i)
+ assert.equal(print.match(/sky-value/g)?.length,1)
+ assert(print.includes('class="sky-value">'+E.ranks[j%13]+'</span>'))
+ assert(print.includes('class="sky-suit">'+E.suits[Math.floor(j/13)]))
+ assert.match(print,/aria-label="[^"]*#0001"/)
+ unique.add(print)
+}
+assert.equal(unique.size,52)
+assert.doesNotMatch(Art.mini(room,'LOU',true),/genesis/i)
+console.log('PASS personal unlock and 52 distinct, unnamed faces')

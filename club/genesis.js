@@ -1,8 +1,8 @@
-import * as E from './economy.js?v=1.1-r2'
-import * as Art from './art.js?v=1.1-r2'
-import {serial,mine,prints,isCreator,validInk,recipients,giftBatch,ticketId,availableGifts} from './registry.js?v=1.1-r2'
+import * as E from './economy.js?v=1.1-r3'
+import * as Art from './art.js?v=1.1-r3'
+import {serial,mine,prints,isCreator,validInk,recipients,giftBatch,ticketId,availableGifts} from './registry.js?v=1.1-r3'
 const pretty=at=>new Date(at).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'})
-const title=j=>['As','2','3','4','5','6','7','8','9','10','Valet','Dame','Roi'][j%13]+' de '+['pique','cœur','carreau','trèfle'][Math.floor(j/13)]
+export const cardTitle=j=>['As','2','3','4','5','6','7','8','9','10','Valet','Dame','Roi'][j%13]+' de '+['pique','cœur','carreau','trèfle'][Math.floor(j/13)]
 const signed=ink=>validInk(ink)?`<div class="ink"><svg viewBox="90 685 1040 1410" role="img" aria-label="Signature du Créateur"><path pathLength="1" d="${ink}"/></svg><span>Offerte par Le Créateur</span></div>`:''
 const button=(key,label,cl='gold-action',disabled=false)=>`<button type="button" class="${cl}" data-gen="${key}" ${disabled?'disabled':''}>${label}</button>`
 
@@ -77,7 +77,7 @@ export function genesis(ctx,a,update){
     if(a.p.pendingPack&&!a.p.pendingPack.auto)break
     const receipt=await a.unpack(0,'',null,true)
     if(!receipt)break
-    if(receipt.cards.length)toast('Genesis · Une nouvelle carte dans ton classeur !')
+    if(receipt.cards.length)toast('Une nouvelle carte dans ton classeur !')
    }
   }catch{toast('Fin de saison en attente de synchronisation.')}
   finally{running=false}
@@ -150,15 +150,16 @@ export function genesis(ctx,a,update){
   finally{sending=false}
  })
  function discover(j){
+  if(!E.hasPrint(a.p))return
   const first=prints(g.world,j)[0]
-  show(`<small>GENESIS · ${j+1}/52</small><h2>${title(j)}</h2><div class="big-card">${Art.faceArt(6,j)}</div>${firstLine(first)}${button('close','Retour au classeur','v-line')}`)
+  show(`<small>✦　${j+1} / 52</small><h2>${cardTitle(j)}</h2><div class="big-card">${Art.faceArt(6,j)}</div>${firstLine(first)}${button('close','Retour au classeur','v-line')}`)
  }
  const firstLine=f=>f?`<div class="discovery"><small>PREMIÈRE DÉCOUVERTE MONDIALE</small><strong>${esc(f.name)}</strong>${pretty(f.at)} · #0001</div>`:'<p>Personne n’a encore découvert cette carte.</p>'
  function record(i,j){
   const p=a.p
   const autograph=p?.dedications?.[i+'-'+j]?signed(p.autograph):''
   if(i!==6)return autograph
-  return `<div class="records">${mine(g.world,j,a.name).map(t=>`<p>Exemplaire <b>${serial(t.number)}</b> · ${pretty(t.at)}${p?.signedPrints?.[j+'-'+t.number]?signed(p.autograph):''}</p>`).join('')}${firstLine(prints(g.world,j)[0])}</div>`
+  return `<div class="records">${mine(g.world,j,a.name).map(t=>`<div class="copy-record">Exemplaire <b>${serial(t.number)}</b> · ${pretty(t.at)}${p?.signedPrints?.[j+'-'+t.number]?signed(p.autograph):''}</div>`).join('')}${firstLine(prints(g.world,j)[0])}</div>`
  }
  function gifts(){
   const p=a.p
@@ -193,14 +194,14 @@ export function cinematic(ctx,card){
  scene.innerHTML=`<div class="gen-halo"></div><div class="gen-debris">${particles}</div>
   <div class="gen-orbit">${[0,1,2,3,4].map((n)=>`<i style="--k:${n-2}">${Art.cardback(n)}</i>`).join('')}</div>
   <svg class="gen-cracks" aria-hidden="true" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">${paths}</svg>
-  <div class="gen-flare"></div><section><small>COLLECTION SECRÈTE</small><h2>GENESIS</h2>
+  <div class="gen-flare"></div><section><div class="orbit-crown" aria-hidden="true">✦</div>
   <div class="gen-hero">${Art.faceArt(6,card.j,true,card.number)}</div>
-  <strong>${title(card.j)}</strong><span>Exemplaire ${serial(card.number)}</span>
+  <h2>${cardTitle(card.j)}</h2><span>Exemplaire ${serial(card.number)}</span>
   <em>${card.number===1?'Première découverte mondiale':pretty(card.at)}</em></section>
   <button type="button">${reduced?'Continuer':'Passer'}</button>`
  scene.showModal()
  const btn=scene.querySelector('button')
- scene.setAttribute('aria-label','Genesis · '+title(card.j)+' · '+serial(card.number))
+ scene.setAttribute('aria-label',cardTitle(card.j)+' · '+serial(card.number))
  ctx.silence(true)
  const timers=[]
  const finish=()=>{scene.classList.add('still');btn.textContent='Continuer'}
@@ -238,7 +239,7 @@ function fireworks(ctx,d){
   const theme=wins[n%wins.length].look.theme
   return `<b style="--dir:${n*15}deg;--x:${n*4-46}vw;--delay:${(n%4)*.06}s;color:${colors[theme]}">${glyphs[theme]}</b>`
  }).join('')}</div><section><strong>${star.double?'ÉCLIPSE DOUBLE':'BLACKJACK'}</strong>
- ${wins.map(({name,look})=>`<span style="--tone:${colors[look.theme]}">${ctx.esc(name)} · ${look.double?'Double Genesis':E.names[look.theme-1]||'Classique'}</span>`).join('')}</section>`
+ ${wins.map(({name,look})=>`<span style="--tone:${colors[look.theme]}">${ctx.esc(name)} · ${look.double?'✦ ✦':E.names[look.theme-1]||'Classique'}</span>`).join('')}</section>`
  document.getElementById('bj-display')?.remove()
  document.body.append(el)
  if(star.double&&!ctx.quiet())ctx.sound.eclipse?.()

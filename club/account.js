@@ -1,5 +1,5 @@
-import * as E from './economy.js?v=1.1-r2'
-import {ticketId,drawSeed,register,validInk} from './registry.js?v=1.1-r2'
+import * as E from './economy.js?v=1.1-r3'
+import {ticketId,drawSeed,register,validInk} from './registry.js?v=1.1-r3'
 const read=(key,d)=>{try{return JSON.parse(localStorage.getItem(key))??d}catch{return d}}
 const write=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 const guestKey='b21-guest-1'

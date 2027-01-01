@@ -1,18 +1,64 @@
-/* V1.1 • la galerie et les exemplaires */
-.official #screen-club .gen-tab{isolation:isolate;width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 16px;border:1px solid #9777c6;box-shadow:0 6px 16px #0e022844,inset 0 0 0 3px #10052188;border-radius:15px;overflow:hidden;background:linear-gradient(90deg,#0e071bef 8%,#2110399c 47%,transparent 65%,#12061ae6 88%),url('./eclipse.webp') 66% 45%/58% auto no-repeat,#11081a}
-.official #screen-club .gen-tab[aria-pressed=true]{border-color:#f5dcff;box-shadow:0 0 16px #bb7efe60,inset 0 0 0 2px #c099e3}
-.gen-tab span,.creator-zone small,.discovery small,.gift-in small,#gen-box>small,#gen-scene small{font:bold 12px var(--font-b);letter-spacing:.18em;color:#e3c4ff}
-.gen-tab span{font:600 clamp(17px,5.4vw,25px) Georgia;letter-spacing:.1em;color:white;text-shadow:0 0 12px #cd81ff}
-.gen-tab strong{font:700 14px var(--font-b);color:#fff1ff}
-.official .card-print.skin6{background:#100821 url('./eclipse.webp') center/cover;color:#fcf1ff;box-shadow:inset 0 0 0 1px #e3c1ff,0 0 7px #b674ff77;text-shadow:0 1px 5px #0e031d}
-.official .skin6.red-suit{color:#ffa3de}
-.skin6 .orb-suit{font:normal 43cqw/1 Georgia;position:relative;bottom:3%;filter:drop-shadow(0 0 6px #ad70ff)}
-.skin6 .edition-no{position:absolute;bottom:8%;font:600 7.3cqw Georgia;letter-spacing:.12em;color:white}
-.skin6:before{content:'';position:absolute;inset:23% 10% 29%;background:conic-gradient(transparent 65%,#efd4ffaa,transparent 95%);border-radius:50%;mask-image:radial-gradient(transparent 40%,#000 55%,transparent 69%);animation:orbit11 5s infinite linear}
+/* V1.1 • Un seul rang. Le numéro de tirage se lit sur la fiche. */
+.creator-zone small,.discovery small,.gift-in small,#gen-box>small{font:bold 12px var(--font-b);letter-spacing:.18em;color:#e3c4ff}
+.orbit-tab{display:grid;place-items:center;aspect-ratio:253/365;color:#fffbef;background:#080821 url('./orbit.webp') center/cover;border-radius:inherit;box-shadow:inset 0 0 0 1px #e9d8ffbb,0 0 12px #847bff4a;font:25px/1 Georgia;text-shadow:0 0 7px white}
+.official .card-print.skin6{
+ --ice:#91e7ff;--light:#bed6ff;--shift:0deg;
+ color:white;background:#060822;box-shadow:0 0 0 .65px #e3d8ffb0,0 2px 6px #0006;
+ text-shadow:none;isolation:isolate
+}
+.official .skin6.sky-1{--ice:#ff95c0;--light:#ffd1d5;--shift:76deg}
+.official .skin6.sky-2{--ice:#ffad82;--light:#ffe9cc;--shift:124deg}
+.official .skin6.sky-3{--ice:#8dffeb;--light:#b7fff1;--shift:-50deg}
+.skin6:before,.skin6:after{content:'';position:absolute;inset:0;pointer-events:none}
+.skin6:before{background:url('./orbit.webp') center/cover;filter:hue-rotate(var(--shift));z-index:-2}
+.skin6:after{border-radius:inherit;box-shadow:inset 0 0 0 max(.65px,.6cqw) #efeaffbb,inset 0 0 6cqw #4e97ff4f}
+.sky-value,.sky-suit{position:absolute;display:grid;place-items:center;line-height:1;text-align:center}
+.sky-value{
+ inset:0;font:700 72cqw/1 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums;
+ letter-spacing:0;transform:translateY(-1.6%);filter:drop-shadow(0 1.1cqw 1cqw #090730) drop-shadow(0 0 4cqw #756bfb8f)
+}
+.sky-ten .sky-value{font-size:62cqw;letter-spacing:-.085em;text-indent:-.085em}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .sky-value{background:linear-gradient(155deg,var(--light) 28%,#fff 42%,#fff 50%,var(--ice) 63%,#faf9ff 72%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.35cqw #fff9}
+}
+.sky-suit{
+ top:5%;left:0;right:0;font:normal 16cqw/1 Georgia,serif;font-variant-emoji:text;color:var(--light);
+ text-shadow:0 1px 3px #000,0 0 3cqw var(--ice)
+}
+.sky-orbit{
+ z-index:-1;position:absolute;width:95%;height:28%;border-radius:50%;transform:rotate(-28deg);
+ border:max(.4px,.33cqw) solid #d5faff85;border-bottom-color:#fff;border-left-color:#fff1;
+ box-shadow:0 1px 2cqw #a455ff4d,inset 0 0 1cqw #69d6ff40
+}
+.sky-orbit:after,.sky-orbit:before{
+ content:'';position:absolute;top:50%;right:0;width:10%;aspect-ratio:1;transform:translate(50%,-50%) rotate(28deg);
+ background:white;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 40%)
+}
+.sky-orbit:before{top:72%;right:94.5%;width:7%}
+:is(.gen-hero,.big-card) .sky-orbit{animation:drift-orbit 8s ease-in-out infinite alternate}
+:is(.gen-hero,.big-card) .sky-orbit:after{animation:starlight 2.4s ease-in-out infinite alternate}
+:is(.gen-hero,.big-card) .skin6:after{background:linear-gradient(118deg,transparent 39%,#c7ffff29 47%,#fff4 49%,transparent 55%) 100% center/370% 100%;animation:foil-sweep 7s ease-in-out infinite}
+@keyframes drift-orbit{to{transform:rotate(-20deg) scale(1.02)}}
+@keyframes starlight{to{transform:translate(50%,-50%) rotate(118deg) scale(.5);opacity:.62}}
+@keyframes foil-sweep{0%,34%{background-position:100% center}68%,100%{background-position:0 center}}
 @keyframes orbit11{to{transform:rotate(360deg)}}
-.other-cards .skin6 .edition-no{display:none}
-.official .missing-gen .missing{background:linear-gradient(#180d29bf,#10091aec),url('./eclipse.webp') center/cover;border-color:#9675b9;color:#d4beeb}
+.official.lite .skin6 .sky-orbit,.official.lite .skin6 .sky-orbit:after,.official.lite .skin6:after{animation:none}
+.other-cards .skin6 .sky-suit{font-size:26cqw;top:1%}
+.other-cards .skin6 .sky-orbit{display:none}
+.other-cards .skin6 .sky-value{transform:translateY(2%);color:white;-webkit-text-stroke:0;filter:none;text-shadow:0 1px 2px #050413}
+.hand .card:not(:last-child) .skin6 .sky-value{transform:translate(-8%,-2%) scale(.91)}
+/* Lorsque quatre cartes ou plus se recouvrent, le rang passe dans la zone visible. */
+.hand:has(.card:nth-child(4)) .card:not(:last-child) .skin6 .sky-value{
+ inset:4% auto auto 2%;height:25%;width:34%;font-size:36cqw;transform:none;
+ background:none;color:white;text-shadow:0 1px 4px #050317
+}
+.hand:has(.card:nth-child(4)) .card:not(:last-child) .sky-ten .sky-value{font-size:29cqw}
+.hand:has(.card:nth-child(4)) .card:not(:last-child) .skin6 .sky-suit{inset:28% auto auto 2%;width:34%;font-size:23cqw}
+.official .missing-gen .missing{background:linear-gradient(#05092bd9,#0b0c20ed),url('./orbit.webp') center/cover;border-color:#9388be99;color:#d4beeb}
 .missing-gen .missing>span{display:block;font:600 10px var(--font-b);position:absolute;bottom:7px;left:1px;right:1px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8caff}
+.copy-record{margin:8px 0;color:#e4defa;font:15px/1.5 var(--font-b)}
+
 .autograph-dot{position:absolute;bottom:4px;left:4px;background:#ffe0a2;color:#29221a;font-size:12px;border-radius:50%;width:17px}
 #gen-box,.creator-zone,.gift-in,.discovery{border:1px solid #edcd9080;background:linear-gradient(142deg,#17211e,#0b0c11 75%);box-shadow:0 6px 16px #0003;color:#ffefcf;padding:17px;border-radius:20px;text-align:center}
 .official .creator-zone,.gift-in,.discovery{margin:15px 0}
@@ -48,22 +94,24 @@
 .discovery strong{font:700 23px Georgia;color:white;display:block;margin:6px}
 .records b{color:#e4b7ff;font-size:17px}
 .records{max-height:31dvh;overflow:auto}
-.official #club-pop:has(.skin6),#gen-box:has(.skin6){background:radial-gradient(ellipse at 50% 24%,#321a4e,#090512 70%);border-color:#e3c7ff}
+.official #club-pop:has(.skin6),#gen-box:has(.skin6){background:radial-gradient(ellipse at 50% 24%,#20295b,#070718 70%);border-color:#e3c7ff}
 .official #club-pop:has(.skin6) h2{color:#f3e7ff}
 
 
 /* Déchirure, orbite en perspective, éclipse et révélation */
-#gen-scene{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;isolation:isolate;border:none;padding:0;overflow:hidden;color:#f8eaff;background:radial-gradient(ellipse at 50% 43%,#3b1a69,#0e071e 48%,#03010b);perspective:780px}
+#gen-scene{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;isolation:isolate;border:none;padding:0;overflow:hidden;color:#f8eaff;background:radial-gradient(ellipse at 50% 43%,#132965,#070b25 50%,#02030d);perspective:780px}
 #gen-scene[open]{display:grid;place-items:center}
 #gen-scene::backdrop{background:black}
-#gen-scene:before{content:'';position:absolute;inset:0;background:url('./eclipse.webp') center/cover;opacity:.24;mask-image:linear-gradient(black,transparent 42%,transparent 55%,black)}
+#gen-scene:before{content:'';position:absolute;inset:0;background:url('./orbit.webp') center/cover;opacity:.3;mask-image:linear-gradient(black,#0008 40%,#0007 60%,black);pointer-events:none}
 #gen-scene button{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));right:7%;font:600 16px var(--font-b);padding:11px 22px;min-height:44px;background:#1a1031ce;color:#f5dcff;border:1px solid #cca7f578;border-radius:22px}
 #gen-scene section{display:grid;justify-items:center;gap:clamp(6px,1.9svh,18px);margin-bottom:6svh;text-align:center;animation:debut11 1.5s 2.24s both cubic-bezier(.15,.83,.3,1)}
-#gen-scene small{font-size:11px;letter-spacing:.43em}
-#gen-scene h2{margin:0 0 1.2svh;font:600 clamp(32px,10vw,62px)/1 Georgia;letter-spacing:.15em;text-indent:.15em;text-shadow:0 0 25px #bb7afe}
-.gen-hero{position:relative;width:min(61vw,30svh,300px);aspect-ratio:.69;container-type:inline-size;border-radius:8%/5%;box-shadow:0 0 0 1px #fff,0 0 46px #c085ff,0 0 104px #8e54ff;animation:rotate11 1.21s 2.2s cubic-bezier(.18,.75,.19,1) both}
-#gen-scene strong{font:600 clamp(21px,6.7vw,34px)/1 Georgia;margin-top:1.55svh}
-#gen-scene section>span{font:700 15px var(--font-b);text-transform:uppercase;letter-spacing:.14em;color:#d4beff}
+.orbit-crown{display:flex;align-items:center;justify-content:center;gap:14px;width:82%;font:26px/1 Georgia;color:#fff4d5;text-shadow:0 0 12px #fff4ec}
+.orbit-crown:before,.orbit-crown:after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,#ece5ffbf)}
+.orbit-crown:after{transform:rotate(180deg)}
+#gen-scene h2{margin:1svh 0 0;font:500 clamp(26px,8.5vw,46px)/1.07 Georgia;letter-spacing:.015em;text-shadow:0 0 25px #878eff}
+.gen-hero{position:relative;width:min(68vw,35svh,315px);aspect-ratio:.69;container-type:inline-size;border-radius:8%/5%;box-shadow:0 0 0 1px #fff,0 0 32px #8cadff70,0 0 100px #544cffa8;animation:rotate11 1.21s 2.2s cubic-bezier(.18,.75,.19,1) both}
+
+#gen-scene section>span{font:700 15px var(--font-b);text-transform:uppercase;letter-spacing:.14em;color:#c6dcff}
 #gen-scene em{font:italic 17px Georgia;color:#fbe2a7}
 .gen-halo,.bj-sun{position:absolute;width:min(78vw,49vh);border-radius:50%;aspect-ratio:1;background:#030208;border:2px solid #fff;box-shadow:0 0 15px white,0 0 55px #db96ff,0 0 130px 42px #8c35ff;animation:eclipse11 2.73s both}
 .gen-halo:after,.bj-sun:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 62%,#f0abff,white,transparent 89%);mask-image:radial-gradient(transparent 50%,#000 68%);animation:orbit11 1.9s linear infinite}
@@ -107,6 +155,17 @@
 @keyframes rain11{from{transform:translate(var(--x),-25vh)}to{transform:translate(var(--x),32vh);opacity:0}}
 @keyframes wheel11{from{transform:rotate(var(--dir)) translateY(10vh) scale(.35)}to{transform:rotate(calc(var(--dir) + 135deg)) translateY(20vh);opacity:0}}
 #bj-display.still{animation:none}
-#bj-display.still :is(.bj-stars,.bj-sun),.official.lite .skin6:before{display:none}
+#bj-display.still :is(.bj-stars,.bj-sun){display:none}
 .official.lite .ink path{animation:none}
 
+@media (max-height:660px){
+ #gen-scene section{gap:9px;margin-bottom:10svh}
+ .gen-hero{width:min(64vw,31svh)}
+}
+@media (max-height:475px){
+ #gen-scene .orbit-crown{display:none}
+ #gen-scene section{grid-template-columns:38% auto;gap:8px 20px;align-items:center;align-content:center;width:min(78vw,540px)}
+ #gen-scene h2{align-self:end;font-size:26px}
+ #gen-scene em{align-self:start}
+ #gen-scene .gen-hero{grid-row:1/4;width:min(100%,45svh)}
+}
