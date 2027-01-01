@@ -1,4 +1,4 @@
-import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1-r2'
+import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1-r3'
 const dim={court:[500,300],boosters:[1536,1024],decks:[1536,1024],frames:[1122,1402],club:[852,1846],palace:[852,1846]}
 export function sprite(pic,x,y,w,h,cl=''){
  const [W,H]=dim[pic]
@@ -23,8 +23,12 @@ export function token(el,profile){
 export function faceArt(i,j,foil=false,number=0){
  const rank=ranks[j%13],s=suits[Math.floor(j/13)]
  if(i===6){
-  const copy=Number.isSafeInteger(number)&&number>0?'#'+String(number).padStart(4,'0'):'GENESIS'
-  return `<span role="img" aria-label="${rank} ${s} · Genesis ${copy}" class="card-print skin6 ${j>=13&&j<39?'red-suit':''}"><span class="cindex">${rank}<em>${s}︎</em></span><span class="orb-suit">${s}︎</span><span class="edition-no">${copy}</span><span class="cindex inv">${rank}<em>${s}︎</em></span></span>`
+  const copy=Number.isSafeInteger(number)&&number>0?' · #'+String(number).padStart(4,'0'):''
+  const group=Math.floor(j/13)
+  return `<span role="img" aria-label="${rank} ${s}${copy}" class="card-print skin6 sky-${group}${rank==='10'?' sky-ten':''}">
+   <span class="sky-value">${rank}</span><span class="sky-suit">${s}︎</span>
+   <span class="sky-orbit" aria-hidden="true"></span>
+  </span>`
  }
  const artCell= i>=0 && j%13>=10 ? sprite('court',Math.min(i,4)*100+1,(12-j%13)*100+1,98,98,'portrait-art') : ''
  const center=j===0 && i>=0 && i<5?art(i,true):`<span class="cindex">${rank}<em>${s}︎</em></span>
