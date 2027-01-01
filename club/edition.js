@@ -1,8 +1,8 @@
-import * as E from './economy.js?v=1.1'
-import * as Art from './art.js?v=1.1'
-import {accounts} from './account.js?v=1.1'
-import {genesis} from './genesis.js?v=1.1'
-import {prints} from './registry.js?v=1.1'
+import * as E from './economy.js?v=1.1-r2'
+import * as Art from './art.js?v=1.1-r2'
+import {accounts} from './account.js?v=1.1-r2'
+import {genesis} from './genesis.js?v=1.1-r2'
+import {prints} from './registry.js?v=1.1-r2'
 
 const fmt=n=>n.toLocaleString('fr-FR')
 const act=(id,txt,cls='',off=false)=>`<button type="button" class="${cls}" data-club="${id}" ${off?'disabled':''}>${txt}</button>`
@@ -133,7 +133,7 @@ export function mount(ctx){
    <button type="button" data-club="set-6" class="gen-tab" aria-pressed="${set===6}"><span>GENESIS</span><strong>${E.total(p,6)} / 52</strong></button>
    <div class="v-tabs">${tabs}</div>
    <div class="duo"><em>${E.names[set]}</em><span>${mine} / 52</span></div>
-   ${set===6?`<p>${g.enabled?'Une chance sur 5 000 par pack. Touche une carte pour voir qui a obtenu le premier exemplaire.':'Registre mondial indisponible pour le moment.'}</p>`:''}
+   ${set===6?`<p>${g.enabled?'Une chance sur 1 000 par pack. Touche une carte pour voir qui a obtenu le premier exemplaire.':'Registre mondial indisponible pour le moment.'}</p>`:''}
    <div class="v-suits">${E.suits.map((s,i)=>act('suit-'+i,s+'︎',i===suit?'chosen':'')).join('')}</div>
    <div class="v-grid">${entries}</div>
    ${a.p?act('equip-set','Équiper les '+mine+' cartes obtenues','gold-action',!mine)+(set===6?'':act('prizes','Dos de carte et autres équipements','v-line'))+act('classic','Revenir au jeu classique','text-link'):guestNote()}
@@ -155,9 +155,8 @@ export function mount(ctx){
   const p=a.p,closed=now()>=E.END
   return `<h2>Mes packs</h2><p>${p?'Monte Carlo · '+p.bag.reduce((a,b)=>a+b,0)+' à ouvrir':'Saison 01 · Monte Carlo'}</p>
    ${p?.closed?`<div class="v-slab">Fin de saison · ${p.closed.packs} packs ouverts automatiquement, ${p.closed.cards} nouvelles cartes et ${p.closed.coins} BC en doublons.</div>`:''}
-   ${g.gifts()}${guestNote()}<button type="button" data-club="genesis" class="gen-tab"><span>GENESIS</span><strong>${g.enabled?'1 / 5 000':'En attente'}</strong></button>
+   ${g.gifts()}${guestNote()}<button type="button" data-club="genesis" class="gen-tab"><span>GENESIS</span><strong>${g.enabled?'1 / 1 000':'En attente'}</strong></button>
    <p>${g.enabled?'Chaque pack peut contenir une carte Genesis supplémentaire. Son numéro et ton pseudo figurent dans le registre mondial.':'Les packs classiques restent disponibles. Le bonus Genesis attend la connexion au registre.'}</p>
-   <p>Les légendaires et les mythiques ne sont plus garanties, même en pack Blackout.</p>
    <div class="store">${E.packs.map((name,i)=>`<article>
     ${Art.artPack(i)}<div><h3>${name} <small>× ${p?.bag[i]||0}</small></h3>
     <p>${E.packText(i)}</p>
@@ -167,7 +166,7 @@ export function mount(ctx){
  }
  function odds(){
   show(`<h2>Probabilités</h2><p>Par carte, hors cartes garanties. Les colonnes vont de commune (C) à mythique (M).</p>
-  <p>${g.enabled?'Genesis · 0,02 % par pack en bonus, tous types confondus. Chaque exemplaire reste dans ton classeur, même en double.':'Le bonus Genesis est indisponible pour le moment.'}</p>
+  <p>${g.enabled?'Genesis · 0,1 % par pack en bonus, tous types confondus. Chaque exemplaire reste dans ton classeur, même en double.':'Le bonus Genesis est indisponible pour le moment.'}</p>
   <table><tr><th>Pack</th><th>C</th><th>R</th><th>É</th><th>L</th><th>M</th></tr>${E.odds.map((r,i)=>`<tr><th>${E.packs[i]}</th>${r.map(n=>'<td>'+fmt(n)+'%</td>').join('')}</tr>`).join('')}</table>
   <p>Les doublons hors Genesis sont convertis en BC. Après cinq doublons consécutifs de la même rareté, la prochaine carte de cette rareté est nouvelle s’il en reste à trouver.</p>
   ${E.rarities.slice(0,5).map((r,i)=>`<div class="duo">${r} <span>${E.refunds[i]} BC</span></div>`).join('')}`)
@@ -282,7 +281,7 @@ export function mount(ctx){
     return
    }
    if(op==='buy'){
-    show(`<h2>Pack ${E.packs[i]}</h2>${Art.artPack(i)}<p>${E.packText(i)}</p><p>Chances d’obtenir au moins une légendaire · ${fmt(E.chances(i,3))} %<br>Au moins une mythique · ${fmt(E.chances(i,4))} %<br>Bonus Genesis · ${g.enabled?'0,02 %':'indisponible'}</p><p>Solde après achat ${fmt(a.p.coins-E.prices[i])} BC</p>${act('pay-'+i,'Utiliser '+fmt(E.prices[i])+' BC','gold-action')}${act('close','Annuler','text-link')}`)
+    show(`<h2>Pack ${E.packs[i]}</h2>${Art.artPack(i)}<p>${E.packText(i)}</p><p>Chances d’obtenir au moins une légendaire · ${fmt(E.chances(i,3))} %<br>Au moins une mythique · ${fmt(E.chances(i,4))} %<br>Bonus Genesis · ${g.enabled?'0,1 %':'indisponible'}</p><p>Solde après achat ${fmt(a.p.coins-E.prices[i])} BC</p>${act('pay-'+i,'Utiliser '+fmt(E.prices[i])+' BC','gold-action')}${act('close','Annuler','text-link')}`)
     return
    }
    if(op==='pay'){

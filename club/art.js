@@ -1,4 +1,4 @@
-import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1'
+import {names,ranks,suits,stars,tier,cardId} from './economy.js?v=1.1-r2'
 const dim={court:[500,300],boosters:[1536,1024],decks:[1536,1024],frames:[1122,1402],club:[852,1846],palace:[852,1846]}
 export function sprite(pic,x,y,w,h,cl=''){
  const [W,H]=dim[pic]

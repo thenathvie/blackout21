@@ -1135,7 +1135,7 @@
         }
 </style>
     <link rel="stylesheet" href="./club/edition.css">
-    <link rel="stylesheet" href="./club/genesis.css?v=1.1">
+    <link rel="stylesheet" href="./club/genesis.css?v=1.1-r2">
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -1629,7 +1629,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
     <div class="sheet-box">
         <button class="sheet-x" data-close="release-modal" aria-label="Fermer">✕</button>
         <h2 class="v-title grad" id="release-title">Nouveautés</h2>
-        <div id="v11-history" class="release" hidden><b>V1.1 · Genesis</b>Découvre 52 cartes secrètes numérotées. Les légendaires et les mythiques sont plus rares et ne sont plus garanties. Le premier exemplaire de chaque carte révèle son découvreur à tous. Retrouve les cadeaux signés du Créateur dans tes packs et les animations de blackjack à la table.</div>
+        <div id="v11-history" class="release" hidden><b>V1.1 · Genesis</b>Découvre 52 cartes secrètes numérotées. Le premier exemplaire de chaque carte révèle son découvreur à tous. Retrouve les cadeaux signés du Créateur dans tes packs et les animations de blackjack à la table.</div>
         <div id="v103-history" class="release" hidden><b>V1.0.3 · Icône Blackout21</b>Ajoute Blackout21 à ton écran d’accueil pour retrouver le jeu sous le pique doré.</div>
         <div id="v102-history" class="release" hidden><b>V1.0.2 · Classeur</b>Touche « Équiper les plus rares » pour choisir en une fois le skin le plus rare que tu possèdes pour chaque carte. Ton dos de carte et ton jeton restent en place.</div>
         <div id="v101-history" class="release" hidden><b>V1.0.1 · Blackjack ×2</b>Un blackjack gagnant rapporte désormais le double de ta mise. Avec une mise de 3, tu distribues 6 en manche classique.</div>
@@ -3824,7 +3824,7 @@ html[data-phase="pause"] #launch-break{position:fixed;inset:0;display:grid;place
             $('v1-history').hidden=false;
             document.querySelectorAll('#v1-history ~ .release b').forEach(el=>{el.textContent='Bêta '+el.textContent});
             try {
-                const {mount}=await import('./club/edition.js?v=1.1');
+                const {mount}=await import('./club/edition.js?v=1.1-r2');
                 club=mount({app,rdb,rt,now,showScreen,$,esc,toast,icons,colours,style:()=>styleChoice,
                     changeStyle:v=>{if(validStyle(v)){styleChoice=v;renderChoices()}},
                     room:()=>({me:myPseudo,data:localRoomData}),refresh,

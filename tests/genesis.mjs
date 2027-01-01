@@ -5,10 +5,11 @@ import * as R from '../club/registry.js'
 import {blackjackLook} from '../club/genesis.js'
 
 // Vérifier tous les centièmes de pourcentage au milieu de leur intervalle.
-// Ne pas laisser un changement de garantie réintroduire un tirage de haut rang.
-assert.deepEqual(E.guarantees,[[],[1],[1,1],[2],[2,2]])
-assert.deepEqual(E.odds.map(row=>row[4]),[.01,.02,.05,.1,.2])
-assert.deepEqual(E.odds.map(row=>row[3]),[.19,.43,.95,1.9,3.8])
+// La première carte de chaque pack supérieur suit la garantie historique.
+assert.deepEqual(E.guarantees,[[],[1],[2],[3],[4]])
+assert.deepEqual(E.odds,[[70,22,6,1.8,.2],[50,35,11,3.5,.5],[30,40,22,7,1],[15,30,35,17,3],[5,20,35,30,10]])
+assert.equal(E.chances(3,3),100)
+assert.equal(E.chances(4,4),100)
 for(const [i,weights] of E.odds.entries()){
  const counts=[0,0,0,0,0],fixed=E.guarantees[i],p=E.create()
  p.bag[i]=10000
@@ -20,16 +21,16 @@ for(const [i,weights] of E.odds.entries()){
  }
  const slots=E.counts[i]-fixed.length
  assert.deepEqual(counts,weights.map(w=>Math.round(w*100)*slots))
- assert(E.chances(i,4)<2.57)
+ assert.equal(E.chances(i,4).toFixed(3),['0.599','1.985','5.852','23.977','100.000'][i])
  console.log('PASS',E.packs[i],slots,'random slots, at least one mythic',E.chances(i,4).toFixed(3)+'%')
 }
 const at=1798747800000
 const winning=[]
-for(let seed=0;seed<260000;seed++){
+for(let seed=0;seed<52000;seed++){
  const j=R.outcome({seed,at})
  if(j>=0)winning.push(j)
 }
-assert.equal(260000/winning.length,5000)
+assert.equal(52000/winning.length,1000)
 assert.deepEqual(winning.sort((a,b)=>a-b),Array.from({length:52},(_,j)=>j))
 const first=R.nextEdition(null,'LOU',{id:'a',at})
 assert.equal(first.item.number,1)
@@ -40,7 +41,7 @@ assert.equal(second.item.number,2)
 const world={c0:{n:2,prints:{'LUC-b':second.item,...row.prints}}}
 assert.equal(R.prints(world,0)[0].name,'LOU')
 assert.deepEqual(R.mine(world,0,'LUC'),[second.item])
-console.log('PASS one winning slot per card, 1 in 5,000 per pack, serials and first discovery')
+console.log('PASS one winning slot per card, 1 in 1,000 per pack, serials and first discovery')
 
 const p=E.create()
 assert(!R.isCreator(null,'NATHAN',p))
