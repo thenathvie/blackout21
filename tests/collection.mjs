@@ -83,7 +83,7 @@ console.log('PASS rarest skin per card, empty slots, manual overrides, secret un
 for(let i=0;i<5;i++){
  q.bag[i]=1;const list=E.open(q,i,()=>.99)
  assert.equal(list.length,E.counts[i])
- if(i>0)assert.equal(list[0].r,i)
+ assert.deepEqual(list.slice(0,E.guarantees[i].length).map(c=>c.r),E.guarantees[i])
  assert.equal(E.open(q,i),null)
 }
 q.owned.fill('1'.repeat(52));assert.equal(E.size(q),260);assert.equal(E.total(q,5),52)

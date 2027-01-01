@@ -37,7 +37,7 @@ function device(width,height,saved=null,search=''){
  else if(p.includes('Offset')) f(snap(0))
  else {subs.push(s=>active&&f(s));f(snap(room))}
  }}
- const el=()=>({dataset:{},children:[],textContent:'',value:'',classList:{add:nop,remove:nop,toggle:nop,contains:()=>false},style:{setProperty:nop},setAttribute:nop,getContext:()=>({setTransform:nop}),addEventListener:nop,appendChild:nop,querySelector:()=>el(),querySelectorAll:()=>[],scrollIntoView:nop})
+ const el=()=>({dataset:{},children:[],textContent:'',value:'',classList:{add:nop,remove:nop,toggle:nop,contains:()=>false},style:{setProperty:nop,removeProperty:nop},setAttribute:nop,getContext:()=>({setTransform:nop}),addEventListener:nop,appendChild:nop,querySelector:()=>el(),querySelectorAll:()=>[],scrollIntoView:nop})
  const nodes=Object.fromEntries(ids.map(i=>[i,el()]))
  const document={hidden:false,body:el(),getElementById:id=>nodes[id],createElement:el,addEventListener:nop,querySelectorAll:()=>[],querySelector:()=>el()}
  const context=vm.createContext({document,window:{},addEventListener:nop,console:{warn:e=>{errors.push(e);console.log(e)}},navigator:{},crypto,rt,initializeApp:nop,requestAnimationFrame:nop,matchMedia:()=>({matches:process.env.MOTION!=='full'}),innerWidth:width,innerHeight:height,location:{search,reload:nop},sessionStorage:{getItem:nop,setItem:nop},localStorage:{getItem:k=>k==='blackout21-session'?saved:null,setItem:nop,removeItem:nop},setTimeout:schedule,clearTimeout:id=>pending=pending.filter(m=>m.id!==id),Date:class extends Date{static now(){return simTime}},URLSearchParams})
@@ -184,8 +184,9 @@ async function checkSixteen(equipped=false){
  const art=await import('../club/art.js'), economy=await import('../club/economy.js')
  function equip(d,i){
   if(!equipped)return
-  const p=economy.create(),k=i%5
-  p.owned[k]='1'.repeat(52)
+  const p=economy.create(),k=i===15?6:i%5
+  if(k===6)p.genesis=Object.fromEntries(Array.from({length:52},(_,j)=>[j,42]))
+  else p.owned[k]='1'.repeat(52)
   for(const key of ['set','back','chip','badge','title'])economy.equip(p,key,k)
   d.run('fn=>club=fn')( {
    screen:nop,table:nop,finish:nop,canEnter:()=>true,publicStyle:()=>({deck:economy.cosmetics(p)}),
@@ -293,6 +294,7 @@ async function checkSixteen(equipped=false){
  if(equipped)for(const d of all){
   assert.equal((d.nodes['drink-recap'].innerHTML.match(/card-print skin/g)||[]).length,32)
   assert(!d.nodes['drink-recap'].innerHTML.includes('other-cards covered'))
+  assert.match(d.nodes['drink-recap'].innerHTML,/#0042/)
  }
  // Enregistre les textes du canevas sans déclencher le partage.
  await host.run(`
@@ -310,7 +312,7 @@ async function checkSixteen(equipped=false){
  assert.equal(room.players.length,16)
  assert.equal(room.status,'betting')
  assert.equal(errors.length,0)
- console.log(equipped?'PASS 16 clients with V1 skins, custom backs and reveals':'PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 timeouts at 12s, distribution, recap with all names and restart')
+ console.log(equipped?'PASS 16 clients with Genesis, custom backs and reveals':'PASS 16 clients: simultaneous joins, conflict retry, reconnect, ready, launch, bets, 34 dealt cards, 16 timeouts at 12s, distribution, recap with all names and restart')
 }
 ;(async()=>{
 checkRoyale()
